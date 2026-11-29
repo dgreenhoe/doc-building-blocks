@@ -1486,9 +1486,10 @@ Because $\cos(x)$ and $\sin(x)$ are \prope{orthogonal}, they can be visually rep
 perpendicular axes in a plane are also orthogonal.
 Vectors in the plane can be represented by linear combinations of $\cos x$ and $\sin x$.
 Recall that $\tan x \eqd \frac{\sin x}{\cos x}$ \xref{def:tan}.
-We can also define a value $\theta$ to represent the angle between such a vector
-and the $x$-axis such that
-  \[ \theta = \tan^{-1}\brp{\frac{\sin\theta}{\cos\theta}} \]
+For a vector $(x,y)$ with $x>0$, the angle $\theta$ between the vector and the $x$-axis is
+  \[ \theta = \atan\brp{\frac{y}{x}} \qquad\text{\xref{def:atan}} \]
+For $x<0$, add $\pi$ (if $y\ge0$) or subtract $\pi$ (if $y<0$),
+because $\atan$ only takes values in $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$.
 
 \tbox{\includegraphics{../common/math/graphics/pdfs/unitcircle_xyr.pdf}}
 \qquad%
@@ -1824,6 +1825,50 @@ $\\
 \section{Composite Trigonometric Functions}
 %=======================================
 %--------------------------------------
+\begin{proposition}
+\label{prop:tan_bij}
+%--------------------------------------
+\propboxt{
+  $\cos(\theta)>0$ for all $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, and
+  \\the restriction of $\tan$ to $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ is a \prope{bijection} onto $\R$.
+  }
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+  \item $\cos(0)=1>0$ \xref{thm:cos0}, and $\frac{\pi}{2}$ is the smallest positive zero of $\cos$ \xref{def:pi}.
+        Because $\cos$ is continuous, the \thme{Intermediate Value Theorem} gives $\cos(\theta)>0$ for $\theta\in\intco{0}{\frac{\pi}{2}}$,
+        and because $\cos$ is even \xref{thm:cos-x}, also for $\theta\in\intoo{-\frac{\pi}{2}}{0}$.
+        So $\tan$ is defined on all of $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ \xref{def:tan}.
+  \item For $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$,
+        \begin{align*}
+          \opDif\tan(\theta)
+            &= \frac{\cos(\theta)\cos(\theta)-\sin(\theta)\brs{-\sin(\theta)}}{\cos^2(\theta)}
+            && \text{by \thme{Quotient Rule} and \prefp{thm:Dcos}}
+          \\&= \frac{1}{\cos^2(\theta)} > 0
+            && \text{by $\cos^2+\sin^2=1$ result}&&\text{\xref{thm:ccss1}}
+        \end{align*}
+        so by the \thme{Mean Value Theorem} $\tan$ is strictly increasing on $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, hence \prope{injective}.
+  \item As $\theta\to\frac{\pi}{2}$ from below, $\sin(\theta)\to1$ \xref{prop:sinpi2} and $\cos(\theta)\to0$ with $\cos(\theta)>0$,
+        so $\tan(\theta)\to+\infty$.
+        Because $\sin$ is odd and $\cos$ is even \xref{thm:sin-x}, $\tan$ is odd, so $\tan(\theta)\to-\infty$ as $\theta\to-\frac{\pi}{2}$ from above.
+        Because $\tan$ is continuous on the interval, the \thme{Intermediate Value Theorem} shows that it takes every value in $\R$, hence it is \prope{surjective}.
+\end{enumerate}
+\end{proof}
+
+%--------------------------------------
+\begin{definition}
+\label{def:atan}
+%--------------------------------------
+\defboxt{
+  The \fnctd{arctangent} function $\atan\in\clFrr$ is the inverse of $\tan$
+  \\restricted to $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ \xref{prop:tan_bij}:
+  \\\indentx$\atan(z)\eqd\theta
+    \quad\text{where $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ and $\tan(\theta)=z$}
+    \qquad\forall z\in\R$
+  }
+\end{definition}
+
+%--------------------------------------
 \begin{theorem}
 \label{thm:trig_inverse}
 %--------------------------------------
@@ -1832,43 +1877,32 @@ $\\
   }
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-  \item  \label{item:trig_inverse_xyr}
-        \begin{tabular}[t]{lc}
-          \begin{tabular}{l}
-            Let $x$ be the adjacent side length,
-            \\$y$ the opposite side length,
-            \\$r$ the hypotenuse length, and
-            \\$\theta$ the angle between side $r$ and side $x$ of a right triangle.
-          \end{tabular}%
-          &
-          \tbox{\includegraphics{../common/math/graphics/pdfs/unitcircle_xyr.pdf}}
-        \end{tabular}
-
-  \item Let $z\eqd\frac{y}{x}$. \label{item:trig_inverse_z}
-  \item It then follows that \ldots
-    \begin{align*}
-      \cos\brs{\atan(z)}
-        &= \cos\brs{\atan\brp{\frac{y}{x}}}
-        && \text{by definition of $z$}
-        && \text{\pref{item:trig_inverse_z}}
-      \\&= \cos\brs{\theta}
-        && \text{by definitions of $\tan(\phi)$ and $\atan(\phi)$}
-      \\&= \frac{ x }
-                { r }
-        && \text{by definition of $\cos(\phi)$}
-        && \text{\pref{item:trig_inverse_xyr}}
-      \\&= \frac{ x              }
-                { \sqrt{x^2+y^2} }
-        && \text{by \thme{Pythagoras' Theorem}}
-      \\&= \frac{ \frac{1}{x} x              }
-                { \frac{1}{x} \sqrt{x^2+y^2} }
-      \\&= \frac{ 1}
-                { \sqrt{\frac{x^2}{x^2}+\frac{y^2}{x^2}}}
-      \\&= \frac{ 1}
-                { \sqrt{1+z^2} }
-        && \text{by definition of $z$}
-        && \text{\pref{item:trig_inverse_z}}
-    \end{align*}
-\end{enumerate}
+Let $\theta\eqd\atan(z)$.
+Then $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ and $\tan(\theta)=z$ \xref{def:atan}, and so $\cos(\theta)>0$ \xref{prop:tan_bij}.
+\begin{align*}
+  1+z^2
+    &= 1+\frac{\sin^2(\theta)}{\cos^2(\theta)}
+    && \text{by $\tan(\theta)=z$}&&\text{\xref{def:tan}}
+  \\&= \frac{\cos^2(\theta)+\sin^2(\theta)}{\cos^2(\theta)}
+  \\&= \frac{1}{\cos^2(\theta)}
+    && \text{by $\cos^2+\sin^2=1$ result}&&\text{\xref{thm:ccss1}}
+\end{align*}
+Because $\cos(\theta)>0$, taking the positive square root gives
+$\ds\cos\brs{\atan(z)}=\cos(\theta)=\frac{1}{\sqrt{1+z^2}}$.
 \end{proof}
+
+\begin{remark}
+For $z>0$ this is the familiar right-triangle picture:\\
+\begin{tabular}[t]{lc}
+  \begin{tabular}{l}
+    Let $x$ be the adjacent side length,
+    \\$y$ the opposite side length,
+    \\$r$ the hypotenuse length, and
+    \\$\theta$ the angle between side $r$ and side $x$ of a right triangle.
+  \end{tabular}%
+  &
+  \tbox{\includegraphics{../common/math/graphics/pdfs/unitcircle_xyr.pdf}}
+\end{tabular}
+\\With $z=\frac{y}{x}$,
+$\ds\cos(\theta)=\frac{x}{r}=\frac{x}{\sqrt{x^2+y^2}}=\frac{1}{\sqrt{1+z^2}}$.
+\end{remark}
