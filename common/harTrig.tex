@@ -25,7 +25,7 @@
   \citorpg{gelfand1964}{242}{0821820222}
   }
 %---------------------------------------
-Let $\opair{\F}{\invo}$ be a $\invo$-algebra a (\structe{star algebra}).
+Let $\opair{\F}{\invo}$ be a $\invo$-algebra (\structe{star algebra}).
 \defbox{
   \begin{array}{MLcLC}
     The \structd{real part}      of $x$ is defined as & \hxs{\Re} x &\eqd& \frac{1}{2  }\Big( x+ x^\invo \Big) & \forall x\in\F \\
@@ -40,13 +40,13 @@ There are several ways of defining the sine and cosine functions, including the 
   %the words \hie{jya} and \hie{kojya} originally appearing in the
   %\href{http://www-history.mcs.st-andrews.ac.uk/BirthplaceMaps/Places/India.html}{Indian}
   %manuscript \citer{aryabhata}.
-  The term \hie{sine} originally came from the Hindu word \hie{jiva} and
-  later adapted to the Arabic word \hie{jiba}.
-  Abrabic-Latin translator
+  The term \hie{sine} originally came from the Sanskrit word \hie{jiva} (also \hie{jya}) and
+  was later adapted to the Arabic word \hie{jiba}.
+  Arabic-Latin translator
   \href{http://en.wikipedia.org/wiki/Robert_of_Chester}{Robert of Chester}
   apparently confused this word  with the Arabic word \hie{jaib},
-  which means ``bay" or ``inlet"---
-  thus resulting in the Latin translation \hie{sinus}, which also means ``bay" or ``inlet".
+  which means ``bay'' or ``inlet''---
+  thus resulting in the Latin translation \hie{sinus}, which also means ``bay'' or ``inlet''.
   %All six trigonometric functions first appeared in the European manuscript \citer{rheticus}.
   Reference: %\url{http://en.wikipedia.org/wiki/History_of_trigonometric_functions}
   \citerpg{boyer1991}{252}{0471543977}
@@ -99,7 +99,7 @@ There are several ways of defining the sine and cosine functions, including the 
       %\sin\fvx \eqd \frac{1}{2i}\brp{e^{i\fvx}-e^{-i\fvx}}
     $
 
-  \item {\bf Polynomial:}
+  \item {\bf Power series:}
     Let $\ds\sum_{n=0}^\infty x_n \eqd \lim_{\xN\to\infty}\sum_{n=0}^\xN x_n$ in some topological space\ifsxref{series}{def:suminf}.
     The sine and cosine functions can be defined in terms of \fncte{Taylor expansion}s such
     that\footnote{
@@ -110,7 +110,7 @@ There are several ways of defining the sine and cosine functions, including the 
       \[\begin{array}{rc>{\ds}l c>{\ds}l}
         \cos(x)
           &\eqd& \sum_{n=0}^\infty \frac{(-1)^n }{(2n)!} \; x^{2n}
-          &=& 1 - \frac{x^2}{2} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots
+          &=& 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots
         \\
         \sin(x)
           &\eqd& \sum_{n=0}^\infty  \frac{(-1)^{n}}{(2n+1)!} \; x^{2n+1}
@@ -133,7 +133,7 @@ There are several ways of defining the sine and cosine functions, including the 
 
 
   \item {\bf Partial fraction expansion:}
-    The sine function can be defined in terms of a partial fraction expansion such
+    The sine and cosine functions can be defined in terms of partial fraction expansions such
     that\footnote{
       \citerp{as}{75}
       %\url{http://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP?Page=75} \\
@@ -146,10 +146,12 @@ There are several ways of defining the sine and cosine functions, including the 
                   }
         \qquad\qquad
           \cos(x) \eqd
-            \mcom{\brp{\frac{1}{x} + 2x\; \sum_{n=1}^\infty \frac{1}{x^2-(n\pi)^2}}}
-                 {$\cot(x)$}
-            \sin(x)
+            \frac{1}{\ds
+                     \pi\sum_{n=0}^\infty \frac{(-1)^n(2n+1)}{\brp{n+\frac{1}{2}}^2\pi^2-x^2}
+                    }
       \]
+      At each point where a term of a denominator has a pole,
+      the expression is extended by continuity (its value there is $0$).
 
 
   \item {\bf Differential operator:} The sine and cosine functions can be defined
@@ -201,7 +203,7 @@ Support for such an approach includes the following:
   \item Both sine and cosine are very easily
         represented analytically as polynomials with coefficients involving
         the operator $\opDif$ \xref{thm:cos_taylor}.
-  \item All solutions of homogeneous second order differential equations
+  \item When $\opDiff\ff = -\ff$, all solutions of homogeneous second order differential equations in $\ff(x)$
         are linear combinations of sine and cosine \xref{thm:D2f_cos_sin}.
   \item Sine and cosine themselves are related to each other in terms of
         the differentiation operator \xref{thm:Dcos}.
@@ -224,8 +226,8 @@ Support for such an approach includes the following:
   }
 \label{def:cos}
 %--------------------------------------
-Let $\spC$ be the \structe{space of all continuously differentiable real functions}
-and $\opDif\in\clOcc$ the differentiation operator.
+Let $\spC$ be the \structe{space of all entire functions}---the functions $\ff\in\clFcc$ that are differentiable at every point of $\C$---%
+and $\opDif\in\clOcc$ the (complex) differentiation operator.
 \defboxt{%
   The function $\ff\in\clFcc$ is the \fnctd{cosine} function $\hxs{\cos(x)}\eqd\ff(x)$ if
   \\\indentx$\begin{array}{FrclDD}
@@ -253,6 +255,21 @@ Let $\spC$ and $\opDif\in\clOcc$ be defined as in definition of $\cos(x)$ \xref{
   \end{array}$}
 \end{definition}
 
+%--------------------------------------
+\begin{definition}
+\label{def:tan}
+\label{def:cot}
+\label{def:sec}
+\label{def:csc}
+%--------------------------------------
+\defbox{\begin{array}{rc>{\ds}lC}
+  \tan(x) &\eqd& \frac{\sin(x)}{\cos(x)} & \forall x\in\C \st \cos(x)\neq0\\
+  \cot(x) &\eqd& \frac{\cos(x)}{\sin(x)} & \forall x\in\C \st \sin(x)\neq0\\
+  \sec(x) &\eqd& \frac{1}{\cos(x)}       & \forall x\in\C \st \cos(x)\neq0\\
+  \csc(x) &\eqd& \frac{1}{\sin(x)}       & \forall x\in\C \st \sin(x)\neq0
+\end{array}}
+\end{definition}
+
 %\defbox{\indxs{\cos}\indxs{\sin}%
 %  \begin{array}{l@{\qquad}lll}
 %    \mc{4}{l}{\text{The \hid{cosine} function \text{$\cos(x)$ is the function $\ff\in\spC$ that satisfies the following conditions:}}}\\
@@ -275,7 +292,7 @@ Let $\spC$ and $\opDif\in\clOcc$ be defined as in definition of $\cos(x)$ \xref{
 \label{def:pi}
 %--------------------------------------
 \defboxt{
-  Let $\pi$ (``pi") be defined as the element in $\R$ such that
+  Let $\pi$ (``pi'') be defined as the element in $\R$ such that
   \\\indentx$\begin{array}{DrclD}
     (1). & \ds\cos\brp{\frac{\pi}{2}} &=& 0 & and \\
     (2). & \pi &>& 0 & and \\
@@ -295,8 +312,8 @@ Let $\spC$ and $\opDif\in\clOcc$ be defined as in definition of $\cos(x)$ \xref{
   }
 \label{lem:D2f-f}
 %--------------------------------------
-Let $\spC$ be the \structe{space of all continuously differentiable real functions}
-and $\opDif\in\clOcc$ the differentiation operator.
+Let $\spC$ be the \structe{space of all entire functions}---the functions $\ff\in\clFcc$ that are differentiable at every point of $\C$---%
+and $\opDif\in\clOcc$ the (complex) differentiation operator.
 \lemboxt{
   $\ds\brb{\brn{\opDiff\ff} +  \ff = 0}$
   $\ds\qquad\iff$
@@ -309,46 +326,57 @@ and $\opDif\in\clOcc$ the differentiation operator.
     &=& \Bigg(\ff(0) + \brs{\opDif\ff}(0)x\Bigg)
        -\brp{ \frac{\ff(0)}{2!}x^2 + \frac{\brs{\opDif\ff}(0)}{3!}x^3 }
        + \brp{\frac{\ff(0)}{4!}x^4 + \frac{\brs{\opDif\ff}(0)}{5!}x^5 }
-       \cdots
+       - \cdots
   \end{array}\right\}$
   }
 \end{lemma}
 \begin{proof}
-Let $\ff^\prime(x)\eqd\opDif\ff(x)$.
-\begin{align*}
-  \ff^{\prime\prime\prime}(x) &= -\brs{\opDif\ff}(x)  \\
-  \ff^{(4)}(x) &= -\brs{\opDif\ff}(x) &= -\brs{\opDiff\ff}(x) &= \ff(x)
-\end{align*}
-\begin{align*}
-  \intertext{1. Proof that
-    $\brs{\opDiff\ff}(x) + \ff(x) = 0 \implies
-     \ff(x)=\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}$:
-    }
-  \ff(x)
-    &= \sum_{n=0}^\infty \frac{\ff^{(n)}(0)}{n!} x^n
-       \qquad\text{by Taylor expansion\ifsxref{polynom}{thm:taylor}}
-  \\&= \ff(0) + \brs{\opDif\ff}(0)x - \frac{\brs{\opDiff\ff}(0)}{2!}x^2 - \frac{\ff^3(0)}{3!}x^3
-    + \frac{\ff^4(0)}{4!}x^4 + \frac{\ff^5(0)}{5!}x^5 - \cdots
-  \\&= \ff(0) + \brs{\opDif\ff}(0)x - \frac{\ff(0)}{2!}x^2 - \frac{\brs{\opDif\ff}(0)}{3!}x^3
-    + \frac{\ff(0)}{4!}x^4 + \frac{\brs{\opDif\ff}(0)}{5!}x^5 - \cdots
-  \\&=\ff(x)=\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}
-  %
-  \intertext{2. Proof that
-    $\brs{\opDiff\ff}(x) + \ff(x) = 0 \impliedby
-     \ff(x)=\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}$:
-    }
-  \brs{\opDiff\ff}(x)
-    &= \opDif\opDif \brs{\ff(x)}
-  \\&= \opDif\opDif {\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}} }
-    && \text{by right hypothesis}
-  \\&= \sum_{n=1}^\infty (-1)^n \brs{\frac{(2n)(2n-1)\ff(0)}{(2n)!}x^{2n-2} + \frac{(2n+1)(2n)\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n-1}}
-  \\&= \sum_{n=1}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n-2)!}x^{2n-2} + \frac{\brs{\opDif\ff}(0)}{(2n-1)!}x^{2n-1}}
-  \\&= \sum_{n=0}^\infty (-1)^{n+1} \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}
-  \\&= - \ff(x)
-    && \text{by right hypothesis}
-\end{align*}
-\end{proof}
+\begin{enumerate}
+  \item Let $\ff^\prime(x)\eqd\opDif\ff(x)$.
+  \item Proof that $\ds\brs{\opDiff\ff}(x) + \ff(x) = 0 \implies
+    \ff(x)=\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}$:
+    \begin{align*}
+      \ff^{\prime\prime}(x)
+        &= -\ff(x)
+           \qquad\text{by $\opDiff\ff +  \ff = 0$ hypothesis}
+      \\
+      \ff^{\prime\prime\prime}(x)
+        &= -\brs{\opDif\ff}(x)
+      \\
+      \ff^{(4)}(x) &= -\brs{\opDiff\ff}(x) = \ff(x)
+      \\
+      \ff^{(5)}(x) &= \brs{\opDif\ff}(x)
+      \\
+      \intertext{So every derivative $\ff^{(n)}$ is one of $\pm\ff$ or $\pm\ff^\prime$.
+        Both are continuous on the segment from $0$ to $x$: $\ff$ because it is differentiable,
+        and $\ff^\prime$ because $\ff^{\prime\prime}=-\ff$ exists.
+        Hence there is an $M$ with $\abs{\ff^{(n)}}\le M$ on that segment for every $n$, and}
+      \ff(x)
+        &= \sum_{n=0}^\infty \frac{\ff^{(n)}(0)}{n!} x^n
+           \qquad\text{by Taylor's theorem with bounded derivatives\ifsxref{polynom}{cor:taylor_bnd}}
+      \\&= \ff(0) + \brs{\opDif\ff}(0)x + \frac{\brs{\opDiff\ff}(0)}{2!}x^2 + \frac{\ff^{(3)}(0)}{3!}x^3
+        + \frac{\ff^{(4)}(0)}{4!}x^4 + \frac{\ff^{(5)}(0)}{5!}x^5 + \cdots
+      \\&= \ff(0) + \brs{\opDif\ff}(0)x - \frac{\ff(0)}{2!}x^2 - \frac{\brs{\opDif\ff}(0)}{3!}x^3
+        + \frac{\ff(0)}{4!}x^4 + \frac{\brs{\opDif\ff}(0)}{5!}x^5 - \cdots
+      \\&=\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}
+    \end{align*}
 
+  \item Proof that $\brs{\opDiff\ff}(x) + \ff(x) = 0 \impliedby
+   \ff(x)=\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}$:
+   \begin{align*}
+     \brs{\opDiff\ff}(x)
+       &= \opDif\opDif \brs{\ff(x)}
+     \\&= \opDif\opDif {\sum_{n=0}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}} }
+       && \text{by right hypothesis}
+     \\&= \sum_{n=1}^\infty (-1)^n \brs{\frac{(2n)(2n-1)\ff(0)}{(2n)!}x^{2n-2} + \frac{(2n+1)(2n)\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n-1}}
+       && \text{term by term: both series converge for all $x$ by the \thme{ratio test}}
+     \\&= \sum_{n=1}^\infty (-1)^n \brs{\frac{\ff(0)}{(2n-2)!}x^{2n-2} + \frac{\brs{\opDif\ff}(0)}{(2n-1)!}x^{2n-1}}
+     \\&= \sum_{n=0}^\infty (-1)^{n+1} \brs{\frac{\ff(0)}{(2n)!}x^{2n} + \frac{\brs{\opDif\ff}(0)}{(2n+1)!}x^{2n+1}}
+     \\&= - \ff(x)
+       && \text{by right hypothesis}
+   \end{align*}
+\end{enumerate}
+\end{proof}
 
 %--------------------------------------
 \begin{theorem}[\thmd{Taylor series for cosine/sine}]
@@ -362,12 +390,12 @@ Let $\ff^\prime(x)\eqd\opDif\ff(x)$.
   \cos(x)
     &=& \sum_{n=0}^\infty (-1)^n \frac{x^{2n}}{(2n)!}
     &=& 1 - \frac{x^2}{2} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots
-    & \forall x\in\R
+    & \forall x\in\C
   \\
   \sin(x)
     &=& \sum_{n=0}^\infty  (-1)^{n}\frac{x^{2n+1}}{(2n+1)!}
     &=& x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots
-    & \forall x\in\R
+    & \forall x\in\C
 \end{array}}
 \end{theorem}
 \begin{proof}
@@ -404,8 +432,8 @@ Let $\ff^\prime(x)\eqd\opDif\ff(x)$.
 \label{thm:cos-x}
 %--------------------------------------
 \thmbox{\begin{array}{rcc|rcrCD}
-  \cos(0) &=& 1  & \cos(-x) &=&  \cos(x) & \forall x\in\R & (\prope{even})\\
-  \sin(0) &=& 0  & \sin(-x) &=& -\sin(x) & \forall x\in\R & (\prope{odd})
+  \cos(0) &=& 1  & \cos(-x) &=&  \cos(x) & \forall x\in\C & (\prope{even})\\
+  \sin(0) &=& 0  & \sin(-x) &=& -\sin(x) & \forall x\in\C & (\prope{odd})
 \end{array}}
 \end{theorem}
 \begin{proof}
@@ -435,8 +463,8 @@ Let $\ff^\prime(x)\eqd\opDif\ff(x)$.
     &= (-x) - \frac{(-x)^3}{3!} + \frac{(-x)^5}{5!} - \frac{(-x)^7}{7!} + \cdots
     && \text{by \thme{Taylor series for sine}}
     && \text{\xref{thm:sin_taylor}}
-  \\&= -\brs{x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots}
-  \\&= \sin(x)
+  \\&= -\mcom{\brs{x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots}}{$\sin(x)$}
+  \\&= -\sin(x)
     && \text{by \thme{Taylor series for sine}}
     && \text{\xref{thm:sin_taylor}}
 \end{align*}
@@ -487,6 +515,10 @@ Let $\ff^\prime(x)\eqd\opDif\ff(x)$.
 
 %--------------------------------------
 \begin{proposition}
+\footnote{
+  \citerp{rosenlicht}{158}
+  }
+\label{prop:pi}
 %--------------------------------------
 Let $\pi$ be defined as in \prefpp{def:pi}.
 \propbox{\begin{array}{DM}
@@ -495,36 +527,33 @@ Let $\pi$ be defined as in \prefpp{def:pi}.
 \end{array}}
 \end{proposition}
 \begin{proof}
-\begin{align*}
-  \cos(1)
-    &> 0
-    && \text{by \prefp{lem:cos12}}
-  \\
-  \cos(2)
-    &< 0
-    && \text{by \prefp{lem:cos12}}
-  \\
-    \implies& 1<\frac{\pi}{2}<2
-  \\\implies& 2<\pi<4
-\end{align*}
+\begin{enumerate}
+  \item $\cos(1)>0$ and $\cos(2)<0$ \xref{lem:cos12}, and $\cos$ is continuous (it is differentiable).
+        By the \thme{Intermediate Value Theorem}, $\cos(c)=0$ for some $c\in\intoo{1}{2}$.
+  \item For $x\in\intoo{0}{2}$, $\opDif\cos(x)=-\sin(x)<0$ \xxref{thm:Dcos}{lem:sin02}.
+        By the \thme{Mean Value Theorem}, $\cos$ is strictly decreasing on $\intcc{0}{2}$.
+  \item Hence $c$ is the only zero of $\cos$ in $\intcc{0}{2}$, and $\cos(x)>0$ for all $x\in\intco{0}{c}$.
+        So $c$ is the smallest positive zero of $\cos$, which means $\pi=2c$ exists \xref{def:pi}, proving (A).
+  \item $1<c<2 \implies 2<\pi<4$, proving (B).
+\end{enumerate}
 \end{proof}
 
 %--------------------------------------
-\begin{theorem}
+\begin{theorem}[\thmd{second order ODE solutions}]
 \footnote{
   \citerp{rosenlicht}{157}.
   }
 \label{thm:D2f_cos_sin}
 %--------------------------------------
-Let $\spC$ be the space of all continuously differentiable real functions
-and $\opDif\in\clOcc$ the differentiation operator.
+Let $\spC$ be the \structe{space of all entire functions}---the functions $\ff\in\clFcc$ that are differentiable at every point of $\C$---%
+and $\opDif\in\clOcc$ the (complex) differentiation operator.
 Let $\ff^\prime(0) \eqd \brs{\opDif\ff}(0)$.
 \thmbox{
   \brb{\opDiff\ff + \ff=0}
   %     {\fncte{2nd order homogeneous differential equation}}
   \quad\iff\quad
   \brb{\ff(x) = \ff(0)\,\cos(x) + \ff^\prime(0)\,\sin(x)}
-  \qquad\msizes\forall\ff\in\spC,\,\forall x\in\R
+  \qquad\msizes\forall\ff\in\spC,\,\forall x\in\C
 }
 \end{theorem}
 \begin{proof}
@@ -553,24 +582,24 @@ Let $\ff^\prime(0) \eqd \brs{\opDif\ff}(0)$.
 \end{align*}
 \end{proof}
 
-%--------------------------------------
-\begin{remark}
-%--------------------------------------
-The general solution for the \prope{non-homogeneous} equation
-$\opDiff\ff(x) + \ff(x) = \fg(x)$
-with initial conditions $\ff(a)=1$ and $\ff^\prime(a)=\rho$ is
-\indentx$\ff(x) = \cos(x) + \rho\sin(x) + \int_a^x \fg(y) \sin(x-y) \dy$.
-This type of equation is called a \fncte{Volterra integral equation of the second type}.
-References:
-  \citerp{folland}{371},
-  \citer{liouville1839}.
-  %\citerp{carothers???}{3}
-Volterra equation references:
-  \citerp{pedersen2000}{99},
-  %\citerp{michel1993}{97},
-  \citer{lalescu1908},
-  \citer{lalescu1911}
-\end{remark}
+%%--------------------------------------
+%\begin{remark}
+%%--------------------------------------
+%The general solution for the \prope{non-homogeneous} equation
+%$\opDiff\ff(x) + \ff(x) = \fg(x)$
+%with initial conditions $\ff(a)=1$ and $\ff^\prime(a)=\rho$ is
+%\indentx$\ff(x) = \cos(x) + \rho\sin(x) + \int_a^x \fg(y) \sin(x-y) \dy$.
+%This type of equation is called a \fncte{Volterra integral equation of the second type}.
+%References:
+%  \citerp{folland}{371},
+%  \citer{liouville1839}.
+%  %\citerp{carothers???}{3}
+%Volterra equation references:
+%  \citerp{pedersen2000}{99},
+%  %\citerp{michel1993}{97},
+%  \citer{lalescu1908},
+%  \citer{lalescu1911}
+%\end{remark}
 
 %--------------------------------------
 \begin{theorem}
@@ -692,13 +721,15 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 \begin{definition}
 \label{def:exp}
 %--------------------------------------
+Let $\spC$ and $\opDif\in\clOcc$ be defined as in definition of $\cos(x)$ \xref{def:cos}.
 \defboxt{%
   The function $\ff\in\clFcc$ is the \hid{exponential function} $\hxs{\exp(ix)}\eqd\ff(x)$ if
   \\\indentx$\begin{array}{FrclDD}
       1. & \brn{\opDiff\ff}+\ff &=&0  & (second order homogeneous differential equation) & and \\
       2. & \ff(0)               &=&1  & (first initial condition)                        & and \\
       3. & \brs{\opDif\ff}(0)   &=&i  & (second initial condition).                      &
-  \end{array}$}
+  \end{array}$
+  \\For every $z\in\C$, $e^{z}\eqd\exp(z)\eqd\ff(-iz)$.}
 \end{definition}
 %\begin{proof}
 %\begin{align*}
@@ -726,7 +757,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 \label{thm:eid}
 %--------------------------------------
 \thmbox{
-  e^{ix} = \cos(x) + i\sin(x) \qquad\scy \forall x\in\R
+  e^{ix} = \cos(x) + i\sin(x) \qquad\scy \forall x\in\C
 }
 \end{theorem}
 \begin{proof}
@@ -775,7 +806,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 \label{cor:eid}
 %--------------------------------------
 \corbox{
-  e^{ix} = \sum_{n\in\Znn} \frac{(ix)^n}{n!} \qquad\scy\forall x\in\R
+  e^{ix} = \sum_{n\in\Znn} \frac{(ix)^n}{n!} \qquad\scy\forall x\in\C
 }
 \end{corollary}
 \begin{proof}
@@ -841,6 +872,35 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 \end{align*}
 \end{proof}
 
+%--------------------------------------
+\begin{corollary}
+\label{cor:trig_ceesee_C}
+%--------------------------------------
+\corbox{\begin{array}{rc>{\ds}lC | rc>{\ds}lC}
+   \cos(z) &=& \frac{e^{iz} + e^{-iz}}{2 } & \forall z\in\C &
+   \sin(z) &=& \frac{e^{iz} - e^{-iz}}{2i} & \forall z\in\C
+  \end{array}}
+\end{corollary}
+\begin{proof}
+\begin{align*}
+  \frac{e^{iz} + e^{-iz}}{2}
+    &= \frac{\brs{\cos(z)+i\sin(z)} + \brs{\cos(-z)+i\sin(-z)}}{2}
+    && \text{by \thme{Euler's Identity}}
+    && \text{\xref{thm:eid}}
+  \\&= \frac{\brs{\cos(z)+i\sin(z)} + \brs{\cos(z)-i\sin(z)}}{2}
+    && \text{by \prefp{thm:cos-x}}
+  \\&= \cos(z)
+  \\
+  \frac{e^{iz} - e^{-iz}}{2i}
+    &= \frac{\brs{\cos(z)+i\sin(z)} - \brs{\cos(-z)+i\sin(-z)}}{2i}
+    && \text{by \thme{Euler's Identity}}
+    && \text{\xref{thm:eid}}
+  \\&= \frac{\brs{\cos(z)+i\sin(z)} - \brs{\cos(z)-i\sin(z)}}{2i}
+    && \text{by \prefp{thm:cos-x}}
+  \\&= \sin(z)
+\end{align*}
+\end{proof}
+
 
 
 %--------------------------------------
@@ -860,11 +920,11 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
   e^{\alpha}\:e^{\beta}
     &= \brp{\sum_{n\in\Znn} \frac{\alpha^n}{n!}} \:
        \brp{\sum_{m\in\Znn} \frac{\beta^m}{m!} }
-    && \text{by \prefp{cor:eid}}
+    && \text{by \prefp{cor:eid} with $x\eqd-i\alpha$ and $x\eqd-i\beta$}
   \\&= \sum_{n\in\Znn} \sum_{k=0}^n
        \frac{\alpha^k}{k!} \:
        \frac{\beta^{n-k}}{(n-k)!}
-    && \ifdochas{series}{\text{by \prefp{cor:seq_mult}}}
+    && \text{by Cauchy product (both series converge absolutely)\ifsxref{series}{cor:seq_mult}}
   \\&= \sum_{n\in\Znn}  \sum_{k=0}^n
        \frac{n!}{n!}
        \frac{\alpha^k}{k!} \:
@@ -876,10 +936,9 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
        \binom{n}{k}
        \alpha^k \: \beta^{n-k}
   \\&= \sum_{n\in\Znn} \frac{\brp{\alpha+\beta}^n}{n!}
-    && \text{by the \thme{Binomial Theorem}}
-    && \text{\ifsxref{polynom}{thm:binomial}}
+    && \text{by the \thme{Binomial Theorem}\ifsxref{polynom}{thm:binomial}}
   \\&= e^{\alpha+\beta}
-    && \text{by \prefp{cor:eid}}
+    && \text{by \prefp{cor:eid} with $x\eqd-i(\alpha+\beta)$}
 \end{align*}
 \end{proof}
 
@@ -906,7 +965,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
   \\&= \frac{e^{i x} e^{i\frac{\pi}{2}} +
              e^{-i x} e^{-i\frac{\pi}{2}}
             }{2}
-    && \text{by $e^{\alpha\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
+    && \text{by $e^{\alpha+\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
   \\&= \frac{e^{i x}(i) + e^{-i x}(-i)}{2}
     && \text{by \prefp{prop:eipi2}}
   \\&= \frac{e^{i x} - e^{-i x}}{-2i}
@@ -922,7 +981,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
   \\&= \frac{e^{i x} e^{-i\frac{\pi}{2}} +
              e^{-i x} e^{+i\frac{\pi}{2}}
             }{2}
-    && \text{by $e^{\alpha\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
+    && \text{by $e^{\alpha+\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
   \\&= \frac{e^{i x}(-i) + e^{-i x}(i)}{2}
     && \text{by \prefp{prop:eipi2}}
   \\&= \frac{e^{i x} - e^{-i x}}{2i}
@@ -970,47 +1029,24 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
          \\&= \frac{1}{2}\cos(x+y) + \frac{1}{2}\cos(x-y)
     \end{align*}
 
-  \item Proof for (A) using \fncte{Volterra integral equation} \xref{thm:D2f_cos_sin}\\
-        (differential equation method requiring only \structe{real number system} $\R$):
-    {\begin{align*}
-      &\ff(x)\eqd\sfrac{1}{2}\cos(x-y)+\sfrac{1}{2}\cos(x+y)
-      \\&\quad\implies \opDif\ff(x)  = -\sfrac{1}{2}\sin(x-y)-\sfrac{1}{2}\sin(x+y)   && \text{by \prefp{thm:Dcos}}
-      \\&\quad\implies \opDiff\ff(x) = -\sfrac{1}{2}\cos(x-y)-\sfrac{1}{2}\cos(x+y)   && \text{by \prefp{thm:Dcos}}
-      \\&\quad\implies \opDiff\ff(x)+\ff(x) = 0                                       && \text{by \prope{additive inverse} property\hspace{23mm}\mbox{}}
-      \\&\quad\implies\mathrlap{%
-          \mcom{\sfrac{1}{2}\cos(x-y)+\sfrac{1}{2}\cos(x+y)}{$\ff(x)$}
-        = \mcom{\brs{\sfrac{1}{2}\cos(0-y)+\sfrac{1}{2}\cos(0+y)}}{$\ff''(0)$}\cos(x)
-        + \mcom{\brs{-\sfrac{1}{2}\sin(0-y)-\sfrac{1}{2}\sin(0+y)}}{$\ff'(0)$}\sin(x)
-        }
-      \\&\quad\implies \sfrac{1}{2}\cos(x-y)+\sfrac{1}{2}\cos(x+y) = \cos{y}\cos{x} + 0\sin(x)
-      \\&\quad\implies \cos{x}\cos{y} = \sfrac{1}{2}\cos(x-y)+\sfrac{1}{2}\cos(x+y)
-    \end{align*}}
-
-  \item Proof for (B) using \thme{Euler formulas} \xref{cor:trig_ceesee}:
-      %\begin{align*}
-      %  \sin x \sin y
-      %       &= \cos\brp{x-\frac{\pi}{2}}\cos\brp{y-\frac{\pi}{2}}
-      %       && \text{by \thme{shift identities}}
-      %       && \text{\xref{thm:trig_shift}}
-      %     \\&= \frac{1}{2}\cos\brp{x-\frac{\pi}{2}+y-\frac{\pi}{2}} + \frac{1}{2}\cos\brp{x-\frac{\pi}{2}-y+\frac{\pi}{2}}
-      %       && \text{by (A)}
-      %     \\&= \frac{1}{2}\cos\brp{x+y-\pi} + \frac{1}{2}\cos\brp{x-y}
-      %     \\&= \frac{1}{2}\cos(x-y) - \frac{1}{2}\cos(x+y)
-      %       && \text{by \prefp{thm:trig_sign}}
-      %\end{align*}}
+  \item Proof for (A) using \thme{second order ODE solutions} \xref{thm:D2f_cos_sin}---a differential equation method\\
+        that does not use the complex exponential:
+    \\$\begin{array}{l>{\ds}r@{\,}>{\ds}lc>{\ds}lM}
+                &         & \ff(x)         &\eqd&  \sfrac{1}{2}\cos(x-y) + \sfrac{1}{2}\cos(x+y)
+     \\\implies & \opDif  & \ff(x)         & =  & -\sfrac{1}{2}\sin(x-y) - \sfrac{1}{2}\sin(x+y) & \text{by \prefp{thm:Dcos}}
+     \\\implies & \opDiff & \ff(x)         & =  & -\sfrac{1}{2}\cos(x-y) - \sfrac{1}{2}\cos(x+y) & \text{by \prefp{thm:Dcos}}
+     \\\implies & \opDiff & \ff(x) +\ff(x) & =  & 0                                              & \text{by \prope{additive inverse} property}
+    \end{array}$
     \begin{align*}
-      \sin x \sin y
-        &= \left(\frac{e^{ix} - e^{-ix}}{2i} \right)\left(\frac{e^{iy} - e^{-iy}}{2i} \right)
-        && \text{by \prefp{cor:trig_ceesee}}
-      \\&= \frac{e^{i(x+y)} - e^{i(x-y)} - e^{i(-x+y)} + e^{i(-x-y)} }{-4}
-      \\&= \frac{e^{i(x+y)} + e^{-i(x+y)} - e^{i(x-y)} - e^{-i(x-y)} }{-4}
-      \\&= \frac{e^{i(x+y)} + e^{-i(x+y)}}{-4} - \frac{e^{i(x-y)} + e^{-i(x-y)} }{-4}
-      \\&= \frac{2\cos(x-y)}{4} - \frac{2\cos(x+y)}{4}
-        && \text{by \prefp{cor:trig_ceesee}}
-      \\&= \frac{1}{2}\cos(x-y) - \frac{1}{2}\cos(x+y)
-    \end{align*}
+      \implies \mcom{  \sfrac{1}{2}\cos(x-y) + \sfrac{1}{2}\cos(x+y)} {$\ff (x)$}
+        &= \mcom{\brs{ \sfrac{1}{2}\cos(0-y) + \sfrac{1}{2}\cos(0+y)}}{$\ff (0)$}\cos(x)
+         + \mcom{\brs{-\sfrac{1}{2}\sin(0-y) - \sfrac{1}{2}\sin(0+y)}}{$\ff'(0)$}\sin(x)
+      \\&  \text{by \thme{second order ODE solutions} \xref{thm:D2f_cos_sin}}
+      \\&= \cos{y}\cos{x} + 0\cdot\sin(x)
+      \\&= \cos{x}\cos{y} \qquad\text{by \prope{commutative} property}
+   \end{align*}
 
-  \item Proofs for (C) and (D) using (A) and (B):
+  \item Proofs for (B) and (C) using (A):
     \begin{align*}
        \cos x \sin y
             &= \cos\brp{x}\cos\brp{y-\frac{\pi}{2}}
@@ -1022,30 +1058,28 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
            && \text{by \thme{shift identities}}
            && \text{\xref{thm:trig_shift}}
          \\
-%       \cos x \sin y
-%            &= \left(\frac{e^{ix} + e^{-ix}}{2}\right)\left(   \frac{e^{iy} - e^{-iy}}{2i} \right)
-%            && \text{by \prefp{cor:trig_ceesee}}
-%          \\&= \frac{e^{i(x+y)} - e^{ i(x-y)} + e^{i(-x+y)} - e^{i(-x-y)} }{4i}
-%          \\&= \frac{e^{i(x+y)} - e^{-i(x+y)} -\left[ e^{ i(x-y)} - e^{-i(x-y)} \right] }{4i}
-%          \\&= \frac{2i\sin(x+y) -2i\sin(x-y) }{4i}
-%            && \text{by \prefp{cor:trig_ceesee}}
-%          \\&= \frac{1}{2}\sin(x+y) - \frac{1}{2}\sin(x-y)
-%\    \ \\
        \sin x \cos y
             &= \cos y \sin x
           \\&= \frac{1}{2}\sin\brp{y+x} - \frac{1}{2}\sin\brp{y-x}
             && \text{by (B)}
           \\&= \frac{1}{2}\sin\brp{x+y} + \frac{1}{2}\sin\brp{x-y}
             && \text{by \prefp{thm:sin-x}}
-%   \sin x \cos y
-%        &= \left(\frac{e^{ix} - e^{-ix}}{2} \right)\left(  \frac{e^{iy} + e^{-iy}}{2i} \right)
-%        && \text{by \prefp{cor:trig_ceesee}}
-%      \\&= \frac{e^{i(x+y)} + e^{ i(x-y)} - e^{i(-x+y)} - e^{i(-x-y)} }{4i}
-%      \\&= \frac{e^{i(x+y)} - e^{-i(x+y)} +\left[ e^{ i(x-y)} - e^{-i(x-y)} \right] }{4i}
-%      \\&= \frac{2i\sin(x+y) +2i\sin(x-y) }{4i}
-%        && \text{by \prefp{cor:trig_ceesee}}
-%      \\&= \frac{1}{2}\sin(x+y) + \frac{1}{2}\sin(x-y)
   \end{align*}
+
+  \item Proof for (D) using \thme{Euler formulas} \xref{cor:trig_ceesee}:
+    \begin{align*}
+      \sin x \sin y
+        &= \brp{ \frac{e^{ix} - e^{-ix}}{2i} } \brp{ \frac{e^{iy} - e^{-iy}}{2i} }   && \text{by \thme{Euler formulas}} && \text{\xref{cor:trig_ceesee}}
+      \\&= \frac{e^{i(x+y)} - e^{i(x-y)} - e^{i(-x+y)} + e^{i(-x-y)} }
+                {-4}
+      \\&= \frac{e^{i(x+y)} + e^{-i(x+y)} - e^{i(x-y)} - e^{-i(x-y)} }
+                {-4}
+      \\&= \frac{e^{i(x+y)} + e^{-i(x+y)}}{-4} - \frac{e^{i(x-y)} + e^{-i(x-y)} }
+                {-4}
+      \\&= \frac{2\cos(x-y)}{4} - \frac{2\cos(x+y)}
+                {4}                                                                  && \text{by \thme{Euler formulas}} && \text{\xref{cor:trig_ceesee}}
+      \\&= \frac{1}{2}\cos(x-y) - \frac{1}{2}\cos(x+y)
+    \end{align*}
 \end{enumerate}
 \end{proof}
 
@@ -1060,7 +1094,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 %--------------------------------------
 \propbox{\begin{array}{Drcr | Drcr | Drcr}
   (A).& \cos(\pi) &=& -1 & (C). & \cos(2\pi) &=&  1 & (E). & e^{i \pi} &=& -1\\
-  (B).& \sin(\pi) &=&  0 & (D). & \sin(2\pi) &=&  0 & (F). & e^{i2\pi} &=&  0
+  (B).& \sin(\pi) &=&  0 & (D). & \sin(2\pi) &=&  0 & (F). & e^{i2\pi} &=&  1
 \end{array}}
 \end{proposition}
 \begin{proof}
@@ -1126,19 +1160,19 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 \end{proof}
 
 %--------------------------------------
-\begin{theorem}[\thmd{double angle formulas}]
+\begin{theorem}[\thmd{angle addition formulas}]
 \footnote{Expressions for $\cos(\alpha+\beta)$, $\sin(\alpha+\beta)$, and $\sin^2\fvx$
   appear in works as early as \citer{almagest}.
   Reference: \url{http://en.wikipedia.org/wiki/History_of_trigonometric_functions}
   }
 \label{thm:trig_a+b}
-\label{thm:trig_double}
+\label{thm:trig_add}
 %--------------------------------------
 \thmbox{
 \begin{array}{Drcl@{\qquad}C}
    (A).& \hxs{\cos}(x+y)    &=& \ds \cos x \cos y - \sin x \sin y             & \forall x,y\in\R \\
    (B).& \hxs{\sin}(x+y)    &=& \ds \sin x \cos y + \cos x \sin y             & \forall x,y\in\R \\
-   (C).& \hxs{\tan}(x+y)    &=& \ds \frac{\tan x + \tan y}{1 - \tan x \tan y} & \forall x,y\in\R
+   (C).& \hxs{\tan}(x+y)    &=& \ds \frac{\tan x + \tan y}{1 - \tan x \tan y} & \forall x,y\in\R \st \cos x\cos y\cos(x+y)\neq0
 \end{array}
 }
 \end{theorem}
@@ -1155,7 +1189,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
         &&  \text{by \prefp{thm:trig_cs}}
     \end{align*}
 
-  \item Proof for (A) using \fncte{Volterra integral equation} \xref{thm:D2f_cos_sin}:
+  \item Proof for (A) using \thme{second order ODE solutions} \xref{thm:D2f_cos_sin}:
     \begin{align*}
       \ff(x)\eqd\cos(x+y) &\implies \opDif\ff(x)  = -\sin(x+y)   && \text{by \prefp{thm:Dcos}}
                         \\&\implies \opDiff\ff(x) = -\cos(x+y)   && \text{by \prefp{thm:Dcos}}
@@ -1184,17 +1218,16 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
   %\\ \\
      \tan(x+y)
        &= \frac{\sin(x+y)}{\cos(x+y)}
+       && \text{by definition of $\tan$ \xref{def:tan}}
      \\&= \frac{\sin x \cos y + \cos x \sin y}{\cos x \cos y - \sin x \sin y}
-       && \text{by (A)}
-     \\&= \brp{\frac{\sin x \cos y + \cos x \sin y}{\cos x \cos y - \sin x \sin y}}
-          \brp{\frac{ \cos x \cos y } {\cos x \cos y}}
-     \\&=\mathrlap{
-          \frac{\frac{\sin x \cos y}{\cos x \cos y}   + \frac{\cos x \sin y}{\cos x \cos y}}
-               {\frac{\cos x \cos y}{ \cos x \cos y } - \frac{\sin x \sin y}{ \cos x \cos y }}
-        = \frac{\frac{\sin x}{\cos x} + \frac{\sin y}{\cos y}}
-               {1 - \frac{\sin x}{\cos x} \frac{\sin y}{\cos y}}
-        = \frac{ \tan x  +  \tan y}{1 - \tan x \tan y}
-        }
+       && \text{by (A) and (B)}
+     \\&= \frac{\frac{\sin x \cos y}{\cos x \cos y} + \frac{\cos x \sin y}{\cos x \cos y}}
+               {\frac{\cos x \cos y}{\cos x \cos y} - \frac{\sin x \sin y}{\cos x \cos y}}
+       && \text{dividing numerator and denominator by $\cos x\cos y\neq0$}
+     \\&= \frac{\frac{\sin x}{\cos x} + \frac{\sin y}{\cos y}}
+               {1 - \frac{\sin x}{\cos x}\,\frac{\sin y}{\cos y}}
+     \\&= \frac{\tan x + \tan y}{1 - \tan x \tan y}
+       && \text{by definition of $\tan$ \xref{def:tan}}
   \end{align*}
 \end{enumerate}
 
@@ -1227,7 +1260,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
             \begin{align*}
               \cos(x+\pi)
                 &= \cos x \cos \pi - \sin x \sin \pi
-                && \text{by \thme{double angle formulas}}&&\text{\xref{thm:trig_double}}
+                && \text{by \thme{angle addition formulas}}&&\text{\xref{thm:trig_add}}
               \\&= \cos x (-1) - \sin x (0)
                 && \text{by $\cos\pi=-1$ result}&&\text{\xref{prop:cospi}}
               \\&= (-1)^1\cos x
@@ -1252,7 +1285,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
             &\eqd \cos\brp{x-\xN\pi}
             && \text{by definition of $\xN$}
           \\&= \cos(x)\cos(-\xN\pi)-\sin(x)\sin(-\xN\pi)
-            && \text{by \thme{double angle formulas}}&&\text{\xref{thm:trig_double}}
+            && \text{by \thme{angle addition formulas}}&&\text{\xref{thm:trig_add}}
           \\&= \cos(x)\cos(\xN\pi)+\sin(x)\sin(\xN\pi)
             && \text{by \prefp{thm:cos-x}}
           \\&= \cos(x)\cos(0+\xN\pi)+\sin(x)\sin(0+\xN\pi)
@@ -1271,13 +1304,15 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
             &= \frac{e^{i\brp{ x+\xM\pi}} + e^{ -i\brp{ x+\xM\pi} }}{2}
             && \text{by \thme{Euler formulas}}
             && \text{\xref{cor:trig_ceesee}}
-          \\&= e^{i\xM\pi} \brs{\frac{e^{ix} + e^{ -ix}}{2}}
-            && \text{by $e^{\alpha\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
-          \\&= \brp{e^{i\pi}}^\xM \cos x
-            && \text{by \thme{Euler formulas}}
-            && \text{\xref{cor:trig_ceesee}}
+          \\&= \frac{e^{ix}\,e^{i\xM\pi} + e^{-ix}\,e^{-i\xM\pi}}{2}
+            && \text{by $e^{\alpha+\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
+          \\&= \frac{e^{ix}\brp{e^{i\pi}}^\xM + e^{-ix}\brp{e^{-i\pi}}^\xM}{2}
+            && \text{by $e^{\alpha+\beta}=e^\alpha e^\beta$, applied $\abs{\xM}$ times}&&\text{\xref{thm:trig_eab}}
+          \\&= \frac{e^{ix}(-1)^\xM + e^{-ix}(-1)^\xM}{2}
+            && \text{by $e^{i\pi}=-1$ and $e^{-i\pi}=\sfrac{1}{e^{i\pi}}=-1$}&&\text{\xref{prop:expipi}}
+          \\&= (-1)^\xM\,\frac{e^{ix} + e^{-ix}}{2}
           \\&= (-1)^\xM \cos x
-            && \text{by $e^{i\pi}=-1$ result}&&\text{\xref{prop:expipi}}
+            && \text{by \thme{Euler formulas}}&&\text{\xref{cor:trig_ceesee}}
         \end{align*}
     \end{enumerate}
 
@@ -1293,10 +1328,8 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
           \item Base case $\xM=1$: \label{item:cosxMpiB_base}
             \begin{align*}
               \sin(x+\pi)
-                &= \sin x \cos \pi + \cos x \sin \pi
-                && \text{by \thme{double angle formulas}}&&\text{\xref{thm:trig_double}}
-              \\&= \sin x (-1) - \cos x (0)
-                && \text{by $\sin\pi=0$ results}&&\text{\xref{prop:cospi}}
+                &= \sin x \cos \pi + \cos x \sin \pi && \text{by \thme{angle addition formulas}}         &&\text{\xref{thm:trig_add}}
+              \\&= \sin x (-1) + (\cos x) (0)        && \text{by $\cos\pi=-1$ and $\sin\pi=0$ results} &&\text{\xref{prop:sinpi}}
               \\&= (-1)^1\sin x
             \end{align*}
 
@@ -1318,18 +1351,12 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
           \sin\brp{x+\xM\pi}
             &\eqd \sin\brp{x-\xN\pi}
             && \text{by definition of $\xN$}
-          \\&= \sin(x)\sin(-\xN\pi)-\sin(x)\sin(-\xN\pi)
-            && \text{by \thme{double angle formulas}}&&\text{\xref{thm:trig_double}}
-          \\&= \sin(x)\sin(\xN\pi)+\sin(x)\sin(\xN\pi)
-            && \text{by \prefp{thm:cos-x}}
-          \\&= \sin(x)\sin(0+\xN\pi)+\sin(x)\sin(0+\xN\pi)
-          \\&= \sin(x)(-1)^\xN\sin(0)+\sin(x)(-1)^\xN\sin(0)
-            && \text{by $\xM\ge0$ results}&&\text{\xref{item:cosxMpiB_gt0}}
-          \\&= (-1)^\xN\sin(x)
-            && \text{by $\scy\sin(0)=1$, $\scy\sin(0)=0$ results}&&\text{\xref{thm:sin0}}
-          \\&\eqd (-1)^{-\xM}\sin(x)
-            && \text{by definition of $\xN$}
-          \\&= (-1)^{\xM}\sin(x)
+          \\&= \sin(x) \cos(-\xN\pi)   + \cos(x) \sin(-\xN\pi)   && \text{by \thme{angle addition formulas}}                && \text{\xref{thm:trig_add}}
+          \\&= \sin(x) \cos(0+\xN\pi)  - \cos(x) \sin(0+\xN\pi)  && \text{by \prefp{thm:sin-x}}
+          \\&= \sin(x) (-1)^\xN\cos(0) - \cos(x) (-1)^\xN\sin(0) && \text{by $\xM\ge0$ results}                           && \text{\xref{item:cosxMpiB_gt0}}
+          \\&= (-1)^\xN\sin(x)                                   && \text{by $\scy\cos(0)=1$ and $\scy\sin(0)=0$ results} && \text{\xref{thm:sin0}}
+          \\&= (-1)^{-\xM} \sin x                                && \text{by definition $\xN\eqd-\xM$}
+          \\&= (-1)^{ \xM} \sin x
         \end{align*}
 
       \item Proof using complex exponential:
@@ -1338,12 +1365,15 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
             &= \frac{e^{i\brp{ x+\xM\pi}} - e^{ -i\brp{ x+\xM\pi} }}{2i}
             && \text{by \thme{Euler formulas}}
             && \text{\xref{cor:trig_ceesee}}
-          \\&= e^{i\xM\pi} \brs{\frac{e^{ix} - e^{ -ix}}{2i}}
-            && \text{by $e^{\alpha\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
-          \\&= \brp{e^{i\pi}}^\xM \sin x
-            && \text{by \thme{Euler formulas}}&&\text{\xref{cor:trig_ceesee}}
+          \\&= \frac{e^{ix}\,e^{i\xM\pi} - e^{-ix}\,e^{-i\xM\pi}}{2i}
+            && \text{by $e^{\alpha+\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
+          \\&= \frac{e^{ix}\brp{e^{i\pi}}^\xM - e^{-ix}\brp{e^{-i\pi}}^\xM}{2i}
+            && \text{by $e^{\alpha+\beta}=e^\alpha e^\beta$, applied $\abs{\xM}$ times}&&\text{\xref{thm:trig_eab}}
+          \\&= \frac{e^{ix}(-1)^\xM - e^{-ix}(-1)^\xM}{2i}
+            && \text{by $e^{i\pi}=-1$ and $e^{-i\pi}=\sfrac{1}{e^{i\pi}}=-1$}&&\text{\xref{prop:expipi}}
+          \\&= (-1)^\xM\,\frac{e^{ix} - e^{-ix}}{2i}
           \\&= (-1)^\xM \sin x
-            && \text{by $e^{i\pi}=-1$ result}&&\text{\xref{prop:expipi}}
+            && \text{by \thme{Euler formulas}}&&\text{\xref{cor:trig_ceesee}}
         \end{align*}
     \end{enumerate}
 
@@ -1351,7 +1381,7 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
     \begin{align*}
       e^{i\brp{ x+\xM\pi}}
         &= e^{i\xM\pi}e^{ix}
-        && \text{by $e^{\alpha\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
+        && \text{by $e^{\alpha+\beta}=e^\alpha e^\beta$ result}&&\text{\xref{thm:trig_eab}}
       \\&= \brp{e^{i\pi}}^\xM \brp{e^{ix}}
       \\&= (-1)^\xM e^{ix}
         && \text{by $e^{i\pi}=-1$ result}&&\text{\xref{prop:expipi}}
@@ -1359,10 +1389,11 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 
   \item Proofs for (D), (E), and (F):
     $\ds\begin{array}[t]{lclclM}
-      \cos\brp{i\brp{ x+2\xM\pi}} &=& (-1)^{2\xM}\cos\brp{ix} &=& \cos\brp{ix} & by (A)\\
-      \sin\brp{i\brp{ x+2\xM\pi}} &=& (-1)^{2\xM}\sin\brp{ix} &=& \sin\brp{ix} & by (B)\\
+      \cos\brp{x+2\xM\pi} &=& (-1)^{2\xM}\cos\brp{x} &=& \cos\brp{x} & by (A)\\
+      \sin\brp{x+2\xM\pi} &=& (-1)^{2\xM}\sin\brp{x} &=& \sin\brp{x} & by (B)\\
       e^{i\brp{ x+2\xM\pi}}       &=& (-1)^{2\xM}e^{ix}       &=& e^{ix}       & by (C)
     \end{array}$
+
 \end{enumerate}
 \end{proof}
 
@@ -1408,80 +1439,41 @@ Let $\opDif\in\clOcc$ be the differentiation operator.
 \section{Planar Geometry}
 \label{sec:har_plane}
 %=======================================
-The harmonic functions $\cos(x)$ and $\sin(x)$ are \hie{orthogonal} to each other
-in the sense
+The harmonic functions $\cos(x)$ and $\sin(x)$ are \prope{orthogonal} to each other in the sense that
 \begin{align*}
   \inprod{\cos(x)}{\sin(x)}
     &= \int_{-\pi}^{+\pi} \cos(x) \sin(x) \dx
-  \\&= \frac{1}{2}\int_{-\pi}^{+\pi} \sin(x-x) \dx
-     + \frac{1}{2}\int_{-\pi}^{+\pi} \sin(x+x) \dx
-    && \text{by \prefp{thm:trig_cs}}
-  \\&= \frac{1}{2}\cancelto{0}{\int_{-\pi}^{+\pi} \sin(0) \dx}
-      + \frac{1}{2}\int_{-\pi}^{+\pi} \sin(2x) \dx
-  \\&= \left.-\frac{1}{2}\cdot\frac{1}{2}\cos(2x)\right|_{-\pi}^{+\pi} \cos(2x)
+  \\&= -\frac{1}{2}\int_{-\pi}^{+\pi} \sin(x-x) \dx + \frac{1}{2}\int_{-\pi}^{+\pi} \sin(x+x) \dx
+    && \text{by \thme{product identity} \xref{thm:trig_cs}}
+  \\&= -\frac{1}{2}\cancelto{0}{\int_{-\pi}^{+\pi} \sin(0)\dx} + \frac{1}{2}\int_{-\pi}^{+\pi} \sin(2x) \dx
+    && \text{$0$ by \prefp{thm:sin0}}
+  \\&= 0 - \left.\frac{1}{2}\cdot\frac{1}{2}\cos(2x)\right|_{-\pi}^{+\pi}
+    && \text{by \prefp{thm:Dcos}}
   \\&= -\frac{1}{4}\brs{ \cos(2\pi) - \cos(-2\pi)}
+    && \text{by substitution of limits $\ds\big|_{-\pi}^{+\pi}$}
+  \\&= -\frac{1}{4}\brs{ \cos(2\pi) - \cos(2\pi)}
+    && \text{by \prefp{thm:cos-x}}
+  \\&= -\frac{1}{4}\brs{ 1 - 1}
+    && \text{by \prefp{prop:cos2pi}}
   \\&= 0
 \end{align*}
 
-Because $\cos(x)$ are $\sin(x)$ are orthogonal, they can be conveniently
-represented by the $x$ and $y$ axes in a plane---
-because perpendicular axes in a plane are also orthogonal.
-Vectors in the plane can be represented by linear combinations of
-$\cos x$ and $\sin x$.
-Let $\tan x$ be defined as
-  \[ \tan x \eqd \frac{\sin x}{\cos x}.\]
-We can also define a value $\theta$ to represent the angle between such a vector
-and the $x$-axis such that
-  \[ \theta = \tan^{-1}\brp{\frac{\sin\theta}{\cos\theta}} \] % = \tan^{-1}\brp{\frac{y}{x}}. \]
+Because $\cos(x)$ and $\sin(x)$ are \prope{orthogonal}, they can be visually represented by the $x$ and $y$ axes in the $\R^2$ plane---because
+perpendicular axes in a plane are also orthogonal.
+Vectors in the plane can be represented by linear combinations of $\cos x$ and $\sin x$.
+Recall that $\tan x \eqd \frac{\sin x}{\cos x}$ \xref{def:tan}.
+For a vector $(x,y)$ with $x>0$, the angle $\theta$ between the vector and the $x$-axis is
+  \[ \theta = \atan\brp{\frac{y}{x}} \qquad\text{\xref{def:atan}} \]
+For $x<0$, add $\pi$ (if $y\ge0$) or subtract $\pi$ (if $y<0$),
+because $\atan$ only takes values in $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$.
 
-%--------------------------------------
-%\begin{definition}[Basic trigonometric functions]
-%\label{def:trig}
-%--------------------------------------
 \tbox{\includegraphics{../common/math/graphics/pdfs/unitcircle_xyr.pdf}}
-\hfill%
-\begin{minipage}{12\tw/16}
-  \[\begin{array}{rcl@{\qquad}rcl}
-    \cos\theta &\eqd& \frac{x}{r} & \sec\theta &\eqd& \frac{r}{x} \\
-    \sin\theta &\eqd& \frac{y}{r} & \csc\theta &\eqd& \frac{r}{y} \\
-    \tan\theta &\eqd& \frac{y}{x} & \cot\theta &\eqd& \frac{x}{y}
-  \end{array}\]
-\end{minipage}
-
-
-%%=======================================
-%\section{Small angle formulas}
-%\index{trigonometry!small angle formulas}
-%\label{sec:trig_small}
-%%=======================================
-%\begin{theorem}
-%For ``small" $\fvx$,
-%\thmbox{\begin{array}{rcl}
-%   \cos\fvx &\eqa& 1  \\
-%   \sin\fvx &\eqa& \fvx  \\
-%   \tan\fvx &\eqa& \fvx \\
-%   \tan(x+\fvx) &\eqa& \tan x + \fvx
-%\end{array}}
-%\end{theorem}
-%\begin{proof}
-%\begin{align*}
-%   \cos\fvx &= 1 - \frac{\fvx^2}{2} + \frac{\fvx^4}{4!} - \frac{\fvx^6}{6!} + \cdots
-%              &\eqa& 1
-%   \\
-%   \sin\fvx &= \fvx - \frac{\fvx^3}{3!} + \frac{\fvx^5}{5!} - \frac{\fvx^7}{7!} + \cdots
-%              &\eqa& \fvx
-%   \\
-%   \tan\fvx &= \fvx + 2\frac{\fvx^3}{3!} + 16\frac{\fvx^5}{5!} + 272\frac{\fvx^7}{7!} + \cdots
-%              &\eqa& \fvx
-%   \\
-%   \tan(x+\fvx)
-%     &=    \frac{\tan x + \tan\fvx}{1 - \tan x \tan\fvx}
-%   \\&\eqa \frac{\tan x + \fvx}{1 - \fvx\tan x }
-%   \\&\eqa \frac{\tan x + \fvx}{1 - 0 }
-%   \\&=    \tan x + \fvx
-%\end{align*}
-%\end{proof}
-%
+\qquad%
+$\begin{array}{rcl@{\qquad}rcl}
+    \cos\theta &=& \frac{x}{r} & \sec\theta &=& \frac{r}{x} \\
+    \sin\theta &=& \frac{y}{r} & \csc\theta &=& \frac{r}{y} \\
+    \tan\theta &=& \frac{y}{x} & \cot\theta &=& \frac{x}{y}
+  \end{array}$
 
 %=======================================
 \section{Trigonometric functions of complex numbers}
@@ -1511,10 +1503,10 @@ and the $x$-axis such that
 \label{thm:sinh}
 %---------------------------------------
 \thmbox{\begin{array}{lcr@{\hspace{2pt}}lC@{\hspace{2pt}}C}
-  \cosh(ix)  &=&  &\cos(x)                            & \forall x  &\in\R\\
-  \sinh(ix)  &=& i&\sin(x)                            & \forall x  &\in\R\\
-  \cos(ix)   &=&  &\cosh(x)                           & \forall x  &\in\R\\
-  \sin(ix)   &=& i&\sinh(x)                           & \forall x  &\in\R\\
+  \cosh(ix)  &=&  &\cos(x)                            & \forall x  &\in\C\\
+  \sinh(ix)  &=& i&\sin(x)                            & \forall x  &\in\C\\
+  \cos(ix)   &=&  &\cosh(x)                           & \forall x  &\in\C\\
+  \sin(ix)   &=& i&\sinh(x)                           & \forall x  &\in\C\\
   \cos(x+iy) &=&  &\cos(x)\cosh(y) - i\sin(x)\sinh(y) & \forall x,y&\in\R\\
   \sin(x+iy) &=&  &\sin(x)\cosh(y) + i\cos(x)\sinh(y) & \forall x,y&\in\R
 \end{array}}
@@ -1525,55 +1517,59 @@ and the $x$-axis such that
     &\eqd \frac{e^{ix} + e^{-ix}}{2}
     && \text{by definition of $\cosh(x)$}
     && \text{\xref{def:cosh}}
+  \\&= \brs{\frac{\brs{\cos(x)+i\sin(x)} + \brs{\cos(-x)+i\sin(-x)}}{2}} && \text{by \thme{Euler's Identity}}   && \text{\xref{thm:eid}}
+  \\&= \brs{\frac{\brs{\cos(x)+i\sin(x)} + \brs{\cos( x)-i\sin( x)}}{2}} && \text{by \prefp{thm:cos-x}}
   \\&= \cos(x)
-    && \text{by \thme{Euler's Identity}}
-    && \text{\xref{thm:eid}}
   \\
   \sinh(ix)
-    &\eqd \frac{e^{ix} - e^{-ix}}{2}
-    && \text{by definition of $\sinh(x)$}
-    && \text{\xref{def:sinh}}
-  \\&\eqd i\brs{\frac{e^{ix}-e^{-ix}}{2i}}
-    && \text{by definition of $\sinh(x)$}
-    && \text{\xref{def:sinh}}
+    &\eqd \frac{e^{ix} - e^{-ix}}{2}                                       && \text{by definition of $\sinh(x)$}  && \text{\xref{def:sinh}}
+  \\&= i\brs{\frac{e^{ix}-e^{-ix}}{2i}}
+  \\&= i\brs{\frac{\brs{\cos(x)+i\sin(x)} - \brs{\cos(-x)+i\sin(-x)}}{2i}} && \text{by \thme{Euler's Identity}}   && \text{\xref{thm:eid}}
+  \\&= i\brs{\frac{\brs{\cos(x)+i\sin(x)} - \brs{\cos( x)-i\sin( x)}}{2i}} && \text{by \prefp{thm:cos-x}}
   \\&= i\sin(x)
-    && \text{by \thme{Euler's Identity}}
-    && \text{\xref{thm:eid}}
   \\
   \cos(ix)
-    &\eqd \frac{e^{iix} + e^{-iix}}{2}
-    && \text{by \thme{Euler's Identity}}
-    && \text{\xref{thm:eid}}
-  \\&= \frac{e^{-x}+e^{x}}{2}
-  \\&= \frac{e^{x}+e^{-x}}{2}
-  \\&\eqd \cosh(x)
+    &= \frac{e^{i(ix)} + e^{-i(ix)}}{2} && \text{by \thme{Euler formulas}} && \text{\xref{cor:trig_ceesee}}
+  \\&= \frac{e^{-x} + e^{x}}{2}
+    && \text{by $i^2=-1$}
+  \\&= \cosh(x)
     && \text{by definition of $\cosh(x)$}
     && \text{\xref{def:cosh}}
   \\
   \sin(ix)
-    &\eqd \frac{e^{iix} - e^{-iix}}{2i}
-    && \text{by \thme{Euler's Identity}}
-    && \text{\xref{thm:eid}}
+    &= \frac{e^{i(ix)} - e^{-i(ix)}}{2i}
+    && \text{by \thme{Euler formulas}} && \text{\xref{cor:trig_ceesee}}
   \\&= \frac{e^{-x} - e^{x}}{2i}
-  \\&= -(-i^2)\brs{\frac{e^{x} - e^{-x}}{2i}}
+    && \text{by $i^2=-1$}
   \\&= i\brs{\frac{e^{x} - e^{-x}}{2}}
-  \\&\eqd i\sinh(x)
-    && \text{by definition of $\cosh(x)$}
-    && \text{\xref{def:cosh}}
+    && \text{by $-\sfrac{1}{i}=i$}
+  \\&= i\sinh(x)
+    && \text{by definition of $\sinh(x)$}
+    && \text{\xref{def:sinh}}
   \\
   \cos(x+iy)
-    &= \cos(x)\cos(iy) - \sin(x)\sin(iy)
-    && \text{by \thme{double angle formulas}}
-    && \text{\xref{thm:trig_double}}
+    &= \frac{e^{i(x+iy)} + e^{-i(x+iy)}}{2}
+    && \text{by \thme{Euler formulas}} && \text{\xref{cor:trig_ceesee}}
+  \\&= \frac{e^{ix}e^{-y} + e^{-ix}e^{y}}{2}
+    && \text{by \prefp{thm:trig_eab}}
+  \\&= \frac{\brs{\cos(x)+i\sin(x)}e^{-y} + \brs{\cos(x)-i\sin(x)}e^{y}}{2}
+    && \mathrlap{\text{by \prefp{thm:eid} and \prefp{thm:cos-x}}}
+  \\&= \cos(x)\brs{\frac{e^{y}+e^{-y}}{2}} - i\sin(x)\brs{\frac{e^{y}-e^{-y}}{2}}
   \\&= \cos(x)\cosh(y) - i\sin(x)\sinh(y)
-    && \text{by previous results}
+    && \text{by \prefp{def:cosh}}
   \\
   \sin(x+iy)
-    &= \sin(x)\cos(iy) + \cos(x)\sin(iy)
-    && \text{by \thme{double angle formulas}}
-    && \text{\xref{thm:trig_double}}
+    &= \frac{e^{i(x+iy)} - e^{-i(x+iy)}}{2i}
+    && \text{by \thme{Euler formulas}} && \text{\xref{cor:trig_ceesee}}
+  \\&= \frac{e^{ix}e^{-y} - e^{-ix}e^{y}}{2i}
+    && \text{by \prefp{thm:trig_eab}}
+  \\&= \frac{\brs{\cos(x)+i\sin(x)}e^{-y} - \brs{\cos(x)-i\sin(x)}e^{y}}{2i}
+    && \mathrlap{\text{by \prefp{thm:eid} and \prefp{thm:cos-x}}}
+  \\&= \sin(x)\brs{\frac{e^{y}+e^{-y}}{2}} + \cos(x)\brs{\frac{e^{-y}-e^{y}}{2i}}
+  \\&= \sin(x)\brs{\frac{e^{y}+e^{-y}}{2}} + i\cos(x)\brs{\frac{e^{y}-e^{-y}}{2}}
+    && \text{by $-\sfrac{1}{i}=i$}
   \\&= \sin(x)\cosh(y) + i\cos(x)\sinh(y)
-    && \text{by previous results}
+    && \text{by \prefp{def:cosh}}
 \end{align*}
 \end{proof}
 
@@ -1602,9 +1598,9 @@ and the $x$-axis such that
 \qboxnps
   { \href{http://en.wikipedia.org/wiki/John_von_Neumann}{John von Neumann}
     \href{http://www-history.mcs.st-andrews.ac.uk/Timelines/TimelineG.html}{(1903--1957)},
-    \href{http://www-history.mcs.st-andrews.ac.uk/BirthplaceMaps/Places/Russia.html}{Hungarian-American mathematician},
+    \href{http://www-history.mcs.st-andrews.ac.uk/BirthplaceMaps/Places/Hungary.html}{Hungarian-American mathematician},
     as allegedly told to Gary Zukav by Felix T. Smith, Head of Molecular Physics at Stanford Research Institute,
-    about a ``physicist friend".
+    about a ``physicist friend''.
     %in response to the statement ``I'm afraid I don't understand the method of characteristics."
     \index{von Neumann, John}
     \index{quotes!von Neumann, John}
@@ -1623,9 +1619,9 @@ and the $x$-axis such that
     once related to me the true story of a physicist friend who worked at Los Alamos after World War II.
     Seeking help on a difficult problem,
     he went to the great Hungarian mathematician, John von Neumann, who was at Los Alamos as a consultant.
-    ``Simple," said von Neumann. ``This can be solved by using the method of characteristics."
-    After the explanation the physicist said, ``I'm afraid I don't understand the method of characteristics."
-    ``Young man," said von Neumann, ``in mathematics you don't understand things, you just get used to them."
+    ``Simple,'' said von Neumann. ``This can be solved by using the method of characteristics.''
+    After the explanation the physicist said, ``I'm afraid I don't understand the method of characteristics.''
+    ``Young man,'' said von Neumann, ``in mathematics you don't understand things, you just get used to them.''
     }
 
 
@@ -1640,8 +1636,7 @@ world of numbers.
 \begin{corollary}
 \footnote{
   \citor{euler1748v1},
-  \citerc{euler1748e}{chapter 8?},
-  \url{http://www.daviddarling.info/encyclopedia/E/Eulers_formula.html}
+  \citerc{euler1748e}{chapter 8?}
   }
 %--------------------------------------
 \corbox{ e^{i\pi} + 1 = 0 }
@@ -1649,16 +1644,14 @@ world of numbers.
 \begin{proof}
 \begin{align*}
   \left.e^{i\fvx}\right|_{\fvx=\pi}
-    &= \brs{\cos\fvx + i\sin\fvx}_{\fvx=\pi}
-    && \text{by Euler's Identity \xref{thm:eid}}
-  \\&= -1 + i\cdot0
-    && \text{by \prefp{prop:sinpi}}
+    &= \brs{\cos\fvx + i\sin\fvx}_{\fvx=\pi} && \text{by Euler's Identity}                     && \text{\xref{thm:eid}}
+  \\&= -1 + i\cdot0                          && \text{by $\cos\pi=-1$ and $\sin\pi=0$ results} && \text{\xref{prop:cospi}}
   \\&= -1
 \end{align*}
 \end{proof}
 
 There are many transforms available, several of them integral transforms
-$\brs{\opA\ff}(s)\eqd\int_t \ff(s) \kappa(t,s) \dds$
+$\brs{\opA\ff}(s)\eqd\int_t \ff(t) \kappa(t,s) \ddt$
 using different kernels $\kappa(t,s)$.
 But of all of them, two of the most often used themselves use an exponential kernel:
   \\\qquad
@@ -1667,21 +1660,20 @@ But of all of them, two of the most often used themselves use an exponential ker
     \circTwo & The \hie{Fourier Transform} & with kernel $\fkern{t}{\omega}\eqd \fkerne{t}{\omega}$.
   \end{tabular}\\
 Of course, the Fourier kernel is just a special case of the Laplace kernel with $s=i\omega$
-($i\omega$ is a unit circle in $s$ if $s$ is depicted as a plane with real and imaginary axes).
+($i\omega$ is the ``imaginary axis'' in $s$ if $s$ is depicted as a plane with real and imaginary axes).
 What is so special about exponential kernels?
 Is it just that they were discovered sooner than other kernels with other transforms?
-The answer in general is ``no".
+The answer in general is ``no''.
 The exponential has two properties that makes it extremely special:
   \begin{liste}
-    \item The exponential is an eigenvalue of any \prope{linear time invariant} (LTI) operator \xref{thm:Le=he}.
+    \item The exponential is an eigenvector of any \prope{linear time invariant} (LTI) operator \xref{thm:Le=he}.
     \item The exponential generates a \fncte{continuous point spectrum} for the \ope{differential operator}.
   \end{liste}
 
 %--------------------------------------
 \begin{theorem}
 \footnote{
-  \citerp{mallat}{2},
-  \ldots page 2 online: \url{http://www.cmap.polytechnique.fr/~mallat/WTintro.pdf}
+  \citerpg{mallat}{2}{9780124666061}
   }
 \label{thm:Le=he}
 %--------------------------------------
@@ -1690,7 +1682,7 @@ Let $\opL$ be an operator with kernel $\fh(t,\omega)$ and
 %   \qquad\scriptstyle
 %   \text{(\hie{Fourier transform}).}
 %\]
-\\\indentx$\Lh(s)\eqd \inprod{\fh(t,\omega)}{\lkerne{t}{s}}
+\\\indentx$\Lh(s)\eqd \inprod{\fh(t)}{\lkerne{t}{s}}
    \qquad\scriptstyle
    \text{(\ope{Laplace transform}).}
 $\\
@@ -1724,21 +1716,14 @@ $\\
 %\end{align*}
 
 \begin{align*}
-  \brs{\opL \lkerne{t}{ s}}(s)
-    &= \inprod{\lkerne{u}{ s}}{\fh((t;u), s)}
-    && \text{by linear hypothesis}
-  \\&= \inprod{\lkerne{u}{ s}}{\fh((t-u), s)}
-    && \text{by time-invariance hypothesis}
-  \\&= \inprod{\lkerne{(t-v)}{ s}}{\fh(v, s)}
-    && \text{let $v=t-u \implies u=t-v$}
-  \\&= \lkerne{t}{ s}\; \inprod{\lkerne{v}{-s}}{\fh(v, s)}
-    && \text{by additivity of $\inprodn$ \ifdochas{vsinprod}{(\prefp{def:inprod})}}
-  \\&= \inprod{\fh(v, s)}{\lkerne{v}{-s}}^\ast \; \lkerne{t}{ s}
-    && \text{by conjugate symmetry of $\inprodn$ \ifdochas{vsinprod}{(\prefp{def:inprod})}}
-  \\&= \inprod{\fh(v, s)}{\lkerne{v}{(- s)}}^\ast \, \lkerne{t}{ s}
-  \\&= \Lh^\ast(- s)\, \lkerne{t}{ s}
-    && \text{by definition of $\Lh( s)$}
-\end{align*}
+    \brs{\opL \lkerne{t}{s}}(t)
+      &= \inprod{\lkerne{u}{s}}{\fh(t;u)}                      && \text{by linear hypothesis (kernel representation of $\opL$)}
+    \\&= \inprod{\lkerne{u}{s}}{\fh(t-u)}                      && \text{by time-invariance hypothesis}
+    \\&= \inprod{\lkerne{(t-v)}{s}}{\fh(v)}                    && \text{let $v=t-u \implies u=t-v$}
+    \\&= \lkerne{t}{s}\; \inprod{\lkerne{v}{-s}}{\fh(v)}       && \text{by additivity of $\inprodn$ \ifdochas{vsinprod}{(\prefp{def:inprod})}}
+    \\&= \inprod{\fh(v)}{\lkerne{v}{-s}}^\ast \; \lkerne{t}{s} && \text{by conjugate symmetry of $\inprodn$ \ifdochas{vsinprod}{(\prefp{def:inprod})}}
+    \\&= \Lh^\ast(-s)\, \lkerne{t}{s}                          && \text{by definition of $\Lh(s)$}
+  \end{align*}
 \end{proof}
 
 %%--------------------------------------
@@ -1771,6 +1756,50 @@ $\\
 \section{Composite Trigonometric Functions}
 %=======================================
 %--------------------------------------
+\begin{proposition}
+\label{prop:tan_bij}
+%--------------------------------------
+\propboxt{
+  $\cos(\theta)>0$ for all $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, and
+  \\the restriction of $\tan$ to $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ is a \prope{bijection} onto $\R$.
+  }
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+  \item $\cos(0)=1>0$ \xref{thm:cos0}, and $\frac{\pi}{2}$ is the smallest positive zero of $\cos$ \xref{def:pi}.
+        Because $\cos$ is continuous, the \thme{Intermediate Value Theorem} gives $\cos(\theta)>0$ for $\theta\in\intco{0}{\frac{\pi}{2}}$,
+        and because $\cos$ is even \xref{thm:cos-x}, also for $\theta\in\intoo{-\frac{\pi}{2}}{0}$.
+        So $\tan$ is defined on all of $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ \xref{def:tan}.
+  \item For $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$,
+        \begin{align*}
+          \opDif\tan(\theta)
+            &= \frac{\cos(\theta)\cos(\theta)-\sin(\theta)\brs{-\sin(\theta)}}{\cos^2(\theta)}
+            && \text{by \thme{Quotient Rule} and \prefp{thm:Dcos}}
+          \\&= \frac{1}{\cos^2(\theta)} > 0
+            && \text{by $\cos^2+\sin^2=1$ result}&&\text{\xref{thm:ccss1}}
+        \end{align*}
+        so by the \thme{Mean Value Theorem} $\tan$ is strictly increasing on $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, hence \prope{injective}.
+  \item As $\theta\to\frac{\pi}{2}$ from below, $\sin(\theta)\to1$ \xref{prop:sinpi2} and $\cos(\theta)\to0$ with $\cos(\theta)>0$,
+        so $\tan(\theta)\to+\infty$.
+        Because $\sin$ is odd and $\cos$ is even \xref{thm:sin-x}, $\tan$ is odd, so $\tan(\theta)\to-\infty$ as $\theta\to-\frac{\pi}{2}$ from above.
+        Because $\tan$ is continuous on the interval, the \thme{Intermediate Value Theorem} shows that it takes every value in $\R$, hence it is \prope{surjective}.
+\end{enumerate}
+\end{proof}
+
+%--------------------------------------
+\begin{definition}
+\label{def:atan}
+%--------------------------------------
+\defboxt{
+  The \fnctd{arctangent} function $\atan\in\clFrr$ is the inverse of $\tan$
+  \\restricted to $\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ \xref{prop:tan_bij}:
+  \\\indentx$\atan(z)\eqd\theta
+    \quad\text{where $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ and $\tan(\theta)=z$}
+    \qquad\forall z\in\R$
+  }
+\end{definition}
+
+%--------------------------------------
 \begin{theorem}
 \label{thm:trig_inverse}
 %--------------------------------------
@@ -1779,121 +1808,32 @@ $\\
   }
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-  \item  \label{item:trig_inverse_xyr}
-        \begin{tabular}[t]{lc}
-          \begin{tabular}{l}
-            Let $x$ be the adjacent side length,
-            \\$y$ the opposite side length,
-            \\$r$ the hypotenuse length, and
-            \\$\theta$ the angle between side $r$ and side $x$ of a right triangle.
-          \end{tabular}%
-          &
-          \tbox{\includegraphics{../common/math/graphics/pdfs/unitcircle_xyr.pdf}}
-        \end{tabular}
-
-  \item Let $z\eqd\frac{y}{x}$. \label{item:trig_inverse_z}
-  \item It then follows that \ldots
-    \begin{align*}
-      \cos\brs{\atan(z)}
-        &= \cos\brs{\atan\brp{\frac{y}{x}}}
-        && \text{by definition of $z$}
-        && \text{\pref{item:trig_inverse_z}}
-      \\&= \cos\brs{\theta}
-        && \text{by definitions of $\tan(\phi)$ and $\atan(\phi)$}
-      \\&= \frac{ x }
-                { r }
-        && \text{by definition of $\cos(\phi)$}
-        && \text{\pref{item:trig_inverse_xyr}}
-      \\&= \frac{ x              }
-                { \sqrt{x^2+y^2} }
-        && \text{by \thme{Pythagoras' Theorem}}
-      \\&= \frac{ \frac{1}{x} x              }
-                { \frac{1}{x} \sqrt{x^2+y^2} }
-      \\&= \frac{ 1}
-                { \sqrt{\frac{x^2}{x^2}+\frac{y^2}{x^2}}}
-      \\&= \frac{ 1}
-                { \sqrt{1+z^2} }
-        && \text{by definition of $z$}
-        && \text{\pref{item:trig_inverse_z}}
-    \end{align*}
-\end{enumerate}
+Let $\theta\eqd\atan(z)$.
+Then $\theta\in\intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ and $\tan(\theta)=z$ \xref{def:atan}, and so $\cos(\theta)>0$ \xref{prop:tan_bij}.
+\begin{align*}
+  1+z^2
+    &= 1+\frac{\sin^2(\theta)}{\cos^2(\theta)}
+    && \text{by $\tan(\theta)=z$}&&\text{\xref{def:tan}}
+  \\&= \frac{\cos^2(\theta)+\sin^2(\theta)}{\cos^2(\theta)}
+  \\&= \frac{1}{\cos^2(\theta)}
+    && \text{by $\cos^2+\sin^2=1$ result}&&\text{\xref{thm:ccss1}}
+\end{align*}
+Because $\cos(\theta)>0$, taking the positive square root gives
+$\ds\cos\brs{\atan(z)}=\cos(\theta)=\frac{1}{\sqrt{1+z^2}}$.
 \end{proof}
 
-%========================================================
-%========================================================
-%========================================================
-%========================================================
-%========================================================
-\if 0
-
-  \cos\fvx
-    &=& \left.\sum_{n=0}^\infty \frac{\cos^{(n)}(a)}{n!}(x-a)^n\right|_{a=0}
-  \\&=& \frac{\cos(0)}{0!}\fvx^0
-       -\cancelto{0}{\frac{\sin(0)}{1!}\fvx^1}
-       -\frac{\cos(0)}{2!}\fvx^2
-       +\cancelto{0}{\frac{\sin(0)}{3!}\fvx^3}
-       +\frac{\cos(0)}{4!}\fvx^4
-       -\cancelto{0}{\frac{\sin(0)}{5!}\fvx^5}
-       -\frac{\cos(0)}{6!}\fvx^6
-       + \cdots
-  \\&=& 1
-       -\frac{\fvx^2}{2!}
-       +\frac{\fvx^4}{4!}
-       -\frac{\fvx^6}{6!}
-       + \cdots
-  \\&=& \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}\fvx^{2n}
-\\ \\
-  \sin\fvx
-    &=& \left.\sum_{n=0}^\infty \frac{\sin^{(n)}(a)}{n!}(x-a)^n\right|_{a=0}
-  \\&=& \cancelto{0}{\frac{\sin(0)}{0!}\fvx^0}
-       +\frac{\cos(0)}{1!}\fvx^1
-       -\cancelto{0}{\frac{\sin(0)}{2!}\fvx^2}
-       -\frac{\cos(0)}{3!}\fvx^3
-       +\cancelto{0}{\frac{\sin(0)}{4!}\fvx^4}
-       +\frac{\cos(0)}{5!}\fvx^5
-       -\cancelto{0}{\frac{\sin(0)}{6!}\fvx^6}
-       -\frac{\cos(0)}{7!}\fvx^7
-       + \cdots
-  \\&=&
-       \fvx
-       -\frac{\fvx^3}{3!}
-       +\frac{\fvx^5}{5!}
-       -\frac{\fvx^7}{7!}
-       + \cdots
-  \\&=& \sum_{n=0}^\infty \frac{(-1)^n}{(2n+1)!}\fvx^{2n+1}
-\\ \\
-
-\begin{minipage}{3\tw/16}
-  \setlength{\unitlength}{\tw/200}
-  \begin{picture}(260,260)(-120,-120)
-    %\color{graphpaper}\graphpaper[10](-120,-120)(260,260)%
-    \thicklines%
-    \color{axis}%
-      \put(-120 ,   0 ){\line(1,0){240} }%
-      \put(   0 ,-120 ){\line(0,1){240} }%
-      \qbezier[16](70.7, 0)(70.7,40)(70.7,70.7)%
-      \qbezier[16]( 0,70.7)(40,70.7)(70.7,70.7)%
-    \color{circle}%
-      \input{../common/circle.inp}%
-    \color{red}%
-      \put(   0 ,   0 ){\vector(1,1){70.7} }%
-    \color{black}%
-      \put(130,   0){\makebox(0,0)[l ]{$\Re$}}%
-      \put(  0, 130){\makebox(0,0)[b ]{$\Im$}}%
-      \put( 70.7,-10){\makebox(0,0)[t ]{$\cos\fvx$}}%
-      \put(-10, 70.7){\makebox(0,0)[r ]{$i\sin\fvx$}}%
-      \put( 80, 80){\makebox(0,0)[bl]{$e^{i\fvx}$}}%
-      \put( 40, 40){\makebox(0,0)[br]{$1$}}%
-      \put( 30,  5){\makebox(0,0)[bl]{$\fvx$}}%
-  \end{picture}
-\end{minipage}%
-\hfill%
-\begin{minipage}{12\tw/16}
-\end{minipage}
-
-
-
-\fi
-
-
+\begin{remark}
+For $z>0$ this is the familiar right-triangle picture:\\
+\begin{tabular}[t]{lc}
+  \begin{tabular}{l}
+    Let $x$ be the adjacent side length,
+    \\$y$ the opposite side length,
+    \\$r$ the hypotenuse length, and
+    \\$\theta$ the angle between side $r$ and side $x$ of a right triangle.
+  \end{tabular}%
+  &
+  \tbox{\includegraphics{../common/math/graphics/pdfs/unitcircle_xyr.pdf}}
+\end{tabular}
+\\With $z=\frac{y}{x}$,
+$\ds\cos(\theta)=\frac{x}{r}=\frac{x}{\sqrt{x^2+y^2}}=\frac{1}{\sqrt{1+z^2}}$.
+\end{remark}

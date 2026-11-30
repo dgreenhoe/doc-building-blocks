@@ -1365,6 +1365,72 @@ and $\hxs{\opDif}$ in $\clF{\spC}{\spC}$ the \ope{differentiation operator}.
 \end{theorem}
 }
 
+%--------------------------------------
+\begin{theorem}[\thmd{Taylor's theorem with integral remainder}]
+\label{thm:taylor_rem}
+%--------------------------------------
+Let $a,x\in\C$, $n\in\Zp$, and let $\ff$ be $n$ times differentiable at every point of the segment
+$\set{a+t(x-a)}{t\in[0,1]}$, with $\ff^{(n)}$ continuous on it.
+\thmbox{
+  \ff(x) = \sum_{k=0}^{n-1} \frac{\ff^{(k)}(a)}{k!}(x-a)^k + R_n(x)
+  \qquad\text{where}\qquad
+  R_n(x) \eqd \frac{(x-a)^n}{(n-1)!}\int_0^1 (1-t)^{n-1}\,\ff^{(n)}\brp{a+t(x-a)}\dt
+  }
+\end{theorem}
+\begin{proof}
+Let $\fg(t)\eqd\ff\brp{a+t(x-a)}$ for $t\in[0,1]$.
+By the chain rule, $\fg^{(k)}(t) = (x-a)^k\,\ff^{(k)}\brp{a+t(x-a)}$,
+so $R_n(x) = \frac{1}{(n-1)!}\int_0^1 (1-t)^{n-1}\fg^{(n)}(t)\dt$.
+The integrals of the complex-valued $\fg^{(k)}$ are taken on the real and imaginary parts separately.
+The proof is by induction on $n$.
+\begin{enumerate}
+  \item Base case $n=1$:
+    \begin{align*}
+      R_1(x)
+        &= \int_0^1 \fg^\prime(t)\dt
+         = \fg(1)-\fg(0)
+         = \ff(x)-\ff(a)
+        && \text{by the \thme{fundamental theorem of calculus}}
+    \end{align*}
+  \item Inductive step\ldots integrating by parts with $u\eqd\fg^{(n)}(t)$ and $dv\eqd(1-t)^{n-1}\dt$, so that $v=-\frac{1}{n}(1-t)^n$:
+    \begin{align*}
+      R_n(x)
+        &= \frac{1}{(n-1)!}\brs{\left.-\frac{(1-t)^n}{n}\fg^{(n)}(t)\right|_0^1
+           + \frac{1}{n}\int_0^1 (1-t)^n\fg^{(n+1)}(t)\dt}
+      \\&= \frac{\fg^{(n)}(0)}{n!} + \frac{1}{n!}\int_0^1 (1-t)^n\fg^{(n+1)}(t)\dt
+      \\&= \frac{\ff^{(n)}(a)}{n!}(x-a)^n + R_{n+1}(x)
+    \end{align*}
+    So if the formula holds for $n$, it holds for $n+1$.
+\end{enumerate}
+\end{proof}
+
+%--------------------------------------
+\begin{corollary}
+\label{cor:taylor_bnd}
+%--------------------------------------
+Let $a,x\in\C$ and let $\ff$ have derivatives of every order, each continuous on the segment
+$\set{a+t(x-a)}{t\in[0,1]}$.
+\corboxt{
+  If there exists $M\in\R$ such that
+  $\abs{\ff^{(n)}\brp{a+t(x-a)}}\le M$ for all $n\in\Znn$ and all $t\in[0,1]$, then
+  \\\indentx$\ds\ff(x) = \sum_{n=0}^\infty \frac{\ff^{(n)}(a)}{n!}(x-a)^n.$
+  }
+\end{corollary}
+\begin{proof}
+Let $c\eqd\abs{x-a}$.
+\begin{align*}
+  \abs{R_n(x)}
+    &\le \frac{c^n}{(n-1)!}\int_0^1 (1-t)^{n-1}\,M\dt
+    && \text{by \prefp{thm:taylor_rem} and $\abs{\int h} \le \int\abs{h}$}
+  \\&= \frac{M c^n}{n!}
+    && \text{since $\int_0^1(1-t)^{n-1}\dt=\frac{1}{n}$}
+\end{align*}
+Choose an integer $N\ge2c$.
+For $n>N$, each factor $\frac{c}{N+1},\ldots,\frac{c}{n}$ is at most $\frac{1}{2}$,
+so $\frac{c^n}{n!}\le\frac{c^N}{N!}\brp{\frac{1}{2}}^{n-N}\to0$.
+Hence $R_n(x)\to0$, and the Taylor polynomials converge to $\ff(x)$.
+\end{proof}
+
 %---------------------------------------
 \begin{theorem}[\thmd{Binomial Theorem}]
 \footnote{
