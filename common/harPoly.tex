@@ -720,21 +720,21 @@ trigreduce((cos(x))^7);
 \index{Fej{/'e}r-Riesz spectral factorization}
 \index{theorems!Fej{/'e}r-Riesz spectral factorization}
 %--------------------------------------
-Let $[0,\infty)\subsetneq\R$ and
+Let $\xN\in\Zp$ and
 \begin{align*}
   \fp\left(e^{i\fvx}\right)
     &\eqd \sum_{n=-\xN}^{\xN} a_n e^{in\fvx}
     &&    \text{(Laurent trigonometric polynomial order $2\xN$)}
   \\
   \fq\left(e^{i\fvx}\right)
-    &\eqd \sum_{n=1}^{\xN} b_n e^{in\fvx}
+    &\eqd \sum_{n=0}^{\xN} b_n e^{in\fvx}
     &&    \text{(standard trigonometric polynomial order $\xN$)}
 \end{align*}
 \thmbox{
   \fp\left(e^{i\fvx}\right) \in[0,\infty)\quad\forall\fvx\in[0,2\pi]
   \qquad\implies\qquad
   \left\{\begin{array}{l}
-      \exists\seq{b_n}{n\in\Z} \st \\
+      \exists\seq{b_n}{n\in\setn{0,1,\ldots,\xN}} \st \\
       \fp\left(e^{i\fvx}\right)
       = \fq\left(e^{i\fvx}\right)\fq^\ast\left(e^{i\fvx}\right)
       \qquad \forall \fvx\in\R
@@ -923,6 +923,7 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
   \Dn(x) = \frac{1}{\tau}
            \frac{\sin\brp{\frac{\pi}{\tau}[2n+1]x}}
                 {\sin\brp{\frac{\pi}{\tau}x      }}
+  \qquad\forall x\in\R\setd\tau\Z
   }
 \end{proposition}
 \begin{proof}
@@ -1028,7 +1029,7 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
 \label{prop:Dn_0}
 %--------------------------------------
 Let $\Dn$ be the \hie{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
-Let $\hxs{w_\xN}$ (the ``\hie{width}" of $\Dn(x)$) be the
+For $n\ge1$, let $\hxs{w_n}$ (the ``\hie{width}" of $\Dn(x)$) be the
 distance between the two points where the center pulse of $\Dn(x)$ intersects the $x$ axis.
 \propbox{
   \begin{array}{lcl}
@@ -1475,9 +1476,9 @@ Let $\symxd{\seq{\fkappa_n}{n\in\Z}}$ be a sequence of \prope{continuous} $2\pi$
   \\\indentx$\begin{array}{F>{\ds}lclCD}
       %\cnto & $\ds\fkappa_n$ is \prope{continuous}                           & $\forall n\in\Z$   & and
       %\cntn & $\ds\fkappa_n$ is $2\pi$ \prope{periodic}                      & $\forall n\in\Z$   & and
-        1.& \frac{1}{2\pi} \int_0^{2\pi} \fkappa_n(x) \dx                     &=  &1   & \forall n\in\Z   & and
-      \\2.& \frac{1}{2\pi} \int_0^{2\pi} \abs{\fkappa_n(x)} \dx               &\in&\R  & \forall n\in\Z   & and
-      \\3.& \lim_{n\to\infty} \int_\delta^{2\pi-\delta} \abs{\fkappa_n(x)} \dx&=  &0   & \forall n\in\Z,\, 0<\delta<\pi &
+        1.& \frac{1}{2\pi} \int_0^{2\pi} \fkappa_n(x) \dx                       &=  &1      & \forall n\in\Z   & and
+      \\2.& \sup_{n\in\Z}\frac{1}{2\pi} \int_0^{2\pi} \abs{\fkappa_n(x)} \dx    &<  &\infty &                  & and
+      \\3.& \lim_{n\to\infty} \int_\delta^{2\pi-\delta} \abs{\fkappa_n(x)} \dx  &=  &0      & \forall\delta\in\intoo{0}{\pi} &
     \end{array}$
  %\\A summability kernel $\seqn{\fkappa_n}$ is \propd{positive} if $\fkappa_n(x)\ge0$ for all $n$ and for all $x$.
   }
@@ -1497,7 +1498,7 @@ Let $\seq{\fkappa_n}{n\in\Z}$ be a sequence. Let $\qT$ be the quotient $\R/2\pi\
     2. & $\seqn{\fkappa_n}$ is a summability kernel
   \end{array}}
   \qquad\implies\qquad
-  \ff(x) = \lim_{n\to\infty} \frac{1}{2\pi} \int_\qT \fkappa_n(x)\ff(x-x)\dx
+  \lim_{n\to\infty}\norm{\ff - \frac{1}{2\pi}\int_\qT \fkappa_n(t)\,\ff(\cdot-t)\dt}_{L^1(\qT)} = 0
   }
 \end{theorem}
 
@@ -1535,6 +1536,7 @@ Examples of kernels that \emph{are} summability kernels include
 Let $\Kn$ be Fej{/'e}r's kernel \xref{def:Kn}.
 \propbox{
   \Kn(x) = \frac{1}{n+1}\brp{\frac{\ds\sin\frac{n+1}{2}x}{\ds\sin\frac{1}{2}x}}^2
+  \qquad\forall x\in\R\setd2\pi\Z
   }
 \end{proposition}
 \begin{proof}
@@ -1637,7 +1639,8 @@ Let $\Kn$ be \fncte{Fej{/'e}r's kernel} \xref{def:Kn}.
 %--------------------------------------
 \defbox{\begin{array}{M}
   The \fnctd{Poisson kernel} $\symxd{P}$ is defined as
-  \\\indentx$\ds P(r,x) \eqd \sum_{k\in\Z} r^\abs{k}e^{ikx}$
+  \\\indentx$\ds P(r,x) \eqd \sum_{k\in\Z} r^\abs{k}e^{ikx}
+    \qquad\forall r\in\intco{0}{1},\ x\in\R$
 \end{array}}
 \end{definition}
 } % wsd exclude
