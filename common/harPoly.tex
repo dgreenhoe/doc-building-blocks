@@ -67,9 +67,9 @@ The cosine with argument $nx$ can be expanded as a polynomial in $\cos(x)$ (next
      & \forall n\in\Znn \text{ and } \fvx\in\R
   \\
   \sin(n\fvx) &=&
-     \sum_{k=0}^\floor{\frac{n}{2}}\sum_{m=0}^k
-          (-1)^{k+m}\binom{n}{2k}\binom{k}{m} (\sin\fvx)^{n-2(k-m)}
-     & \forall n\in\Znn \text{ and } \fvx\in\R
+     \sin\fvx\sum_{k=0}^\floor{\frac{n-1}{2}}\sum_{m=0}^k
+          (-1)^{k+m}\binom{n}{2k+1}\binom{k}{m} (\cos\fvx)^{n-1-2(k-m)}
+     & \forall n\in\Zp \text{ and } \fvx\in\R
   \end{array}}
 \end{theorem}
 \begin{proof}
@@ -77,6 +77,7 @@ The cosine with argument $nx$ can be expanded as a polynomial in $\cos(x)$ (next
   \cos(n\fvx)
     &= \Re\left(\cos n\fvx + i\sin n\fvx \right)
   \\&= \Re\left( e^{in\fvx}\right)
+    && \text{by \thme{Euler Formulas} \xref{cor:trig_ceesee}}
   \\&= \Re\left[\left( e^{i\fvx}\right)^n\right]
   \\&= \Re\left[\left( \cos\fvx + i\sin\fvx \right)^n\right]
   \\&= \Re\left[\sum_{k\in\Z}^n \binom{n}{k}(\cos\fvx)^{n-k} (i\sin\fvx)^k\right]
@@ -98,14 +99,24 @@ The cosine with argument $nx$ can be expanded as a polynomial in $\cos(x)$ (next
   \\
   \\
   \sin(n\fvx)
-    &= \cos\left(n\fvx-\frac{\pi}{2}\right)
-  \\&= \cos\left(n\left[\fvx-\frac{\pi}{2n}\right]\right)
-  \\&= \sum_{k=0}^\floor{\frac{n}{2}}\sum_{m=0}^k
-       (-1)^{k+m}\binom{n}{2k}\binom{k}{m} \cos^{n-2(k-m)}\left(n\left[\fvx-\frac{\pi}{2n}\right]\right)
-  \\&= \sum_{k=0}^\floor{\frac{n}{2}}\sum_{m=0}^k
-       (-1)^{k+m}\binom{n}{2k}\binom{k}{m} \cos^{n-2(k-m)}\left(n\fvx-\frac{\pi}{2}\right)
-  \\&= \sum_{k=0}^\floor{\frac{n}{2}}\sum_{m=0}^k
-       (-1)^{k+m}\binom{n}{2k}\binom{k}{m} \sin^{n-2(k-m)}\left(n\fvx\right)
+    &= \Im\brp{\cos n\fvx + i\sin n\fvx}
+  \\&= \Im\brs{\brp{\cos\fvx + i\sin\fvx}^n}
+    && \text{by \thme{DeMoivre's Theorem}}
+    && \text{\xref{thm:demoivre}}
+  \\&= \Im\brs{\sum_{k=0}^n \binom{n}{k}\cos^{n-k}\fvx\,\brp{i\sin\fvx}^k}
+    && \text{by \thme{Binomial Theorem}}
+    && \text{\ifxref{polynom}{thm:binomial}}
+  \\&= \sum_{k=0}^\floor{\frac{n-1}{2}} (-1)^k\binom{n}{2k+1}\cos^{n-1-2k}\fvx\,\sin^{2k+1}\fvx
+    && \text{because $\Im i^{2k}=0$ and $\Im i^{2k+1}=(-1)^k$}
+  \\&= \sin\fvx\sum_{k=0}^\floor{\frac{n-1}{2}} (-1)^k\binom{n}{2k+1}\cos^{n-1-2k}\fvx\,\brp{1-\cos^2\fvx}^k
+    && \text{by $\cos^2+\sin^2=1$ result}
+    && \text{\xref{thm:ccss1}}
+  \\&= \sin\fvx\sum_{k=0}^\floor{\frac{n-1}{2}} (-1)^k\binom{n}{2k+1}\cos^{n-1-2k}\fvx
+       \sum_{m=0}^k \binom{k}{m}(-1)^m\cos^{2m}\fvx
+    && \text{by \thme{Binomial Theorem}}
+    && \text{\ifxref{polynom}{thm:binomial}}
+  \\&= \sin\fvx\sum_{k=0}^\floor{\frac{n-1}{2}}\sum_{m=0}^k
+       (-1)^{k+m}\binom{n}{2k+1}\binom{k}{m}\cos^{n-1-2(k-m)}\fvx
 \end{align*}
 \end{proof}
 
@@ -128,6 +139,7 @@ The cosine with argument $nx$ can be expanded as a polynomial in $\cos(x)$ (next
   \\&=  e^{i5\fvx}
   \\&=  \left(e^{i\fvx}\right)^5
   \\&=  \left(\cos\fvx+i\sin\fvx\right)^5
+    && \text{by \thme{Euler Formulas} \xref{cor:trig_ceesee}}
   \\&=  \sum_{k=0}^5 \binom{5}{k} [\cos\fvx]^{5-k} [i\sin\fvx]^k
   \\&=  \binom{5}{0} [\cos\fvx]^{5-0} [i\sin\fvx]^0 +
         \binom{5}{1} [\cos\fvx]^{5-1} [i\sin\fvx]^1 +
@@ -975,72 +987,6 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
        \label{fig:DN}
        }
 \end{figure}
-%
-%\begin{figure}[h]
-%\begin{center}
-%   %\begin{tabular}{cc}
-%   %   \epsfig{file=../common/pulse_{\xN}1.eps, width=6cm, height=4cm, clip=}  &
-%   %   \epsfig{file=../common/pulse_{\xN}5.eps, width=6cm, height=4cm, clip=} \\
-%   %   $N=1$ & $N=5$  \\
-%   %   \epsfig{file=../common/pulse_{\xN}10.eps, width=6cm, height=4cm, clip=}  &
-%   %   \epsfig{file=../common/pulse_{\xN}20.eps, width=6cm, height=4cm, clip=} \\
-%   %   $N=10$ & $N=20$
-%   %\end{tabular}
-%  \psset{linecolor=blue,linewidth=1pt,xunit=10mm}%
-%  \begin{tabular}{*{2}{p{\tw/2-2mm}}}
-%    \psset{yunit=10mm}%
-%    \begin{pspicture}(-3.5,-2)(-3.5,3.5)% N=1
-%      \psaxes[linecolor=axis]{<->}(0,0)(-3.5,-1.5)(3.5,3.5)%
-%      \psline[linestyle=dotted,linecolor=red](-3.5,3)(3.5,3)%
-%      \psline[linestyle=dotted,linecolor=red](-0.333333,0)(-0.333333,-1.25)
-%      \psline[linestyle=dotted,linecolor=red]( 0.333333,0)( 0.333333,-1.25)
-%      \uput[-90](0,-1){$\pm\frac{\tau}{2\xN+1}=\frac{1}{3}$}
-%      \uput[45](0,3){$\frac{1}{\tau}(2\xN+1)=3$}%
-%      \psplot[plotpoints=1024,linewidth=0.5pt]{-3.5}{3.5}{x 180 mul 2 1 mul 1 add mul sin x 180 mul sin div}%
-%    \end{pspicture}%
-%    &
-%    \psset{yunit=3.5mm}%
-%    \begin{pspicture}(-3.5,-3.5)(-3.5,12)% N=5
-%      \psaxes[linecolor=axis]{<->}(0,0)(-3.5,-3)(3.5,12)%
-%      \psline[linestyle=dotted,linecolor=red](-3.5,11)(3.5,11)%
-%      %\psline[linestyle=dotted,linecolor=red](-0.090909,0)(-0.090909,-1.25)
-%      %\psline[linestyle=dotted,linecolor=red]( 0.090909,0)( 0.090909,-1.25)
-%      %\uput[-90](0,-2.5){$\pm\frac{\tau}{2\xN+1}=\frac{1}{11}$}
-%      \uput[45](0,11){$\frac{1}{\tau}(2\xN+1)=11$}%
-%      \psplot[plotpoints=1024,linewidth=0.5pt]{-3.5}{3.5}{x 180 mul 2 5 mul 1 add mul sin x 180 mul sin div}%
-%    \end{pspicture}%
-%    \\  $N=1$ & $N=5$  \\
-%    \psset{yunit=2mm}%
-%    \begin{pspicture}(-3.5,-5)(-3.5,24)% N=5
-%      \psaxes[linecolor=axis,labels=x]{<->}(0,0)(-3.5,-3)(3.5,22)%
-%      \psline[linestyle=dotted,linecolor=red](-3.5,21)(3.5,21)%
-%      %\psline[linestyle=dotted,linecolor=red](-0.090909,0)(-0.090909,-1.25)
-%      %\psline[linestyle=dotted,linecolor=red]( 0.090909,0)( 0.090909,-1.25)
-%      %\uput[-90](0,-2.5){$\pm\frac{\tau}{2\xN+1}=\frac{1}{11}$}
-%      \uput[45](0,21){$\frac{1}{\tau}(2\xN+1)=21$}%
-%      \psplot[plotpoints=1024,linewidth=0.5pt]{-3.5}{3.5}{x 180 mul 2 10 mul 1 add mul sin x 180 mul sin div}%
-%    \end{pspicture}%
-%    &
-%    \psset{yunit=1mm}%
-%    \begin{pspicture}(-3.5,-10)(-3.5,45)% N=5
-%      \psaxes[linecolor=axis,labels=x]{<->}(0,0)(-3.5,-3)(3.5,42)%
-%      \psline[linestyle=dotted,linecolor=red](-3.5,41)(3.5,41)%
-%      %\psline[linestyle=dotted,linecolor=red](-0.090909,0)(-0.090909,-1.25)
-%      %\psline[linestyle=dotted,linecolor=red]( 0.090909,0)( 0.090909,-1.25)
-%      %\uput[-90](0,-2.5){$\pm\frac{\tau}{2\xN+1}=\frac{1}{11}$}
-%      \uput[45](0,41){$\frac{1}{\tau}(2\xN+1)=41$}%
-%      \psplot[plotpoints=1024,linewidth=0.5pt]{-3.5}{3.5}{x 180 mul 2 20 mul 1 add mul sin x 180 mul sin div}%
-%    \end{pspicture}%
-%    \\$N=10$ & $N=20$  \\
-%  \end{tabular}
-%\caption{
-%   $\Dn$ function for $N=1,5,10,20$.
-%   $\Dn\to$ comb.
-%   (See \prefp{prop:dkernel}).
-%   \label{fig:DN}
-%   }
-%\end{center}
-%\end{figure}
 
 %--------------------------------------
 \begin{proposition}
@@ -1597,7 +1543,7 @@ Let $\Kn$ be Fej{/'e}r's kernel \xref{def:Kn}.
     \begin{align*}
       \sin^2\frac{x}{2}
         &\equiv \brp{\frac{e^{-i\frac{x}{2}} - e^{+i\frac{x}{2}}}{2i}}^2
-        &&      \text{by \hi{Euler Formulas} (\prefp{cor:trig_ceesee})}
+        &&      \text{by \thme{Euler Formulas} (\prefp{cor:trig_ceesee})}
       \\&\equiv \frac{-1}{4}\brp{e^{-2i\frac{x}{2}}-2e^{-i\frac{x}{2}}e^{i\frac{x}{2}}+e^{2i\frac{x}{2}}}
       \\&\equiv \frac{-1}{4}\brp{e^{-ix}-2+e^{ix}}:
     \end{align*}
