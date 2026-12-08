@@ -107,10 +107,10 @@ The cosine with argument $nx$ can be expanded as a polynomial in $\cos(x)$ (next
     && \text{by \thme{Binomial Theorem}}
     && \text{\ifxref{polynom}{thm:binomial}}
   \\&= \sum_{k=0}^\floor{\frac{n-1}{2}} (-1)^k\binom{n}{2k+1}\cos^{n-1-2k}\fvx\,\sin^{2k+1}\fvx
-    && \begin{array}{Orcl}
+    && \mathrlap{\begin{array}{Orcl}
          because & \Im i^{2k}   &=& 0\\
          and     & \Im i^{2k+1} &=& (-1)^k
-       \end{array}
+       \end{array}}
   \\&= \sin\fvx\sum_{k=0}^\floor{\frac{n-1}{2}} (-1)^k\binom{n}{2k+1}\cos^{n-1-2k}\fvx\,\brp{1-\cos^2\fvx}^k
     && \text{by $\cos^2+\sin^2=1$ result}
     && \text{\xref{thm:ccss1}}
@@ -450,6 +450,21 @@ Let $T_n(x)$ be a \fncte{Chebyshev polynomial} with $n\in\Znn$.
   $n$ is \prope{odd}  &\implies& $T_n(x)$ is \prope{odd}.
 \end{array}}
 \end{theorem}
+\begin{proof}
+Let $x\in[-1,1]$ and $\theta\eqd\arccos x$, so that $\cos\theta=x$ and $\cos(\pi-\theta)=-x$. Then
+\begin{align*}
+  T_n(-x)
+    &= \cos\brs{n(\pi-\theta)}
+    && \text{by \prefp{def:Tn}}
+  \\&= \cos(n\pi)\cos(n\theta) + \sin(n\pi)\sin(n\theta)
+    && \text{by \thme{angle addition formulas} \xref{thm:trig_a+b}}
+  \\&= (-1)^n\cos(n\theta)
+     = (-1)^n T_n(x)
+    && \text{by \prefp{def:Tn}}
+\end{align*}
+$T_n$ is a polynomial \xref{thm:cosnx}, so $T_n(-x)-(-1)^nT_n(x)$ is a polynomial
+with infinitely many zeros, and therefore equals $0$ for all $x\in\R$.
+\end{proof}
 
 %---------------------------------------
 \begin{example}
@@ -946,7 +961,7 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
        e^{-i\frac{2\pi n}{\tau}x}
        \frac{1-  \left( e^{i\frac{2\pi}{\tau}x} \right)^{2n+1}}
             {1 - e^{i\frac{2\pi}{\tau}x}                      }
-    && \text{by \hie{geometric series}}&&\text{\ifxref{sums}{thm:series_geometric}}
+    && \text{by \thme{geometric series}}&&\text{\ifxref{sums}{thm:series_geometric}}
   \\&\mathrlap{=
        \frac{1}{\tau}
        e^{-i\frac{2\pi}{\tau}n x}
@@ -995,7 +1010,7 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
 %--------------------------------------
 \begin{proposition}
 \footnote{
-  \citerppg{bruckner1997}{620}{621}{013458886X}
+  \citerppgc{bruckner1997}{620}{621}{013458886X}{Theroem 15.2 (Properties of the Dirichlet kernel)}
   }
 %--------------------------------------
 Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
@@ -1071,7 +1086,7 @@ these are the points where the center pulse meets the $x$ axis, and
 %--------------------------------------
 \begin{proposition}
 \footnote{
-  \citerppg{bruckner1997}{620}{621}{013458886X}
+  \citerppgc{bruckner1997}{620}{621}{013458886X}{Theroem 15.2 (Properties of the Dirichlet kernel)}
   }
 \label{prop:dkernel_even}
 %--------------------------------------
@@ -1082,24 +1097,17 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
 \end{proposition}
 \begin{proof}
 \begin{align*}
-\Dn(x)
-    &= \frac{1}{\tau}
-       \frac{\sin\left[ \frac{\pi}{\tau}(2n+1)x  \right] }
-            {\sin\left[ \frac{\pi}{\tau}t        \right] }
-    && \text{by \prefp{prop:dkernel}}
-  \\&= \frac{1}{\tau}
-       \frac{-\sin\left[-\frac{\pi}{\tau}(2n+1)x  \right] }
-            {-\sin\left[-\frac{\pi}{\tau}t        \right] }
-    && \text{because $\sin\fvx$ is an \prope{odd} function}
-  \\&= \frac{1}{\tau}
-       \frac{\sin\left[\frac{\pi}{\tau}(2n+1)(-x)  \right] }
-            {\sin\left[\frac{\pi}{\tau}(-x)        \right] }
-  \\&= \Dn(-x)
-    && \text{by \prefp{prop:dkernel}}
+  \Dn(-x)
+    &= \frac{1}{\tau}\sum_{k=-n}^n e^{i\frac{2\pi}{\tau}k(-x)}
+    && \text{by definition of $\Dn$}
+    && \text{\xref{def:dkernel}}
+  \\&= \frac{1}{\tau}\sum_{m=-n}^n e^{i\frac{2\pi}{\tau}mx}
+    && \text{where $m\eqd-k$}
+  \\&= \Dn(x)
+    && \text{by definition of $\Dn$}
+    && \text{\xref{def:dkernel}}
 \end{align*}
 \end{proof}
-
-
 
 %%--------------------------------------
 %\begin{theorem}[Dirichlet Comb]
@@ -1161,7 +1169,7 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
      = \Re \sum_{n=0}^{\xN-1} \brp{e^{ix}}^n
        }
   \\&= \Re\brs{\frac{1-e^{i\xN x}}{1-e^{ix}}}
-    && \text{by \hie{geometric series}}
+    && \text{by \thme{geometric series}}
     && \text{\ifxref{sums}{thm:series_geometric}}
   \\&= \Re\brs{\brp{\frac{e^{i\frac{1}{2}\xN x}}{e^{i\frac{1}{2}x}}}
                \brp{\frac{e^{-i\frac{1}{2}\xN x}-e^{i\frac{1}{2}\xN x}}{e^{-i\frac{1}{2}x}-e^{i\frac{1}{2}x}}}
@@ -1187,7 +1195,7 @@ Let $\Dn$ be the \fncte{Dirichlet Kernel} with period $\tau$ \xref{def:dkernel}.
      = \Im \sum_{n=0}^{\xN-1} \brp{e^{ix}}^n
        }
   \\&= \Im\brs{\frac{1-e^{i\xN x}}{1-e^{ix}}}
-    && \text{by \hie{geometric series}}
+    && \text{by \thme{geometric series}}
     && \text{\ifxref{sums}{thm:series_geometric}}
   \\&= \Im\brs{\brp{\frac{e^{i\frac{1}{2}\xN x}}{e^{i\frac{1}{2}x}}}
                \brp{\frac{e^{-i\frac{1}{2}\xN x}-e^{i\frac{1}{2}\xN x}}{e^{-ix /2}-e^{i\frac{1}{2}x}}}

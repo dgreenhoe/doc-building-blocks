@@ -19,7 +19,7 @@ Categories:
 
 After these commits trigsys builds cleanly with `make new`: no `!` errors, no overfull hboxes, and no undefined references to the labels involved.
 
-## Progress (updated 2026-12-01)
+## Progress (updated 2026-12-08)
 
 The line numbers below are for the working tree at the time of each change.
 
@@ -35,17 +35,19 @@ The line numbers below are for the working tree at the time of each change.
 | A8 | `b010d3d` | `thm:Fejer-Riesz`: N ∈ ℤ⁺, q summed from n = 0, b₀ … b_N |
 | A9 | `1a72859` | `thm:cosnx` cos proof: nested (1−cos²)ᵏ expansion; also D2 (Σ_{k∈ℤ}ⁿ → Σ_{k=0}ⁿ) |
 | A10 | `1a72859` | Muniz remark, cos chain: doubled factor 2 removed |
-| A11 | uncommitted | Muniz remark, sin chain: three sign fixes, `thm:trig_cs` citation added |
-| A12 | uncommitted | Dirichlet intro: uniform convergence restricted to continuous, piecewise C¹ functions |
-| B1 | uncommitted | `thm:Fejer-Riesz` proof rewritten (option a): coefficient comparison for Hermitian symmetry, reduction to a_N ≠ 0, inline reflection identity with multiplicities, even multiplicity of zeros on the unit circle, p = K·\|r\|² with K > 0 proved, q = √K·r. Also fixes D8, the "recipricol" spelling in the proof and in the `\index` entry. Identities checked numerically. |
-| B2 | uncommitted | ∫₀^τ D_n = 1 proof rewritten on [0, τ]: n → k in the exponent, k = 0 term separated, e^{i2πk} = 1; no interval change and no 0/0 (also D10) |
-| B3 | uncommitted | `prop:Dn_0` proof: D_n(0) from the definition (no l'Hôpital on the closed form, no x/t mix-up); first zeros ±τ/(2n+1) justified by the nonzero denominator on 0 < \|x\| < τ |
-| B4–B7 | open | |
+| A11 | `695f5b5` | Muniz remark, sin chain: three sign fixes, `thm:trig_cs` citation added |
+| A12 | `695f5b5` | Dirichlet intro: uniform convergence restricted to continuous, piecewise C¹ functions |
+| B1 | `e78bc86` | `thm:Fejer-Riesz` proof rewritten (option a): coefficient comparison for Hermitian symmetry, reduction to a_N ≠ 0, inline reflection identity with multiplicities, even multiplicity of zeros on the unit circle, p = K·\|r\|² with K > 0 proved, q = √K·r. Also fixes D8, the "recipricol" spelling in the proof and in the `\index` entry. Identities checked numerically. |
+| B2 | `e78bc86` | ∫₀^τ D_n = 1 proof rewritten on [0, τ]: n → k in the exponent, k = 0 term separated, e^{i2πk} = 1; no interval change and no 0/0 (also D10) |
+| B3 | `e78bc86` | `prop:Dn_0` proof: D_n(0) from the definition (no l'Hôpital on the closed form, no x/t mix-up); first zeros ±τ/(2n+1) justified by the nonzero denominator on 0 < \|x\| < τ |
+| B4 | uncommitted | `prop:dkernel_even` proof from the definition by reindexing k → −k; valid for all x ∈ ℝ (no closed form, no x/t mix-up) |
+| B5 | uncommitted | `thm:chebyshev_evenodd` proof added: T_n(−x) = cos(n(π−θ)) = (−1)ⁿT_n(x) on [−1, 1] by angle addition, extended to ℝ because T_n is a polynomial |
+| B6–B7 | open | |
 | C1–C6 | open | |
 | D table | open | D2, D8 and D13 done (see above) |
 
 Changes outside the audit list:
-- `cor:trig_circle` box (uncommitted): the user's reformatting of the 3-row array dropped the closing `\end{array}}` and left a stray `& &` in row 2, which stopped the build with "File ended while scanning use of `\thmbox`". Both are fixed.
+- `cor:trig_circle` box (`695f5b5`): the user's reformatting of the 3-row array dropped the closing `\end{array}}` and left a stray `& &` in row 2, which stopped the build with "File ended while scanning use of `\thmbox`". Both are fixed.
 - `.gitignore`: added `!**/trigsys/Docs/` after `**/trigsys/*` so new session write-ups are not ignored. `.gitignore` ignores itself (`**gitignor*`, line 33), so this change is local and untracked.
 - No build has been run since `1a1d2b1`. Before merging, run `make new` in trigsys, then in abcdsp, one at a time.
 
