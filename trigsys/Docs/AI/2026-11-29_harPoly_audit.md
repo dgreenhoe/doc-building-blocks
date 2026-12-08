@@ -42,9 +42,10 @@ The line numbers below are for the working tree at the time of each change.
 | B3 | `e78bc86` | `prop:Dn_0` proof: D_n(0) from the definition (no l'Hôpital on the closed form, no x/t mix-up); first zeros ±τ/(2n+1) justified by the nonzero denominator on 0 < \|x\| < τ |
 | B4 | uncommitted | `prop:dkernel_even` proof from the definition by reindexing k → −k; valid for all x ∈ ℝ (no closed form, no x/t mix-up) |
 | B5 | uncommitted | `thm:chebyshev_evenodd` proof added: T_n(−x) = cos(n(π−θ)) = (−1)ⁿT_n(x) on [−1, 1] by angle addition, extended to ℝ because T_n is a polynomial |
-| B6–B7 | open | |
+| B6 | uncommitted | `thm:Kn_sin` proof: final division by −4(n+1) sin²(x/2) added for x ∉ 2πℤ; also D17 (missing `+` before the third sum, 3 places) and a stray `:` at the end of Lemma 1 |
+| B7 | open | |
 | C1–C6 | open | |
-| D table | open | D2, D8 and D13 done (see above) |
+| D table | open | D2, D8, D10, D13 and D17 done (see above) |
 
 Changes outside the audit list:
 - `cor:trig_circle` box (`695f5b5`): the user's reformatting of the 3-row array dropped the closing `\end{array}}` and left a stray `& &` in row 2, which stopped the build with "File ended while scanning use of `\thmbox`". Both are fixed.
