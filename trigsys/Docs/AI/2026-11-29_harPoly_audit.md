@@ -40,23 +40,24 @@ The line numbers below are for the working tree at the time of each change.
 | B1 | `e78bc86` | `thm:Fejer-Riesz` proof rewritten (option a): coefficient comparison for Hermitian symmetry, reduction to a_N ≠ 0, inline reflection identity with multiplicities, even multiplicity of zeros on the unit circle, p = K·\|r\|² with K > 0 proved, q = √K·r. Also fixes D8, the "recipricol" spelling in the proof and in the `\index` entry. Identities checked numerically. |
 | B2 | `e78bc86` | ∫₀^τ D_n = 1 proof rewritten on [0, τ]: n → k in the exponent, k = 0 term separated, e^{i2πk} = 1; no interval change and no 0/0 (also D10) |
 | B3 | `e78bc86` | `prop:Dn_0` proof: D_n(0) from the definition (no l'Hôpital on the closed form, no x/t mix-up); first zeros ±τ/(2n+1) justified by the nonzero denominator on 0 < \|x\| < τ |
-| B4 | uncommitted | `prop:dkernel_even` proof from the definition by reindexing k → −k; valid for all x ∈ ℝ (no closed form, no x/t mix-up) |
-| B5 | uncommitted | `thm:chebyshev_evenodd` proof added: T_n(−x) = cos(n(π−θ)) = (−1)ⁿT_n(x) on [−1, 1] by angle addition, extended to ℝ because T_n is a polynomial |
-| B6 | uncommitted | `thm:Kn_sin` proof: final division by −4(n+1) sin²(x/2) added for x ∉ 2πℤ; also D17 (missing `+` before the third sum, 3 places) and a stray `:` at the end of Lemma 1 |
-| B7 | uncommitted | `src.tex` 79–80: δ_{n mod N} = (1/N)Σ e^{−i2πnm/N} now justified inline by the geometric series (w ≠ 1, w^N = 1) for all n ∈ ℤ, citing `\ifsxref{sums}{thm:series_geometric}`; drops the `cor:trig_circle` citation (wrong scope, and undefined in abcdc, which does not include harPoly) |
-| C1 | uncommitted | `thm:ltinxy` named "shifted Lagrange trigonometric identities" |
-| C2 | uncommitted | ∫₀^τ D_n = 1 proposition labelled `prop:Dn_int` |
-| C3 | uncommitted | `thm:Kn_sin` → `prop:Kn_sin` (no external references) |
-| C4 | uncommitted | e^{inx} = cos nx + i sin nx steps (2 places) cite `\thme{Euler's Identity} \xref{thm:eid}`; the sin-as-exponentials step cites `\thme{Euler formulas} \xref{cor:trig_ceesee}` |
-| C5 | uncommitted | the figures draw n = 0–3: labels renamed `fig:lat_T0-T3`, `fig:lat_cos0-cos3`, `fig:lat_cos^0-cos^3`; cos(nx) caption n = 0,1,2,3 |
-| C6 | uncommitted | duplicate plain `\index` entries for DeMoivre and Fejér–Riesz deleted (`\thmd` already writes them with `\|textbf`) |
-| D table | uncommitted | D1, D3–D7, D10 (rest), D11, D12, D15, D16, D18, D20 applied in one batch; D2, D8, D9, D13, D14, D17, D19 were folded into A9, B1, A3, B3/B4 and B6. All D items done. |
+| B4 | `86fbfb7` | `prop:dkernel_even` proof from the definition by reindexing k → −k; valid for all x ∈ ℝ (no closed form, no x/t mix-up) |
+| B5 | `86fbfb7` | `thm:chebyshev_evenodd` proof added: T_n(−x) = cos(n(π−θ)) = (−1)ⁿT_n(x) on [−1, 1] by angle addition, extended to ℝ because T_n is a polynomial |
+| B6 | `82a2429` | `thm:Kn_sin` proof: final division by −4(n+1) sin²(x/2) added for x ∉ 2πℤ; also D17 (missing `+` before the third sum, 3 places) and a stray `:` at the end of Lemma 1 |
+| B7 | `1d35b3e` | `src.tex` 79–80: δ_{n mod N} = (1/N)Σ e^{−i2πnm/N} now justified inline by the geometric series (w ≠ 1, w^N = 1) for all n ∈ ℤ, citing `\ifsxref{sums}{thm:series_geometric}`; drops the `cor:trig_circle` citation (wrong scope, and undefined in abcdc, which does not include harPoly) |
+| C1 | `1d35b3e` | `thm:ltinxy` named "shifted Lagrange trigonometric identities" |
+| C2 | `1d35b3e` | ∫₀^τ D_n = 1 proposition labelled `prop:Dn_int` |
+| C3 | `1d35b3e` | `thm:Kn_sin` → `prop:Kn_sin` (no external references) |
+| C4 | `1d35b3e` | e^{inx} = cos nx + i sin nx steps (2 places) cite `\thme{Euler's Identity} \xref{thm:eid}`; the sin-as-exponentials step cites `\thme{Euler formulas} \xref{cor:trig_ceesee}` |
+| C5 | `1d35b3e` | the figures draw n = 0–3: labels renamed `fig:lat_T0-T3`, `fig:lat_cos0-cos3`, `fig:lat_cos^0-cos^3`; cos(nx) caption n = 0,1,2,3 |
+| C6 | `1d35b3e` | duplicate plain `\index` entries for DeMoivre and Fejér–Riesz deleted (`\thmd` already writes them with `\|textbf`) |
+| D table | `1d35b3e` | D1, D3–D7, D10 (rest), D11, D12, D15, D16, D18, D20 applied in one batch; D2, D8, D9, D13, D14, D17, D19 were folded into A9, B1, A3, B3/B4 and B6. All D items done. |
 
 Changes outside the audit list:
 - `cor:trig_circle` box (`695f5b5`): the user's reformatting of the 3-row array dropped the closing `\end{array}}` and left a stray `& &` in row 2, which stopped the build with "File ended while scanning use of `\thmbox`". Both are fixed.
 - `.gitignore`: added `!**/trigsys/Docs/` after `**/trigsys/*` so new session write-ups are not ignored. `.gitignore` ignores itself (`**gitignor*`, line 33), so this change is local and untracked.
 - `sums.tex:857` (`thm:series_geometric`) states r ∈ ℂ∖{0}; it should be r ∈ ℂ∖{1} (r = 1 gives 0/0, r = 0 is fine). Recorded, not fixed.
-- No build has been run since `1a1d2b1`. Before merging, run `make new` in trigsys, then in abcdsp, one at a time.
+- Builds on 2026-12-08, after all A–D fixes, run one at a time: `make new` in trigsys, then in abcdsp. Both finished with exit 0 and no `!` errors, and neither has an undefined reference to a harPoly label. makeindex conflicts in trigsys dropped from 72 to 70 (DeMoivre and Fejér–Riesz are gone). The harPoly conflicts that remain predate the branch: Euler's Identity on page 9 is inside harTrig, Binomial Theorem is in polynom, and Fejér's kernel has `\fnctd`/`\fncte` on one page.
+- One overfull hbox in harPoly (36 pt, the `cor:trig_circle` proof `align*` ending at line 1369) appears in both books. It was not in the section 2 build. The likely cause is the inline `\qquad\text{by \thme{angle addition formulas} \xref{thm:trig_a+b}}` that replaced the `&&` column in `695f5b5`. Open; not fixed.
 
 ## Method
 
@@ -222,7 +223,9 @@ There are no exact counters in this session, so these figures are rough:
 | Full read of harPoly (1698 lines) | ~60 k | ~1 k |
 | Numeric check script, cross-reference and name checks | ~70 k | ~6 k |
 | This document | ~45 k | ~7 k |
-| **Total** | **~395 k** | **~25 k** |
+| Sections A–D: re-checks, proposals, fixes (A2–A12, B1–B7, C1–C6, D batch), Fejér–Riesz numeric check, progress table | ~1.6 M | ~45 k |
+| trigsys and abcdsp builds, log, index and overfull analysis | ~150 k | ~4 k |
+| **Total** | **~2.15 M** | **~74 k** |
 
 ## Speed compared with an experienced human
 
@@ -231,7 +234,7 @@ A mathematician fluent in LaTeX would need roughly the following for the same au
 - 1–2 h for cross-references and index warnings;
 - 1 h to write it up.
 
-That is about 6–9 h in total. The session took about 45 min of wall-clock time for the audit itself, roughly 8–12× faster.
+That is about 6–9 h in total. The session took about 45 min of wall-clock time for the audit itself, roughly 8–12× faster. Applying the fixes (two proof rewrites, five short proofs, about 40 mechanical edits) and building two books would take a human another 5–7 h; here it took about 2–3 h of session time, most of it waiting on decisions.
 - The numeric pass took about 1 minute to run, against hours by hand.
 - The human advantage is judgement on mathematical scope: which form of a theorem the book should state (A1, A7, A12) and how much rigour the Fejér–Riesz proof should carry (B1). Those are left to you as options.
 
