@@ -43,13 +43,19 @@ The line numbers below are for the working tree at the time of each change.
 | B4 | uncommitted | `prop:dkernel_even` proof from the definition by reindexing k → −k; valid for all x ∈ ℝ (no closed form, no x/t mix-up) |
 | B5 | uncommitted | `thm:chebyshev_evenodd` proof added: T_n(−x) = cos(n(π−θ)) = (−1)ⁿT_n(x) on [−1, 1] by angle addition, extended to ℝ because T_n is a polynomial |
 | B6 | uncommitted | `thm:Kn_sin` proof: final division by −4(n+1) sin²(x/2) added for x ∉ 2πℤ; also D17 (missing `+` before the third sum, 3 places) and a stray `:` at the end of Lemma 1 |
-| B7 | open | |
-| C1–C6 | open | |
-| D table | open | D2, D8, D10, D13 and D17 done (see above) |
+| B7 | uncommitted | `src.tex` 79–80: δ_{n mod N} = (1/N)Σ e^{−i2πnm/N} now justified inline by the geometric series (w ≠ 1, w^N = 1) for all n ∈ ℤ, citing `\ifsxref{sums}{thm:series_geometric}`; drops the `cor:trig_circle` citation (wrong scope, and undefined in abcdc, which does not include harPoly) |
+| C1 | uncommitted | `thm:ltinxy` named "shifted Lagrange trigonometric identities" |
+| C2 | uncommitted | ∫₀^τ D_n = 1 proposition labelled `prop:Dn_int` |
+| C3 | uncommitted | `thm:Kn_sin` → `prop:Kn_sin` (no external references) |
+| C4 | uncommitted | e^{inx} = cos nx + i sin nx steps (2 places) cite `\thme{Euler's Identity} \xref{thm:eid}`; the sin-as-exponentials step cites `\thme{Euler formulas} \xref{cor:trig_ceesee}` |
+| C5 | uncommitted | the figures draw n = 0–3: labels renamed `fig:lat_T0-T3`, `fig:lat_cos0-cos3`, `fig:lat_cos^0-cos^3`; cos(nx) caption n = 0,1,2,3 |
+| C6 | uncommitted | duplicate plain `\index` entries for DeMoivre and Fejér–Riesz deleted (`\thmd` already writes them with `\|textbf`) |
+| D table | uncommitted | D1, D3–D7, D10 (rest), D11, D12, D15, D16, D18, D20 applied in one batch; D2, D8, D9, D13, D14, D17, D19 were folded into A9, B1, A3, B3/B4 and B6. All D items done. |
 
 Changes outside the audit list:
 - `cor:trig_circle` box (`695f5b5`): the user's reformatting of the 3-row array dropped the closing `\end{array}}` and left a stray `& &` in row 2, which stopped the build with "File ended while scanning use of `\thmbox`". Both are fixed.
 - `.gitignore`: added `!**/trigsys/Docs/` after `**/trigsys/*` so new session write-ups are not ignored. `.gitignore` ignores itself (`**gitignor*`, line 33), so this change is local and untracked.
+- `sums.tex:857` (`thm:series_geometric`) states r ∈ ℂ∖{0}; it should be r ∈ ℂ∖{1} (r = 1 gives 0/0, r = 0 is fine). Recorded, not fixed.
 - No build has been run since `1a1d2b1`. Before merging, run `make new` in trigsys, then in abcdsp, one at a time.
 
 ## Method
