@@ -14,6 +14,7 @@ Categories (same as the harPoly audit):
 |---|---|---|
 | A1 | uncommitted | harFour 94 and `calculus.tex` `def:spLLR` (29, 32): `\clFrr` → `\clFrc`; calculus 32 also drops the misplaced `\brp{…}^{1/2}` so the condition reads ∫\|f\|² dμ < ∞ |
 | A2 | uncommitted | `thm:ft_conj` (381, 390–393): F[f*(−x)] = [F f]*, minus removed from statement and proof; proof step notes that dx = −du and the swapped limits cancel |
+| A3 | uncommitted | `thm:FTreal` angle row (572): ∠F(ω) = −∠F(−ω), where F(ω) ≠ 0 |
 
 ## Method
 
