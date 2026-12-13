@@ -217,47 +217,23 @@ The inverse $\opFTi$ of $\opFT$ is
 \end{theorem}
 If $\ff\in\spLp{1}{\R}$ and $\opFT\ff\in\spLp{1}{\R}$, then $\opFTi\opFT\ff=\ff$ almost everywhere
 (everywhere if $\ff$ is continuous).
-%\begin{proof}
-%\begin{align*}
-%  \opFTi\opF \ff
-%    &= \fscalei
-%       \inprod{\opF\ff}
-%              {\fkernea{x}{\omega}}
-%  \\&= \fscalei
-%       \inprod{ \fscale \inprod{\ff}{\fkerne{x}{\omega}}}
-%              {\fkernea{x}{\omega}}
-%  \\&= \fscalei \fscale
-%       \inprodinx[\omega]{\inprodinx{\ff(x)}{\fkernea{x}{\omega}}}
-%              {\fkerne{x}{\omega}}
-%  \\&= \frac{1}{2\pi}
-%       \inprodinx[\omega]{\inprodinx{\ff(x)}{\fkernea{x}{\omega}}}
-%              {\fkerne{x}{\omega}}
-%  \\&= \frac{1}{2\pi} \int_\omega \int_{u\in\R} \ff(u) \fkernea{u}{\omega} \fkerne{x}{\omega} \du \dw
-%  \\&= \frac{1}{2\pi} \int_{u\in\R} \int_\omega \ff(u) \fkernea{u}{\omega} \fkerne{x}{\omega} \du \dw
-%  \\&= \frac{1}{2\pi} \int_{u\in\R} \ff(u) \int_\omega \fkerne{(x-u)}{\omega} \du \dw
-%  \\&\eqq \frac{1}{2\pi} \int_{u\in\R} \ff(u) 2\pi \delta(x-u) \dw
-%  \\&= \ff(x)
-%  \\&= \opI \ff
-%  \\
-%  \\
-%  \opF\opFTi \ff
-%    &= \fscale \inprod{\opFTi\ff}{\fkerne{x}{\omega}}
-%  \\&= \fscale \inprod{\fscalei  \inprod{\ff}{\fkernea{x}{\omega}}}
-%              {\fkerne{x}{\omega}}
-%  \\&= \fscale \fscalei
-%       \inprodinx{\inprodinx[\omega]{\ff(\omega)}{\fkerne{x}{\omega}}}
-%              {\fkernea{x}{\omega}}
-%  \\&= \frac{1}{2\pi}
-%       \inprodinx{\inprodinx[\omega]{\ff(\omega)}{\fkerne{x}{\omega}}}
-%              {\fkernea{x}{\omega}}
-%  \\&= \frac{1}{2\pi} \int_\R \int_{u\in\R} \ff(u) \fkerne{x}{u} \fkernea{x}{\omega} \du \dw
-%  \\&= \frac{1}{2\pi} \int_{u\in\R} \int_\R \ff(u) \fkerne{x}{(u-\omega)} \fkerne{x}{\omega} \du \dw
-%  \\&= \frac{1}{2\pi} \int_{u\in\R} \ff(u) \int_\R \fkerne{x}{(u-\omega)} \du \dw
-%  \\&\eqq \frac{1}{2\pi} \int_{u\in\R} \ff(u) 2\pi \delta(u-\omega) \dw
-%  \\&= \ff(\omega)
-%  \\&= \opI \ff
-%\end{align*}
-%\end{proof}
+\begin{proof}
+The following argument is \emph{formal}: it uses the distributional identity
+$\int_\R e^{i\omega u}\dw=2\pi\delta(u)$, and the exchange of the order of integration
+is not justified for every $\ff$ in the hypothesis.
+A rigorous proof is in the reference cited above.
+\begin{align*}
+  \brs{\opFTi\opFT\ff}(x)
+    &= \fscalei\int_\R \brs{\fscale\int_\R \ff(u) e^{-i\omega u}\du} e^{i\omega x}\dw
+    && \text{by definitions of $\opFT$ and $\opFTi$}
+  \\&= \frac{1}{2\pi}\int_\R \ff(u) \brs{\int_\R e^{i\omega(x-u)}\dw}\du
+    && \text{exchanging the order of integration (formal)}
+  \\&\eqq \frac{1}{2\pi}\int_\R \ff(u)\, 2\pi\delta(x-u)\du
+    && \text{by the identity above (formal)}
+  \\&= \ff(x)
+\end{align*}
+The same steps, with the signs of the exponents reversed, give $\opFT\opFTi\Ff=\Ff$.
+\end{proof}
 
 
 
@@ -361,26 +337,27 @@ Let $\opFT$ be the Fourier Transform operator \xref{def:opFT}.
 Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
 \begin{align*}
   \opFT \brs{\ff(x-y)}(\omega)
-    &= \brlr{\opLT \brs{\ff(x-y)}(s)}_{s=i\omega}
-    && \text{by definition of $\opLT$}
-    && \text{\ifxref{laplace}{def:opLT}}
-  \\&= \brlr{e^{-sy} \;\brs{\opLT \ff(x)}(s)}_{s=i\omega}
+    &= \fscale\brlr{\opLT \brs{\ff(x-y)}(s)}_{s=i\omega}
+    && \text{by definitions of $\opFT$ and $\opLT$}
+    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+  \\&= \fscale\brlr{e^{-sy} \;\brs{\opLT \ff(x)}(s)}_{s=i\omega}
     && \text{by Laplace \prope{translation} property}
     && \text{\ifxref{laplace}{thm:opLT_shift}}
   \\&= e^{-i\omega y} \;\brs{\opFT \ff(x)}(\omega)
-    && \text{by definition of $\opFT$}
-    && \text{\xref{def:opFT}}
+    && \text{by definitions of $\opFT$ and $\opLT$}
+    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
   \\
   \brs{\opFT\brp{e^{irx} \fg(x)}}(\omega)
-    &= \brlr{\brs{\opLT\brp{e^{irx} \fg(x)}}(s)}_{s=i\omega}
-    && \text{by definition of $\opLT$}
+    &= \fscale\brlr{\brs{\opLT\brp{e^{irx} \fg(x)}}(s)}_{s=i\omega}
+    && \text{by definitions of $\opFT$ and $\opLT$}
+    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+  \\&= \fscale\brlr{\brs{\opLT\fg(x)}(s-ir)}_{s=i\omega}
+    && \text{because $e^{irx}e^{-sx}=e^{-(s-ir)x}$}
     && \text{\ifxref{laplace}{def:opLT}}
-  \\&= \brlr{\brs{\brs{\opLT\fg(x)}(s-r)}}_{s=i\omega}
-    && \text{by Laplace \prope{dilation} property}
-    && \text{\ifxref{laplace}{thm:opLT_shift}}
+  \\&= \fscale\brs{\opLT\fg(x)}\brp{i(\omega-r)}
   \\&= \brs{\opFT\fg(x)}(\omega-r)
-    && \text{by definition of $\opFT$}
-    && \text{\xref{def:opFT}}
+    && \text{by definitions of $\opFT$ and $\opLT$}
+    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
 \end{align*}
 \end{proof}
 
@@ -444,17 +421,30 @@ Let $\ff,\fg\in\spLp{1}{\R}$; for the second identity assume also $\opFT\ff,\opF
 Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
 \begin{align*}
    \opFT \brs{\ff(x)\conv\fg(x)}(\omega)
-     &= \brlr{\opLT \brs{\ff(x)\conv\fg(x)}(s)}_{s=i\omega}
-     && \text{by definition of $\opLT$} && \text{\ifxref{laplace}{def:opLT}}
-   \\&= \brlr{\sqrt{2\pi}\brs{\opLT\ff}(s)\, \brs{\opLT\fg}(s)}_{s=i\omega}
-     && \text{by \thme{Laplace convolution} result} && \text{\xref{thm:opLT_conv}}
+     &= \fscale\brlr{\opLT \brs{\ff(x)\conv\fg(x)}(s)}_{s=i\omega}
+     && \text{by definitions of $\opFT$ and $\opLT$} && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+   \\&= \fscale\brlr{\brs{\opLT\ff}(s)\, \brs{\opLT\fg}(s)}_{s=i\omega}
+     && \text{by \thme{Laplace convolution} result} && \text{\ifxref{laplace}{thm:opLT_conv}}
+   \\&= \sqrt{2\pi}\brs{\fscale\brs{\opLT\ff}(i\omega)}\brs{\fscale\brs{\opLT\fg}(i\omega)}
    \\&= \sqrt{2\pi}\brs{\opFT\ff}(\omega)\, \brs{\opFT\fg}(\omega)
-   \\
-   \opFT[\ff(x)\fg(x)](\omega)
-     &= \brlr{\opLT[\ff(x)\fg(x)](s)}_{s=i\omega}
-   \\&= \brlr{\fscale\brs{\opLT\ff}(s) \conv \brs{\opLT\fg}(s)}_{s=i\omega}
-   \\&= \fscale\brs{\opFT\ff}(\omega) \conv \brs{\opFT\fg}(\omega)
+     && \text{by definitions of $\opFT$ and $\opLT$} && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
 \end{align*}
+For the second identity, $\ff=\opFTi\opFT\ff$ almost everywhere \xref{thm:opFTi}, so $\ff$ is bounded and $\ff\fg\in\spLp{1}{\R}$.
+Because $\int_\R\int_\R\abs{\brs{\opFT\ff}(v)}\abs{\fg(x)}\dx\,\dd{v}<\infty$, the order of integration below may be exchanged.
+\begin{align*}
+   \brs{\brs{\opFT\ff}\conv\brs{\opFT\fg}}(\omega)
+     &= \int_\R \brs{\opFT\ff}(v)\,\brs{\opFT\fg}(\omega-v)\,\dd{v}
+     && \text{by definition of $\conv$} && \text{\xref{def:conv}}
+   \\&= \fscale\int_\R \brs{\opFT\ff}(v) \int_\R \fg(x) e^{-i(\omega-v)x}\dx\,\dd{v}
+     && \text{by definition of $\opFT$} && \text{\xref{def:opFT}}
+   \\&= \fscale\int_\R \fg(x) e^{-i\omega x} \brs{\int_\R \brs{\opFT\ff}(v) e^{ivx}\dd{v}}\dx
+     && \text{by \thme{Fubini's theorem}}
+   \\&= \fscale\int_\R \fg(x) e^{-i\omega x} \sqrt{2\pi}\,\ff(x)\dx
+     && \text{by \prefp{thm:opFTi}}
+   \\&= \sqrt{2\pi}\,\opFT\brs{\ff(x)\fg(x)}(\omega)
+     && \text{by definition of $\opFT$} && \text{\xref{def:opFT}}
+\end{align*}
+Dividing by $\sqrt{2\pi}$ gives the second identity.
 \end{proof}
 
 %======================================
@@ -477,11 +467,12 @@ Let $\opFT$ be the \ope{Fourier Transform} operator \xref{def:opFT}.
 Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
 \begin{align*}
   \opFT \brs{\ddt \fx(t)}
-    &\eqd \brlr{\opLT\brs{\ddt \fx(t)}(s)}_{s=i\omega}
-    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\ifxref{laplace}{def:opLT}}
-  \\&= \brlr{s \brs{\opLT\fx(t)}(s)}_{s=i\omega}
+    &= \fscale\brlr{\opLT\brs{\ddt \fx(t)}(s)}_{s=i\omega}
+    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+  \\&= \fscale\brlr{s \brs{\opLT\fx(t)}(s)}_{s=i\omega}
     && \text{by \prefp{thm:opLT_diff}}
   \\&= i\omega \brs{\opFT\fx}(\omega)
+    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
 \end{align*}
 \end{proof}
 
@@ -500,14 +491,16 @@ Let $\opFT$ be the \ope{Fourier Transform} operator \xref{def:opFT}.
   }
 \end{theorem}
 The hypothesis forces $\int_\R\fx(u)\du=0$, that is, $\brs{\opFT\fx}(0)=0$.
-Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
 \begin{proof}
+Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
 \begin{align*}
   \opFT \int_{u=-\infty}^{u=t} \fx(u) \du
-    &\eqd \brlr{\opLT \int_{u=-\infty}^{u=t} \fx(u) \du}_{s=i\omega}
-  \\&=    \brlr{\frac{1}{s} \brs{\opLT\fx(t)}(s)}_{s=i\omega}
+    &= \fscale\brlr{\opLT \int_{u=-\infty}^{u=t} \fx(u) \du}_{s=i\omega}
+    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+  \\&=    \fscale\brlr{\frac{1}{s} \brs{\opLT\fx(t)}(s)}_{s=i\omega}
     && \text{by \prefp{thm:opLT_int}}
   \\&=    \frac{1}{i\omega} \brs{\opFT\fx(t)}(\omega)
+    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
 \end{align*}
 \end{proof}
 
