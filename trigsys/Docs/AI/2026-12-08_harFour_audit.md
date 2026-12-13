@@ -30,15 +30,16 @@ Categories (same as the harPoly audit):
 | B3 | uncommitted | `thm:opFTi`: commented 40-line proof (both chains had mixed variables) replaced by a 4-step formal proof of F⁻¹F f = f, marked formal at the δ identity and the integral exchange (step written with `\eqq`), pointing to the Chorin citation for rigour; F F⁻¹ by symmetry; also clears that block from C9 |
 | B4 | uncommitted | `lem:sfixceq`: hypotheses f ∈ L¹, x^k f ∈ L¹ (k ≤ n); frequency index renamed k → m with ∀m ∈ ℤ, time-domain equality a.e.; proof rewritten as one argument for both directions: unfold the Fourier coefficients of the periodization P = Σ_k g(x−k), g = xⁿf (coefficient form of PSF, needs only g ∈ L¹, so no extra decay hypotheses), relate them to F⁽ⁿ⁾(2πm), then uniqueness of Fourier coefficients |
 | B5 | uncommitted | `lem:vanish_deriv`: two-case proof replaced by one line from `lem:har_moment` (√2π iⁿ ≠ 0); also removes the stray `\spLLR`/`def:spLLR` reference |
-| C1 | uncommitted | guards: `def:conv` → `convolution`; `thm:opLT_diff`, `thm:opLT_int`, `cor:opLT_expabs` → `laplace` (annotations reworded to read without the reference); `cor:trig_ceesee`, `def:cos` → `harTrig`; `def:setind` → `\ifthenelse{relation OR spline OR transop}` |
-| C2 | uncommitted | duplicate `\index{Inverse Fourier transform|textbf}` removed; `Fourier Transform!adjoint` → `Fourier transform!adjoint`; `fourier analysis` → `Fourier analysis` |
-| C3 | uncommitted | "Laplace convolution" `\thme` → plain "Laplace convolution property"; shift theorem titled `\thmd{shift relations}`, pulse annotation matches |
-| C4 | uncommitted | `\thmd{derivative property}` `thm:ft_diff`, `\thmd{integral property}` `thm:ft_int` |
-| C5 | uncommitted | scaling remark cites `cor:ft_unitary` for "unitary" |
-| C6 | uncommitted | `pwrspec.tex` 229, 241: `thm:ft_neg` → `thm:FTreal` |
-| C7 | uncommitted | `\citorp{fourier1822e}{336?}` → `\citor{fourier1822e}` |
-| C8 | uncommitted | `thm:FTreal` intro references `fig:FTreal` |
-| C9 | uncommitted | dead commented blocks deleted: `fig:ft_pairs`, sinc figures, `prop:ft_cos`/`prop:ft_sin`, `ex:coseatau`/`ex:sineatau`/`ex:cosexp` (≈280 lines); inverse-proof block went in B3 |
+| C1 | `9f6c345` | guards: `def:conv` → `convolution`; `thm:opLT_diff`, `thm:opLT_int`, `cor:opLT_expabs` → `laplace` (annotations reworded to read without the reference); `cor:trig_ceesee`, `def:cos` → `harTrig`; `def:setind` → `\ifthenelse{relation OR spline OR transop}` |
+| C2 | `9f6c345` | duplicate `\index{Inverse Fourier transform|textbf}` removed; `Fourier Transform!adjoint` → `Fourier transform!adjoint`; `fourier analysis` → `Fourier analysis` |
+| C3 | `9f6c345` | "Laplace convolution" `\thme` → plain "Laplace convolution property"; shift theorem titled `\thmd{shift relations}`, pulse annotation matches |
+| C4 | `9f6c345` | `\thmd{derivative property}` `thm:ft_diff`, `\thmd{integral property}` `thm:ft_int` |
+| C5 | `9f6c345` | scaling remark cites `cor:ft_unitary` for "unitary" |
+| C6 | `9f6c345` | `pwrspec.tex` 229, 241: `thm:ft_neg` → `thm:FTreal` |
+| C7 | `9f6c345` | `\citorp{fourier1822e}{336?}` → `\citor{fourier1822e}` |
+| C8 | `9f6c345` | `thm:FTreal` intro references `fig:FTreal` |
+| C9 | `9f6c345` | dead commented blocks deleted: `fig:ft_pairs`, sinc figures, `prop:ft_cos`/`prop:ft_sin`, `ex:coseatau`/`ex:sineatau`/`ex:cosexp` (≈280 lines); inverse-proof block went in B3 |
+| D | uncommitted | D1 Napoleon; D2 portrait caption (L\'eopold, album title, Biblioth\`eque, closing quote); D3 Lebesgue measure (harFour only); D4 inverse `\opFTi`; D5 `\opF\tau` → `\opFT`; D6 closing quotes `''` (9 places); D7 derivative and integral theorems in x and `\ff`; D8 done in B2; D9 `fig:FTreal` axis labels ω; D10 done in B4; D11 stray `_{-1}^{1}` removed |
 
 ## Method
 
