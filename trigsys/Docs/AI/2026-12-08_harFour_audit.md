@@ -19,8 +19,9 @@ Categories (same as the harPoly audit):
 | A5 | `98f029a` | `ex:ft_pulse` proof (932, 934): f(x − m) → f(x + m), m = (a+b)/2, so the step matches the centred pulse at 936 (triangle half done in A4) |
 | A6 | `d5d3e0b` | scaling remark (154, 157–165, 172): inverses written as functions of x integrated over ω (or f); A = 1 conventions listed as transform pairs; 172 kernel e^{−iωx} → e^{+iωx} |
 | A9 | `58ea204` | derivative theorem (453): hypothesis now x absolutely continuous, x and x′ absolutely integrable on ℝ (so x → 0 at ±∞); proof still Laplace-based, pending B2 |
-| A10 | uncommitted | integral theorem (475): hypothesis x and its antiderivative absolutely integrable on ℝ, ω ≠ 0; sentence after the theorem notes this forces ∫x = 0, i.e. F x(0) = 0; proof pending B2 |
-| A11 | uncommitted | `def:Mn_ft`, `lem:har_moment`, `lem:vanish_deriv` (626–627, 640–641, 672–677): n fixed in the hypothesis, x^k f absolutely integrable for k ≤ n (x^n f for the definition); ∀n quantifiers dropped from the boxes; `lem:sfixceq` hypotheses deferred to B4 |
+| A10 | `c186bf3` | integral theorem (475): hypothesis x and its antiderivative absolutely integrable on ℝ, ω ≠ 0; sentence after the theorem notes this forces ∫x = 0, i.e. F x(0) = 0; proof pending B2 |
+| A11 | `c186bf3` | `def:Mn_ft`, `lem:har_moment`, `lem:vanish_deriv` (626–627, 640–641, 672–677): n fixed in the hypothesis, x^k f absolutely integrable for k ≤ n (x^n f for the definition); ∀n quantifiers dropped from the boxes; `lem:sfixceq` hypotheses deferred to B4 |
+| A12 | uncommitted | `ex:eatau` (1153–1157, 1172): hypothesis α > 0 stated before the box, ∀ω ∈ ℝ in the box; Laplace step justified by Re(iω) = 0 ∈ (−α, α) instead of "s = iω ∈ (−α, α)" |
 
 ## Method
 
