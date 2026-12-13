@@ -22,7 +22,8 @@ Categories (same as the harPoly audit):
 | A10 | `c186bf3` | integral theorem (475): hypothesis x and its antiderivative absolutely integrable on ℝ, ω ≠ 0; sentence after the theorem notes this forces ∫x = 0, i.e. F x(0) = 0; proof pending B2 |
 | A11 | `c186bf3` | `def:Mn_ft`, `lem:har_moment`, `lem:vanish_deriv` (626–627, 640–641, 672–677): n fixed in the hypothesis, x^k f absolutely integrable for k ≤ n (x^n f for the definition); ∀n quantifiers dropped from the boxes; `lem:sfixceq` hypotheses deferred to B4 |
 | A12 | `2e494bd` | `ex:eatau` (1153–1157, 1172): hypothesis α > 0 stated before the box, ∀ω ∈ ℝ in the box; Laplace step justified by Re(iω) = 0 ∈ (−α, α) instead of "s = iω ∈ (−α, α)" |
-| A13 | uncommitted | `ex:ft_pulse`, `ex:ft_triangle`, `ex:ft_cos2` (922, 964–965, 1145–1146): sin(u)/u taken as 1 at u = 0 (stated once in the pulse example, covering the triangle and cos² examples); pulse and cos² proofs note they hold for ω ≠ 0 (and ω ≠ ±π) and extend to those points by continuity of F, since f is absolutely integrable |
+| A13 | `f5d5eac` | `ex:ft_pulse`, `ex:ft_triangle`, `ex:ft_cos2` (922, 964–965, 1145–1146): sin(u)/u taken as 1 at u = 0 (stated once in the pulse example, covering the triangle and cos² examples); pulse and cos² proofs note they hold for ω ≠ 0 (and ω ≠ ±π) and extend to those points by continuity of F, since f is absolutely integrable |
+| A14 | uncommitted | `thm:ft_prop` (315): Hilbert space is (L², ⟨·|·⟩), not (ℂ^ℝ, ⟨·|·⟩); `thm:FTreal` proof (586–591): 1/√2π restored in the inner-product form of F, and the step ⟨f, g⟩ = ⟨f, g*⟩* justified by f real |
 
 ## Method
 
