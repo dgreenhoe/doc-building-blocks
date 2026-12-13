@@ -30,6 +30,15 @@ Categories (same as the harPoly audit):
 | B3 | uncommitted | `thm:opFTi`: commented 40-line proof (both chains had mixed variables) replaced by a 4-step formal proof of F⁻¹F f = f, marked formal at the δ identity and the integral exchange (step written with `\eqq`), pointing to the Chorin citation for rigour; F F⁻¹ by symmetry; also clears that block from C9 |
 | B4 | uncommitted | `lem:sfixceq`: hypotheses f ∈ L¹, x^k f ∈ L¹ (k ≤ n); frequency index renamed k → m with ∀m ∈ ℤ, time-domain equality a.e.; proof rewritten as one argument for both directions: unfold the Fourier coefficients of the periodization P = Σ_k g(x−k), g = xⁿf (coefficient form of PSF, needs only g ∈ L¹, so no extra decay hypotheses), relate them to F⁽ⁿ⁾(2πm), then uniqueness of Fourier coefficients |
 | B5 | uncommitted | `lem:vanish_deriv`: two-case proof replaced by one line from `lem:har_moment` (√2π iⁿ ≠ 0); also removes the stray `\spLLR`/`def:spLLR` reference |
+| C1 | uncommitted | guards: `def:conv` → `convolution`; `thm:opLT_diff`, `thm:opLT_int`, `cor:opLT_expabs` → `laplace` (annotations reworded to read without the reference); `cor:trig_ceesee`, `def:cos` → `harTrig`; `def:setind` → `\ifthenelse{relation OR spline OR transop}` |
+| C2 | uncommitted | duplicate `\index{Inverse Fourier transform|textbf}` removed; `Fourier Transform!adjoint` → `Fourier transform!adjoint`; `fourier analysis` → `Fourier analysis` |
+| C3 | uncommitted | "Laplace convolution" `\thme` → plain "Laplace convolution property"; shift theorem titled `\thmd{shift relations}`, pulse annotation matches |
+| C4 | uncommitted | `\thmd{derivative property}` `thm:ft_diff`, `\thmd{integral property}` `thm:ft_int` |
+| C5 | uncommitted | scaling remark cites `cor:ft_unitary` for "unitary" |
+| C6 | uncommitted | `pwrspec.tex` 229, 241: `thm:ft_neg` → `thm:FTreal` |
+| C7 | uncommitted | `\citorp{fourier1822e}{336?}` → `\citor{fourier1822e}` |
+| C8 | uncommitted | `thm:FTreal` intro references `fig:FTreal` |
+| C9 | uncommitted | dead commented blocks deleted: `fig:ft_pairs`, sinc figures, `prop:ft_cos`/`prop:ft_sin`, `ex:coseatau`/`ex:sineatau`/`ex:cosexp` (≈280 lines); inverse-proof block went in B3 |
 
 ## Method
 
