@@ -690,30 +690,8 @@ Let $n\in\Znn$ be such that $x^k\ff(x)$ is \prope{absolutely integrable} on $\R$
   }
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
-  \item Proof for $(\implies)$ case:
-    \begin{align*}
-      0 &= \inprod{\ff(x)}{x^n}
-        && \text{by left hypothesis}
-      \\&= \left.\sqrt{2\pi}(-i)^{-n}\opddwn  \Ff(\omega)\right|_{\omega=0}
-        && \text{by \prefp{lem:har_moment}}
-      \\&\implies \left.\opddwn \Ff(\omega)\right|_{\omega=0} =0
-    \end{align*}
-
-  \item Proof for $(\impliedby)$ case:
-    \begin{align*}
-      0
-        &= \left. \opddwn  \Ff(\omega)\right|_{\omega=0}
-        && \text{by right hypothesis}
-      \\&= \left.\opddwn  \fscale\int_\R \ff(x) \fkernea{x}{\omega}\dx \right|_{\omega=0}
-        && \text{by definition of $\Ff(\omega)$}
-      \\&= \left.\fscale\int_\R \ff(x) \opddwn  \fkernea{x}{\omega}\dx \right|_{\omega=0}
-      \\&= \left.\fscale\int_\R \ff(x) \left[(-i)^n x^n \fkernea{x}{\omega}\right]\dx \right|_{\omega=0}
-      \\&= (-i)^n \fscale\int_\R \ff(x) x^n \dx
-      \\&= (-i)^n \fscale\inprod{\ff(x)}{x^n}
-        && \text{by definition of $\inprod{\cdot}{\cdot}$ in $\spLLR$ \xref{def:spLLR}}
-    \end{align*}
-\end{enumerate}
+By \prefp{lem:har_moment}, $\fM_n=\sqrt{2\pi}\,i^n\left.\opddwn\Ff(\omega)\right|_{\omega=0}$,
+and $\sqrt{2\pi}\,i^n\ne0$, so either side is zero exactly when the other is.
 \end{proof}
 
 %--------------------------------------
@@ -728,75 +706,49 @@ Let $n\in\Znn$ be such that $x^k\ff(x)$ is \prope{absolutely integrable} on $\R$
   \citor{fix1969}
   }
 %--------------------------------------
-Let $\ff(x)$ be a function in $\spLLR$ and $\fM_n$ the \hie{$n$th moment} \xref{def:Mn_ft} of $\ff(x)$.
+Let $n\in\Znn$ and let $\ff(x)\in\spLp{1}{\R}$ be such that $x^k\ff(x)$ is \prope{absolutely integrable} on $\R$ for $k=0,1,\ldots,n$.
+Let $\fM_n$ be the \hie{$n$th moment} \xref{def:Mn_ft} of $\ff(x)$ and $\Ff\eqd\opFT\ff$.
 Let $\opTrn$ be the \fncte{translation operator}\ifsxref{transop}{def:opT}.
 \lembox{
   \mcom{{\sum_{k\in\Z} \opTrn^k x^n \ff(x) = \fM_n}}{\prope{Strang-Fix condition} in ``time"}
   %\mcom{{\sum_{k\in\Z} (x-k)^n \ff(x-k) = \fM_n}}{\prope{Strang-Fix condition} in ``time"}
   \qquad\iff\qquad
-  \mcom{{\left.\opddwn  \Ff(\omega) \right|_{\omega=2\pi k} = \cft (-i)^n \kdelta_k \fM_n}}{\prope{Strang-Fix condition} in ``frequency"}
+  \mcom{{\left.\opddwn  \Ff(\omega) \right|_{\omega=2\pi m} = \cft (-i)^n \kdelta_m \fM_n\ \ \forall m\in\Z}}{\prope{Strang-Fix condition} in ``frequency"}
   %\qquad\scy\text{for $n=1,2,\ldots,p-1$}
   }
 \end{lemma}
+The time-domain condition is an equality for almost every $x\in\R$.
 \begin{proof}
-\begin{enumerate}
-  \item Proof for ($\implies$) case:
-    \begin{align*}
-      \brs{\opddwn  \Ff(\omega)}_{\omega=2\pi k}
-        &= \sum_{k\in\Z} \brs{\opddwn  \Ff(\omega)}_{\omega=2\pi k}  e^{i2\pi kx} \kdelta_k
-      \\&= \cft \sum_{k\in\Z} \brs{\opddwn \int_\R  \ff(x) e^{-i\omega x} \dx}_{\omega=2\pi k} e^{i2\pi kx}  \kdelta_k
-        && \text{by definition of $\Ff(\omega)$}
-        && \text{\xref{def:opFT}}
-      \\&= \cft \sum_{k\in\Z} \brs{\int_\R  \ff(x)(-ix)^n e^{-i\omega x} \dx}_{\omega=2\pi k} e^{i2\pi kx}  \kdelta_k
-      \\&= (-i)^n \cft \sum_{k\in\Z} \brs{\int_\R  x^n \ff(x)  e^{-i\omega x} \dx}_{\omega=2\pi k} e^{i2\pi kx}  \kdelta_k
-      \\&= (-i)^n \cft \sum_{k\in\Z} (x-k)^n \ff(x-k)  \kdelta_k
-        && \text{by \thme{PSF}}
-        && \text{\ifsxref{transop}{thm:psf}}
-      \\&= \cft (-i)^n \kdelta_k \fM_n
-        && \text{by left hypothesis}
-    \end{align*}
-
-  %The quantity $(-i)^n \fM_n$ is not a function of $x$ which implies
-  %that
-  %$\sum_{k\in\Z} \left.\opddwn  \Ff(\omega)\right|_{\omega=2\pi k}=0$
-  %for $k\ne 0$.
-  %This implies
-  %\[ \left.\opddwn  \Ff(\omega)\right|_{\omega=2\pi k}
-  %   = (-i)^n \kdelta_k \fM_n.
-  %\]
-
-  \item Proof for ($\impliedby$) case:
-    \begin{align*}
-      \cft (-i)^n \fM_n
-        &= \cft \sum_{k\in\Z} \left[(-i)^n \kdelta_k \fM_n \right] e^{-i2\pi kx}
-        && \text{by definition of $\kdelta$}
-        && \text{\ifxref{frames}{def:kdelta}}
-      \\&= \sum_{k\in\Z} \left.
-           \left[\opddwn  \Ff(\omega)\right]\right|_{\omega=2\pi k}
-           e^{-i2\pi kx}
-        && \text{by right hypothesis}
-      \\&= \sum_{k\in\Z} \left.
-           \left[
-           \opddwn
-           \int_\R  \ff(x) e^{-i\omega x} \dx
-           \right]
-           \right|_{\omega=2\pi k} e^{-i2\pi kx}
-      \\&= \sum_{k\in\Z} \left.
-           \left[
-           \int_\R  \ff(x)(-ix)^n e^{-i\omega x} \dx
-           \right]
-           \right|_{\omega=2\pi k} e^{-i2\pi kx}
-      \\&= (-i)^n \sum_{k\in\Z} \left.
-           \left[
-           \int_\R  x^n \ff(x)  e^{-i\omega x} \dx
-           \right]
-           \right|_{\omega=2\pi k} e^{-i2\pi kx}
-      \\&= (-i)^n \sum_{k\in\Z} (x-k)^n \ff(x-k)
-        && \text{by \thme{PSF}}
-        && \text{\ifsxref{transop}{thm:psf}}
-    \end{align*}
-
-\end{enumerate}
+Let $\fg(x)\eqd x^n\ff(x)$ and $\fP(x)\eqd\sum_{k\in\Z}\opTrn^k x^n\ff(x)=\sum_{k\in\Z}\fg(x-k)$.
+Because $\int_0^1\sum_{k\in\Z}\abs{\fg(x-k)}\dx=\int_\R\abs{\fg(x)}\dx<\infty$,
+the series converges absolutely for almost every $x$,
+and $\fP$ is $1$-periodic and integrable on $\intcc{0}{1}$.
+Its Fourier coefficients are, for each $m\in\Z$,
+\begin{align*}
+  \int_0^1 \fP(x) e^{-i2\pi mx}\dx
+    &= \sum_{k\in\Z}\int_0^1 \fg(x-k) e^{-i2\pi mx}\dx
+    && \text{by \thme{Fubini's theorem}}
+  \\&= \sum_{k\in\Z}\int_{-k}^{1-k} \fg(u) e^{-i2\pi mu}\du
+    && \text{where $u\eqd x-k$, and $e^{-i2\pi mk}=1$}
+  \\&= \int_\R \fg(u) e^{-i2\pi mu}\du
+  \\&= \sqrt{2\pi}\,\brs{\opFT\fg}(2\pi m)
+    && \text{by definition of $\opFT$}
+    && \text{\xref{def:opFT}}
+  \\&= \sqrt{2\pi}\,i^n\left.\opddwn\Ff(\omega)\right|_{\omega=2\pi m}
+    && \text{as in the proof of \prefp{lem:har_moment}}
+\end{align*}
+(this is the coefficient form of the \thme{Poisson summation formula}\ifsxref{transop}{thm:psf}).
+The last step differentiates under the integral sign, which the hypotheses on $x^k\ff(x)$ allow,
+and gives $\opddwn\Ff(\omega)=(-i)^n\brs{\opFT\fg}(\omega)$ for every $\omega\in\R$.
+Two $1$-periodic functions that are integrable on $\intcc{0}{1}$ are equal almost everywhere
+exactly when all their Fourier coefficients are equal.
+The constant function $\fM_n$ has coefficients $\fM_n\kdelta_m$\ifsxref{frames}{def:kdelta}, so
+\begin{align*}
+  \fP(x)=\fM_n \text{ for almost every } x
+    &\iff \sqrt{2\pi}\,i^n\left.\opddwn\Ff(\omega)\right|_{\omega=2\pi m} = \fM_n\kdelta_m \quad \forall m\in\Z
+  \\&\iff \left.\opddwn\Ff(\omega)\right|_{\omega=2\pi m} = \cft(-i)^n\kdelta_m\fM_n \quad \forall m\in\Z
+    && \text{because $1/i^n=(-i)^n$.}
+\end{align*}
 \end{proof}
 
 %======================================
