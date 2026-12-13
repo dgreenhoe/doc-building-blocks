@@ -87,14 +87,24 @@ But over time (on the order of 200 or so years), the Fourier Transform has in ma
 %%======================================
 %\section{Domain}
 %%======================================
-This chapter deals with the \ope{Fourier Transform} in the space of
+This chapter deals with the \ope{Fourier Transform} on the space of
+\structe{Lebesgue integrable functions} $\spLp{1}{\R}$ and on the space of
 \structe{Lebesgue square-integrable functions} $\spLLRBu$,
 where $\R$ is the set of real numbers, $\borel$ is the set of \structe{Borel sets} on $\R$,
 $\msm$ is the standard \fncte{Borel measure} on $\borel$, and
-\\\indentx$\ds\spLLRBu\eqd\set{\ff\in\clFrc}{\int_\R \abs{\ff}^2 \dmu < \infty}$.\\
+\\\indentx$\ds\spLp{1}{\R}\eqd\set{\ff\in\clFrc}{\int_\R \abs{\ff} \dmu < \infty}$,
+\qquad$\ds\spLLRBu\eqd\set{\ff\in\clFrc}{\int_\R \abs{\ff}^2 \dmu < \infty}$.\\
 Furthermore, $\inprodn$ is the \fncte{inner product} induced by the operator $\int_\R\dmu$ such that
 \\\indentx$\ds\inprod{\ff}{\fg} \eqd \int_{\R}\ff(x)\fg^\ast(x)\dx$,\\
 and $\opair{\spLLRBu}{\inprodn}$ is a \structe{Hilbert space}.
+
+The integral that defines $\opFT$ \xref{def:opFT} converges absolutely for every $\ff\in\spLp{1}{\R}$,
+and $\opFT\ff$ is then bounded and continuous.
+Every result below that evaluates this integral assumes $\ff\in\spLp{1}{\R}$.
+For $\ff\in\spLp{1}{\R}\cap\spLLRBu$ the transform also satisfies $\norm{\opFT\ff}=\norm{\ff}$;
+because $\spLp{1}{\R}\cap\spLLRBu$ is dense in $\spLLRBu$, $\opFT$ extends uniquely to a
+\prope{unitary} operator on $\spLLRBu$ (\structe{Plancherel's theorem}).
+The operator results from \prefp{thm:opFTa} to \prefp{thm:ft_prop} refer to this extension.
 
 %--------------------------------------
 \begin{definition}
@@ -125,15 +135,15 @@ Let $\fkernn$ be a \structe{function} in $\clF{\R^2}{\C}$.
 \label{def:opFT}
 %--------------------------------------
 %Let $\fkern{x}{\omega}$ be the \hie{kernel} $\fkern{x}{\omega}\eqd\fkerne{x}{\omega}$.
-Let $\spLLRBu$ be the space of all
-\structe{Lebesgue square-integrable functions}.\\
+Let $\spLp{1}{\R}$ be the space of all
+\structe{Lebesgue integrable functions}.\\
 \defboxt{
   The \opd{Fourier Transform} operator $\opFT$ is defined as
   \\\indentx$\ds
     \brs{\hxs{\opFT} \ff}(\omega)
     %\eqd \fscale \inprod   {\ff(x)}{\fkern  {x}{\omega}}
     \eqd \fscale \inprodinx{\ff(x)}{\fkernea{x}{\omega}}
-    \qquad\scy\forall \ff\in\spLLRBu
+    \qquad\scy\forall \ff\in\spLp{1}{\R}
   $
   \\This definition of the Fourier Transform is also called the \opd{unitary Fourier Transform}.
   }
@@ -202,9 +212,11 @@ The inverse $\opFTi$ of $\opFT$ is
   \brs{\opFTi \Ff}(x)
     %\quad\eqd\quad \fscalei \inprod           {\Ff(\omega)}{\fkerna{x}{\omega}}
     = \fscalei \int_\R \Ff(\omega) \fkerne{x}{\omega} \dw
-    \qquad\scy\forall \Ff\in\spLLRBu
+    \qquad\scy\forall \Ff\in\spLp{1}{\R}
   }
 \end{theorem}
+If $\ff\in\spLp{1}{\R}$ and $\opFT\ff\in\spLp{1}{\R}$, then $\opFTi\opFT\ff=\ff$ almost everywhere
+(everywhere if $\ff$ is continuous).
 %\begin{proof}
 %\begin{align*}
 %  \opFTi\opF \ff
@@ -262,12 +274,15 @@ inverse $\opFTi$ and adjoint $\opFTa$.
  }
 \end{theorem}
 \begin{proof}
+Let $\ff,\fg\in\spLp{1}{\R}\cap\spLLRBu$. Then the double integral below converges absolutely,
+so the order of integration may be exchanged;
+the identity extends to all of $\spLLRBu$ by density.
   \begin{align*}
     \inprod{\opFT \ff}{\fg}
       &= \inprod{ \fscale \inprodinx{\ff(x)}{ \fkernea{x}{\omega} } }{\fg(\omega)}
       && \text{by definition of $\opFT$ \prefpo{def:ft}}
     \\&= \fscale \inprodinx{\ff(x)}{ \inprod{\fkernea{x}{\omega}}{\fg(\omega)}  }
-      && \text{by \hie{additive property} of $\inprodn$ \ifdochas{vsinprod}{\prefpo{def:inprod}}}
+      && \text{by \thme{Fubini's theorem}}
     \\&= \inprodinx{\ff(x)}{\fscale  \inprod{\fg(\omega)}{\fkernea{x}{\omega}}^\ast  }
       && \text{by \hie{conjugate symmetric property} of $\inprodn$ \ifdochas{vsinprod}{\prefpo{def:inprod}}}
     \\&= \inprod{\ff(x)}{ \fscale \inprod{\fg(\omega)}{\fkernea{x}{\omega}}  }
@@ -377,7 +392,7 @@ Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
 Let $\opFT$ be the Fourier Transform operator and $\ast$ represent the complex conjugate operation on the set of
 complex numbers.
 \thmbox{\begin{array}{rclCD}
-  \opFT\ff^\ast(-x)                        &=& \brs{\opFT\ff(x)}^\ast   & \forall\ff\in\spLLRBu\\
+  \opFT\ff^\ast(-x)                        &=& \brs{\opFT\ff(x)}^\ast   & \forall\ff\in\spLp{1}{\R}\\
 \end{array}}
 \end{theorem}
 \begin{proof}
@@ -417,10 +432,11 @@ vice-versa.
 %--------------------------------------
 Let $\opFT$ be the Fourier Transform operator \xref{def:opFT}
 and $\conv$ the convolution operator \xref{def:conv}.
+Let $\ff,\fg\in\spLp{1}{\R}$; for the second identity assume also $\opFT\ff,\opFT\fg\in\spLp{1}{\R}$.
 \thmbox{
 \begin{array}{rcl@{\qquad}C}
-  \mcom{\opFT\brs{\ff(x)\conv\fg(x)}(\omega)}{convolution    in ``time domain"} &=& \mcom{\sqrt{2\pi}\brs{\opFT\ff}(\omega)\, \brs{\opFT\fg}(\omega)}    {multiplication in ``frequency domain"} & \forall\ff,\fg\in\spLLRBu\\
-  \mcom{\opFT\brs{\ff(x) \fg(x)}(\omega)}    {multiplication in ``time domain"} &=& \mcom{\frac{1}{\sqrt{2\pi}}\brs{\opFT\ff}(\omega) \conv \brs{\opFT\fg}(\omega)}{convolution    in ``frequency domain"} & \forall\ff,\fg\in\spLLRBu.
+  \mcom{\opFT\brs{\ff(x)\conv\fg(x)}(\omega)}{convolution    in ``time domain"} &=& \mcom{\sqrt{2\pi}\brs{\opFT\ff}(\omega)\, \brs{\opFT\fg}(\omega)}    {multiplication in ``frequency domain"} & \\
+  \mcom{\opFT\brs{\ff(x) \fg(x)}(\omega)}    {multiplication in ``time domain"} &=& \mcom{\frac{1}{\sqrt{2\pi}}\brs{\opFT\ff}(\omega) \conv \brs{\opFT\fg}(\omega)}{convolution    in ``frequency domain"} & 
 \end{array}
 }
 \end{theorem}
@@ -564,7 +580,7 @@ Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
 \begin{theorem}
 \label{thm:FTreal}
 %---------------------------------------
-Let $\ff(x)$ be a function in $\spLLR$ and $\Ff(\omega)$
+Let $\ff(x)$ be a function in $\spLp{1}{\R}$ and $\Ff(\omega)$
 the \ope{Fourier Transform} of $\ff(x)$.
 %real-valued such that $\ff\in\clFrr$. Then
 \thmbox{
@@ -624,7 +640,7 @@ Because $\ff$ is real-valued, $\inprod{\ff}{\fg}^\ast=\inprod{\ff}{\fg^\ast}$ fo
 \label{def:Mn_ft}
 %--------------------------------------
 \defboxt{
-  Let $n\in\Znn$ and let $\ff(x)\in\spLLR$ be such that $x^n\ff(x)$ is \prope{absolutely integrable} on $\R$.
+  Let $n\in\Znn$ and let $\ff(x)\in\spLp{1}{\R}$ be such that $x^n\ff(x)$ is \prope{absolutely integrable} on $\R$.
   The quantity $\fM_n$ is the \vald{$n$th moment} of $\ff(x)$ if
   \\\indentx$\ds \fM_n \eqd \int_{\R} x^n \ff(x) \dx$.
   }
@@ -638,7 +654,7 @@ Because $\ff$ is real-valued, $\inprod{\ff}{\fg}^\ast=\inprod{\ff}{\fg^\ast}$ fo
 \label{lem:har_moment}
 %--------------------------------------
 Let $\fM_n$ be the \fncte{$n$th moment} \xref{def:Mn_ft} and
-$\Ff(\omega)\eqd\brs{\opFT\ff}(\omega)$ the \fncte{Fourier transform} \xref{def:opFT} of a function $\ff(x)$ in $\spLLR$ \xref{def:spLLR}.
+$\Ff(\omega)\eqd\brs{\opFT\ff}(\omega)$ the \fncte{Fourier transform} \xref{def:opFT} of a function $\ff(x)$ in $\spLp{1}{\R}$.
 Let $n\in\Znn$ be such that $x^k\ff(x)$ is \prope{absolutely integrable} on $\R$ for $k=0,1,\ldots,n$.
 \lembox{\begin{array}{>{\ds}rc>{\ds}l@{\qquad}C}
   \fM_n  \eqd \int_{\R} x^n \ff(x) \dx &=&  \brlr{\sqrt{2\pi}(i)^{n}\opddwn  \Ff(\omega)}_{\omega=0} & \\
@@ -671,7 +687,7 @@ Let $n\in\Znn$ be such that $x^k\ff(x)$ is \prope{absolutely integrable} on $\R$
 \index{vanishing moments}
 %--------------------------------------
 Let $\fM_n$ be the \fncte{$n$th moment} \xref{def:Mn_ft} and
-$\Ff(\omega)\eqd\brs{\opFT\ff}(\omega)$ the \fncte{Fourier transform} \xref{def:opFT} of a function $\ff(x)$ in $\spLLR$ \xref{def:spLLR}.
+$\Ff(\omega)\eqd\brs{\opFT\ff}(\omega)$ the \fncte{Fourier transform} \xref{def:opFT} of a function $\ff(x)$ in $\spLp{1}{\R}$.
 Let $n\in\Znn$ be such that $x^k\ff(x)$ is \prope{absolutely integrable} on $\R$ for $k=0,1,\ldots,n$.
 \lembox{
   %\mcom{\inprod{\ff(x)}{x^n}=0}{$\ff(x)$ has a vanishing $n$th moment}
@@ -919,7 +935,7 @@ Let $\opTrn$ be the \fncte{translation operator}\ifsxref{transop}{def:opT}.
 \label{ex:ft_pulse}
 \index{sinc}
 %---------------------------------------
-Let $\Ff(\omega)$ be the \fncte{Fourier transform} of a function $\ff(x)\in\spLLR$.
+Let $\Ff(\omega)$ be the \fncte{Fourier transform} of a function $\ff(x)\in\spLp{1}{\R}$.
 In this example and the two that follow, $\frac{\sin u}{u}$ is taken to be $1$ at $u=0$, its limit there.
 \exbox{\begin{array}{*{2}{>{\ds}c}}
   \ff(x)  =  \brbl{\begin{array}{lM}
@@ -971,7 +987,7 @@ Both sides are continuous in $\omega$ ($\ff$ is \prope{absolutely integrable}), 
 \label{ex:ft_triangle}
 \index{sinc}
 %---------------------------------------
-Let $\Ff(\omega)$ be the \fncte{Fourier transform} of a function $\ff(x)\in\spLLR$.
+Let $\Ff(\omega)$ be the \fncte{Fourier transform} of a function $\ff(x)\in\spLp{1}{\R}$.
 \exbox{\begin{array}{*{2}{>{\ds}c}}
   \ff(x) = \brb{\begin{array}{lM} c\brs{1-\frac{\abs{2x-b-a}}{b-a}} & for $x\in\intco{a}{b}$ \\
                                   0 & otherwise

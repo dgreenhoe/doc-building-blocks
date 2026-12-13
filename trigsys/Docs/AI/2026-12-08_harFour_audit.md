@@ -24,7 +24,8 @@ Categories (same as the harPoly audit):
 | A12 | `2e494bd` | `ex:eatau` (1153–1157, 1172): hypothesis α > 0 stated before the box, ∀ω ∈ ℝ in the box; Laplace step justified by Re(iω) = 0 ∈ (−α, α) instead of "s = iω ∈ (−α, α)" |
 | A13 | `f5d5eac` | `ex:ft_pulse`, `ex:ft_triangle`, `ex:ft_cos2` (922, 964–965, 1145–1146): sin(u)/u taken as 1 at u = 0 (stated once in the pulse example, covering the triangle and cos² examples); pulse and cos² proofs note they hold for ω ≠ 0 (and ω ≠ ±π) and extend to those points by continuity of F, since f is absolutely integrable |
 | A14 | `a733e30` | `thm:ft_prop` (315): Hilbert space is (L², ⟨·|·⟩), not (ℂ^ℝ, ⟨·|·⟩); `thm:FTreal` proof (586–591): 1/√2π restored in the inner-product form of F, and the step ⟨f, g⟩ = ⟨f, g*⟩* justified by f real |
-| A15 | uncommitted | introduction (62): analytic means equal to its Taylor series near each point (not merely infinitely differentiable), so in particular all derivatives exist |
+| A15 | `526c4b5` (with the A13 `\setn` fix) | introduction (62): analytic means equal to its Taylor series near each point (not merely infinitely differentiable), so in particular all derivatives exist |
+| B1 | uncommitted | split chosen: L¹ for `def:opFT` and every result that evaluates the integral (`thm:ft_conj`, `thm:conv` row 1, `thm:FTreal`, moments, examples); L¹ with F f ∈ L¹ for `thm:opFTi` and `thm:conv` row 2; intro (90–107) defines L¹ next to L² and states the Plancherel extension; `thm:opFTa`/`cor:ft_unitary`/`thm:ft_prop` stay on L² (their ~20 citations in mra, ortho, pwrspec, transop, pwspace, randseq_continuous_dsp need L² unitarity); `thm:opFTa` proof: Fubini for f, g ∈ L¹∩L², then density |
 
 ## Method
 
