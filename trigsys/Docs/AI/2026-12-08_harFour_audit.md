@@ -1,6 +1,6 @@
 # harFour.tex audit — 2026-12-08
 
-Audit of `common/harFour.tex` (1268 lines) on branch `20261208_harFour`. Line numbers refer to the file at `42534e0` (master at branch point, unchanged so far).
+Audit of `common/harFour.tex` (1268 lines) on branch `20261208_harFour`. Line numbers in sections A–D refer to the file at `42534e0` (master at the branch point); the Progress table gives line numbers at the time of each fix. Fixes and build verification completed 2026-12-13.
 
 Categories (same as the harPoly audit):
 - **A**: a displayed statement, equation or hypothesis that is false as written. This includes equations inside proofs and missing domain restrictions.
@@ -39,7 +39,9 @@ Categories (same as the harPoly audit):
 | C7 | `9f6c345` | `\citorp{fourier1822e}{336?}` → `\citor{fourier1822e}` |
 | C8 | `9f6c345` | `thm:FTreal` intro references `fig:FTreal` |
 | C9 | `9f6c345` | dead commented blocks deleted: `fig:ft_pairs`, sinc figures, `prop:ft_cos`/`prop:ft_sin`, `ex:coseatau`/`ex:sineatau`/`ex:cosexp` (≈280 lines); inverse-proof block went in B3 |
-| D | uncommitted | D1 Napoleon; D2 portrait caption (L\'eopold, album title, Biblioth\`eque, closing quote); D3 Lebesgue measure (harFour only); D4 inverse `\opFTi`; D5 `\opF\tau` → `\opFT`; D6 closing quotes `''` (9 places); D7 derivative and integral theorems in x and `\ff`; D8 done in B2; D9 `fig:FTreal` axis labels ω; D10 done in B4; D11 stray `_{-1}^{1}` removed |
+| D | `7d4adac` (with five overfull-box fixes) | D1 Napoleon; D2 portrait caption (L\'eopold, album title, Biblioth\`eque, closing quote); D3 Lebesgue measure (harFour only); D4 inverse `\opFTi`; D5 `\opF\tau` → `\opFT`; D6 closing quotes `''` (9 places); D7 derivative and integral theorems in x and `\ff`; D8 done in B2; D9 `fig:FTreal` axis labels ω; D10 done in B4; D11 stray `_{-1}^{1}` removed |
+| Build | uncommitted | last two overfull boxes: scaling-remark tabular labels shortened (trigsys, 50 pt); shift, derivative and integral proofs state F h(ω) = (1/√2π)(L h)(iω) once in prose and drop the two-reference column, as the conv proof does (abcdsp, 22.6 pt) |
+| A12 follow-up | uncommitted | `ex:eatau` Laplace proof: the overfull fix had shortened the step annotations; replaced by one sentence before the align giving the Laplace pair, its strip Re(s) ∈ (−α, α), and that the strip contains iℝ because α > 0 (reads correctly in books without laplace) |
 
 ## Method
 
@@ -203,7 +205,7 @@ Options:
 | D10 | 716 | add `\forall k\in\Z` to the frequency side |
 | D11 | 1125 | leftover `_{-1}^{1}` after the bracket has been evaluated |
 
-## Order of work
+## Order of work (as planned at the start; followed)
 
 1. A items one at a time, A1–A15 (A1 harFour line only; calculus.tex on your call).
 2. B1, B2 decisions; then the B rewrites. A7/A8 and C1's laplace rows fold into B2.
@@ -215,19 +217,34 @@ Options:
 
 | Phase | Input | Output |
 |---|---|---|
-| Reading seed, chapter, macros, laplace/convolution/calculus targets | ~95k | ~3k |
-| Reference and per-book include scripts | ~20k | ~3k |
-| Numerical checks (2 runs) | ~15k | ~5k |
-| Review and doc writing | ~40k | ~12k |
-| **Total** | **~170k** | **~23k** |
+| Audit: reading seed, chapter, macros, laplace/convolution/calculus targets | ~95k | ~3k |
+| Audit: reference and per-book include scripts | ~20k | ~3k |
+| Audit: numerical checks (2 runs) | ~15k | ~5k |
+| Audit: review and doc writing | ~40k | ~12k |
+| Fixes A1–A15 (one item at a time, re-reading the file each time) | ~250k | ~30k |
+| Fixes B1–B5 (split design, rewritten proofs, advisor review of B1) | ~200k | ~35k |
+| Fixes C1–C9 and D (batch scripts, guard and flag survey) | ~150k | ~20k |
+| Builds: 4 × trigsys, 2 × abcdsp, log and `.ilg` checks, overfull fixes | ~80k | ~10k |
+| **Total** | **~850k** | **~118k** |
+
+Most input tokens are repeated context: each item was re-read from the file before editing, as the working pattern requires.
 
 ## Speed compared with an experienced human
 
-An experienced analyst would need about one working day: 2–3 h to derive and numerically check the 20-odd identities, 1–2 h for hypotheses and proof chains, and 1–2 h for the cross-book reference survey across 13 `main.tex` files. This audit took about 45 minutes of wall-clock time, roughly 8–10× faster. The fixes still need the author's review, as before.
+Audit: an experienced analyst would need about one working day (2–3 h to derive and numerically check the 20-odd identities, 1–2 h for hypotheses and proof chains, 1–2 h for the cross-book reference survey across 13 `main.tex` files). The audit took about 45 minutes, roughly 8–10× faster.
+
+Fixes: 15 A items, 5 B rewrites (an L¹/L² restructuring, a direct convolution proof, a formal inverse proof, a new Strang–Fix proof), 9 C items, a D batch and two-book build verification would take an experienced author 2–3 working days, mostly in the B proofs and in build-and-fix cycles. Here the machine time was a few hours spread over several sessions; the elapsed time was set by the author's review and commits between items. The proofs still deserve the author's own reading, especially B1 (Plancherel extension) and B4.
 
 ## Future direction
 
-- Settle B1 once at the chapter level and record it as a convention (L¹∩L² for integral formulas, L² by extension). harFS and the wavelet chapters use the same transform and would follow.
-- B2(b) makes harFour independent of laplace, which simplifies four books.
-- Keep the numerical check script in `trigsys/Docs/AI/` next to the audits. Two audits in a row have found wrong closed forms that earlier readings had missed.
-- Audit `laplace.tex` next (`thm:opLT_conv` row 2, the missing modulation row) and `calculus.tex` `def:spLLR` (A1).
+- B1 chose L¹ for every evaluated integral, L¹ with F f ∈ L¹ for the inverse and conv row 2, and L² (by Plancherel extension) for the unitary block. harFS, `pwrspec.tex` and the wavelet chapters cite these results and should be read against that split.
+- B2 kept the Laplace route (factors only), so harFour still depends on laplace in proofs; the guards hide the references in books without it. Direct proofs (B2 option b) would remove that dependency if laplace is later dropped from more books.
+- Audit `laplace.tex` next: `thm:opLT_conv` row 2 (a real-line convolution of Laplace transforms with an empty scale), the missing modulation row, and `def:opLT`, which still says "∀f ∈ L²".
+- `convolution.tex` `def:conv` also says "∀f, g ∈ L²", but f⋆g needs f, g ∈ L¹ (or one in L¹, one in L^p).
+- The other `def:conv` references in abcdsp (input lines 175, 76, 1320, 1362) are unguarded; they come from other chapters.
+- Index: "multiple encaps for the same page" warnings appear book-wide (bold and plain entry on one page); a repo-wide pass could fix them.
+- Keep the numerical check script in `trigsys/Docs/AI/` next to the audits. Two audits in a row have found wrong closed forms that earlier readings missed.
+
+## Build verification
+
+`make new` in trigsys and abcdsp, one at a time, after the last fix: no `!` errors; no overfull boxes, undefined references or undefined citations in the harFour part of either log; no rejected entries in any `.ilg`. The `.ilg` "multiple encaps for the same page" warnings on harFour pages (trigsys: Fourier Transform p. 48, Strang-Fix condition p. 54; abcdsp: Fourier Transform p. 180, Strang-Fix condition and nth moment p. 186) all come from definition/emphasis pairs already present on master (`\opd`/`\ope{Fourier Transform}`, `\lemd`/`\prope{Strang-Fix condition}`, `\vald`/`\fncte{$n$th moment}`); none is introduced by this branch. trigsys has one undefined reference elsewhere (`thm:cs`). `triangleabcft.pdf` must still be regenerated by hand from `common/math/graphics/triangleabcft.tex` (A4).

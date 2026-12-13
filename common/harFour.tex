@@ -153,7 +153,7 @@ Let $\spLp{1}{\R}$ be the space of all
 \begin{remark}[\hib{Fourier transform scaling factor}]
 \footnote{
   \citerpg{chorin2009}{13}{9781441910011},
-  \citerppg{jeffrey2008}{xxxi}{xxxii}{0080556841},
+  \citerppg{jeffrey2008}{xxxi}{xxxii}{9780080556840},
   \citerppg{knappb2005}{374}{375}{0817632506}
   }
 %--------------------------------------
@@ -168,9 +168,9 @@ Let $\spLp{1}{\R}$ be the space of all
   In this case the transform pair is either
   \\\indentx\begin{tabular}{cMl}
     \imark & \fF(f)\eqd\int_\R\ff(x)e^{-i2\pi fx}\dx,\quad \ff(x)=\int_\R\fF(f)e^{i2\pi fx}\dd{f}
-           &(using oscillatory frequency free variable $f$) or
+           &(frequency $f$), or
     \\\imark & \fF(\omega)\eqd\int_\R\ff(x)e^{-i\omega x}\dx,\quad \ff(x)=\frac{1}{2\pi}\int_\R\fF(\omega)e^{i\omega x}\dw
-             &(using angular frequency free variable $\omega$).
+             &(angular frequency $\omega$).
   \end{tabular}\\
   In short, the $2\pi$ has to show up somewhere, either in the argument of the exponential
   ($e^{-i2\pi f t}$) or in front of the integral ($\frac{1}{2\pi}\int\cdots$).
@@ -334,29 +334,26 @@ Let $\opFT$ be the Fourier Transform operator \xref{def:opFT}.
 \end{theorem}
 \begin{proof}
 Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
+By the definitions of $\opFT$ \xref{def:opFT} and $\opLT$, $\brs{\opFT\fh}(\omega)=\fscale\brs{\opLT\fh}(i\omega)$ for every $\fh\in\spLp{1}{\R}$.
 \begin{align*}
   \opFT \brs{\ff(x-y)}(\omega)
     &= \fscale\brlr{\opLT \brs{\ff(x-y)}(s)}_{s=i\omega}
     && \text{by definitions of $\opFT$ and $\opLT$}
-    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
   \\&= \fscale\brlr{e^{-sy} \;\brs{\opLT \ff(x)}(s)}_{s=i\omega}
     && \text{by Laplace \prope{translation} property}
     && \text{\ifxref{laplace}{thm:opLT_shift}}
   \\&= e^{-i\omega y} \;\brs{\opFT \ff(x)}(\omega)
     && \text{by definitions of $\opFT$ and $\opLT$}
-    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
   \\
   \brs{\opFT\brp{e^{irx} \fg(x)}}(\omega)
     &= \fscale\brlr{\brs{\opLT\brp{e^{irx} \fg(x)}}(s)}_{s=i\omega}
     && \text{by definitions of $\opFT$ and $\opLT$}
-    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
   \\&= \fscale\brlr{\brs{\opLT\fg(x)}(s-ir)}_{s=i\omega}
     && \text{because $e^{irx}e^{-sx}=e^{-(s-ir)x}$}
     && \text{\ifxref{laplace}{def:opLT}}
   \\&= \fscale\brs{\opLT\fg(x)}\brp{i(\omega-r)}
   \\&= \brs{\opFT\fg(x)}(\omega-r)
     && \text{by definitions of $\opFT$ and $\opLT$}
-    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
 \end{align*}
 \end{proof}
 
@@ -413,7 +410,7 @@ Let $\ff,\fg\in\spLp{1}{\R}$; for the second identity assume also $\opFT\ff,\opF
 \thmbox{
 \begin{array}{rcl@{\qquad}C}
   \mcom{\opFT\brs{\ff(x)\conv\fg(x)}(\omega)}{convolution    in ``time domain''} &=& \mcom{\sqrt{2\pi}\brs{\opFT\ff}(\omega)\, \brs{\opFT\fg}(\omega)}    {multiplication in ``frequency domain''} & \\
-  \mcom{\opFT\brs{\ff(x) \fg(x)}(\omega)}    {multiplication in ``time domain''} &=& \mcom{\frac{1}{\sqrt{2\pi}}\brs{\opFT\ff}(\omega) \conv \brs{\opFT\fg}(\omega)}{convolution    in ``frequency domain''} & 
+  \mcom{\opFT\brs{\ff(x) \fg(x)}(\omega)}    {multiplication in ``time domain''} &=& \mcom{\frac{1}{\sqrt{2\pi}}\brs{\opFT\ff}(\omega) \conv \brs{\opFT\fg}(\omega)}{convolution    in ``frequency domain''} &
 \end{array}
 }
 \end{theorem}
@@ -438,7 +435,8 @@ Because $\int_\R\int_\R\abs{\brs{\opFT\ff}(v)}\abs{\fg(x)}\dx\,\dd{v}<\infty$, t
    \\&= \fscale\int_\R \fg(x) e^{-i\omega x} \brs{\int_\R \brs{\opFT\ff}(v) e^{ivx}\dd{v}}\dx
      && \text{by \thme{Fubini's theorem}}
    \\&= \fscale\int_\R \fg(x) e^{-i\omega x} \sqrt{2\pi}\,\ff(x)\dx
-     && \text{by \prefp{thm:opFTi}}
+     && \text{by \thme{Inverse Fourier Transform}}
+     && \text{\xref{thm:opFTi}}
    \\&= \sqrt{2\pi}\,\opFT\brs{\ff(x)\fg(x)}(\omega)
      && \text{by definition of $\opFT$} && \text{\xref{def:opFT}}
 \end{align*}
@@ -464,14 +462,15 @@ Let $\opFT$ be the \ope{Fourier Transform} operator \xref{def:opFT}.
 \end{theorem}
 \begin{proof}
 Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
+By the definitions of $\opFT$ \xref{def:opFT} and $\opLT$, $\brs{\opFT\fh}(\omega)=\fscale\brs{\opLT\fh}(i\omega)$ for every $\fh\in\spLp{1}{\R}$.
 \begin{align*}
   \opFT \brs{\ddx \ff(x)}
     &= \fscale\brlr{\opLT\brs{\ddx \ff(x)}(s)}_{s=i\omega}
-    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+    && \text{by definitions of $\opFT$ and $\opLT$}
   \\&= \fscale\brlr{s \brs{\opLT\ff(x)}(s)}_{s=i\omega}
     && \text{by the Laplace derivative property}    && \text{\ifxref{laplace}{thm:opLT_diff}}
   \\&= i\omega \brs{\opFT\ff}(\omega)
-    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+    && \text{by definitions of $\opFT$ and $\opLT$}
 \end{align*}
 \end{proof}
 
@@ -493,14 +492,15 @@ Let $\opFT$ be the \ope{Fourier Transform} operator \xref{def:opFT}.
 The hypothesis forces $\int_\R\ff(u)\du=0$, that is, $\brs{\opFT\ff}(0)=0$.
 \begin{proof}
 Let $\opLT$ be the \ope{Laplace Transform} operator\ifsxref{laplace}{def:opLT}.
+By the definitions of $\opFT$ \xref{def:opFT} and $\opLT$, $\brs{\opFT\fh}(\omega)=\fscale\brs{\opLT\fh}(i\omega)$ for every $\fh\in\spLp{1}{\R}$.
 \begin{align*}
   \opFT \int_{u=-\infty}^{u=x} \ff(u) \du
     &= \fscale\brlr{\opLT \int_{u=-\infty}^{u=x} \ff(u) \du}_{s=i\omega}
-    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+    && \text{by definitions of $\opFT$ and $\opLT$}
   \\&=    \fscale\brlr{\frac{1}{s} \brs{\opLT\ff(x)}(s)}_{s=i\omega}
     && \text{by the Laplace integral property}    && \text{\ifxref{laplace}{thm:opLT_int}}
   \\&=    \frac{1}{i\omega} \brs{\opFT\ff(x)}(\omega)
-    && \text{by definitions of $\opLT$ and $\opFT$}    && \text{\xref{def:opFT}\ifxref{laplace}{def:opLT}}
+    && \text{by definitions of $\opFT$ and $\opLT$}
 \end{align*}
 \end{proof}
 
@@ -923,6 +923,9 @@ Let $\alpha\in\R$ with $\alpha>0$.
 \begin{proof}
 \begin{enumerate}
   \item Proof using \ope{Laplace Transform}:
+    By the Laplace transform of $e^{-\alpha\abs{x}}$\ifsxref{laplace}{cor:opLT_expabs},
+    $\brs{\opLT e^{-\alpha\abs{x}}}(s)=\frac{2\alpha}{\alpha^2-s^2}$ for $\Real(s)\in\intoo{-\alpha}{\alpha}$,
+    a strip that contains the imaginary axis because $\alpha>0$.
     \begin{align*}
       \sqrt{2\pi}\opFT\brs{e^{-\alpha\abs{x}}}
         &\eqd \brs{\sqrt{2\pi}}\frac{1}{\sqrt{2\pi}}\int_\R e^{-\alpha\abs{ x}} e^{-i\omega x}\dx
@@ -930,9 +933,7 @@ Let $\alpha\in\R$ with $\alpha>0$.
         && \text{\xref{def:opFT}}
       \\&= \brs{\int_\R e^{-\alpha\abs{ x}} e^{-s x} \dx}_{s=i\omega}
       \\&= \brs{\frac{2\alpha}{\alpha^2 - s^2}}_{s=i\omega}
-        && \text{for $\Real(s)\in\intoo{-\alpha}{\alpha}$\ifsxref{laplace}{cor:opLT_expabs}}
       \\&= \frac{2\alpha}{\alpha^2 + \omega^2}
-        && \text{because $\Real(i\omega)=0$}
     \end{align*}
 
   \item Alternate proof:
@@ -954,7 +955,7 @@ Let $\alpha\in\R$ with $\alpha>0$.
          + \brs{\frac{1}{\alpha+i\omega}}\brs{\frac{\alpha+i\omega}{\alpha+i\omega}}
       \\&= \frac{\alpha-i\omega}{\alpha^2+\omega^2}
          + \frac{\alpha+i\omega}{\alpha^2+\omega^2}
-      \\&= \brs{\frac{2\alpha}{\alpha^2+\omega^2}}
+      \\&= \frac{2\alpha}{\alpha^2+\omega^2}
     \end{align*}
   \end{enumerate}
 \end{proof}
