@@ -37,7 +37,26 @@ Categories (as in the harFour audit):
 | C3 | via A2, A3, A6, A7, B1, B6 | All listed citations fixed within those items (342, 465/476, 878/893, 972/974/977) or removed with rewritten text (1036, 1092, 1293, 804). |
 | C4 | `b40aff7` | `thm:TD_unitary` (747–748): rows 4 and 5 relabelled "(surjective)" → "(preserves inner product)". |
 | C5 | `b40aff7` | 218 dead commented lines deleted (only `%` and blank lines; file 1429 → 1211). The blocks are: old sum definitions/operator-sum propositions (232–298), old norm-proposition wording and box (709–713, 722–726), old hypothesis wording for `cor:FTD`/`prop:FTDf` (895–897, 928–932), `def:opDalpha` and its examples (1298–1427), and the `prop:vsmra_real_FT`/`FD` comment and labels (884, 890–891). Earlier blocks went with B1, B3 and B7. None of the labels has a live reference (`def:sum`/`def:suminf` resolve to sums.tex/series.tex). |
-| D | uncommitted | D1 "defintion" ×4; D2 `cor:opTrn_linear`/`cor:opDil_linear` quantifiers now f, g, fₙ ∈ ℱ(ℝ,ℂ), α ∈ ℂ, and `\opL\fg` → `\opTrn\fg`/`\opDil\fg`; D6 Zak (Zf)(t,ω) → (Zf)(x,ω); D7 `ex:TD_wavelets` α_n → α_{k,n}; D10 `\prop{unitary}` → `\prope{unitary}`. D3, D4, D5, D8 and D9 were resolved by A1, A6, B1, A13 and B5. |
+| D | `9586ac2` | D1 "defintion" ×4; D2 `cor:opTrn_linear`/`cor:opDil_linear` quantifiers now f, g, fₙ ∈ ℱ(ℝ,ℂ), α ∈ ℂ, and `\opL\fg` → `\opTrn\fg`/`\opDil\fg`; D6 Zak (Zf)(t,ω) → (Zf)(x,ω); D7 `ex:TD_wavelets` α_n → α_{k,n}; D10 `\prop{unitary}` → `\prope{unitary}`. D3, D4, D5, D8 and D9 were resolved by A1, A6, B1, A13 and B5. |
+
+## Pre-merge builds (2026-12-14, at `9586ac2`)
+
+`make new` was run in trigsys and then in abcdsp, one after the other. Both builds finished with exit code 0.
+
+| Check | trigsys (transop pp. 59–73) | abcdsp (transop pp. 63–77) |
+|---|---|---|
+| `!` errors in `mainx.log` | none | none |
+| Overfull boxes in transop's file block | none | none |
+| Undefined references or citations on transop's pages | none | none |
+| `.ilg` rejected entries | 0 (all three indices) | 0 (all three indices) |
+| Multiple encaps, whole book | 67 | 47 |
+| Multiple encaps on transop's pages | 2 (p. 60, p. 70) | 2 (p. 64, p. 74) |
+
+The IPSF multiple-encaps conflict that C2 listed is gone. Two conflicts remain on transop's pages. Both were already in master at master lines 133 and 1057:
+- **translation operator** (trigsys p. 60): `\opd{translation operator}` in `def:opT` (108) and `\fncte{translation operator}` in `prop:opT_periodic` (131) index the same term on the same page.
+- **sampling operator**, and its "operations!" subentry (trigsys p. 70): `\opd{sampling operator}` in `def:opS` (925) and `\ope{sampling operator}` in `cor:psf` (978).
+
+Changing the second macro in each pair to `\emph{…}` would clear both. The other conflicts (65 in trigsys, 45 in abcdsp) come from other chapters.
 
 ## Method
 
@@ -277,11 +296,13 @@ Options:
 | Numerical check script and output | 12k |
 | Logs, .ilg, caller checks | 20k |
 | Reasoning and this document | 30k |
-| **Total** | **≈130k** |
+| Applying A–D (proposals, edit scripts, re-reads, PSF coefficient re-check) | ≈250k |
+| Pre-merge builds and log checks | 15k |
+| **Total** | **≈395k** |
 
 ## Speed comparison
 
-An experienced analyst would need about 1½–2 working days for this audit. That covers reading 1585 lines with the proofs, writing and debugging quadrature checks for about 40 identities, and mapping citations across 8 books. Claude Code took about 1 hour of wall-clock time to reach the same point: findings written, nothing yet applied.
+An experienced analyst would need about 1½–2 working days for this audit. That covers reading 1585 lines with the proofs, writing and debugging quadrature checks for about 40 identities, and mapping citations across 8 books. Claude Code took about 1 hour of wall-clock time to reach the same point: findings written, nothing yet applied. Applying the fixes is another 2–3 days for a human: the PSF/IPSF rewrite, the new proofs, guards across 8 books, and two full builds with log triage. Claude Code took about 4–5 hours, most of it waiting on review of each item.
 
 ## Future direction
 
