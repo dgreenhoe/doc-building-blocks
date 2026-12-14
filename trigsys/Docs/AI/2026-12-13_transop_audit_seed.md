@@ -6,15 +6,11 @@ Paste the prompt below into a new Claude Code session started in `C:\dan\persona
 
 Start an audit of `common/transop.tex` ("Translation and Dilation", 1,585 lines, CRLF) on a new branch.
 
-**1. Set up the branch**
+**1. Branch**
 
-```
-git switch master
-git pull
-git switch -c 20261213_transop
-```
+The branch `20261213_transop_audit` already exists (created from master after the harFour merge `48a60c6`), and its first commit is this seed. Check that it is checked out; don't create another branch.
 
-There is no stash or known fix to recover for this chapter. The first commit will be whatever we fix first.
+There is no stash or known fix to recover for this chapter.
 
 **2. Audit the chapter**
 
