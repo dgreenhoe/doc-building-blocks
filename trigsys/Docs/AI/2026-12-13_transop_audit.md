@@ -56,7 +56,7 @@ The IPSF multiple-encaps conflict that C2 listed is gone. Two conflicts remain o
 - **translation operator** (trigsys p. 60): `\opd{translation operator}` in `def:opT` (108) and `\fncte{translation operator}` in `prop:opT_periodic` (131) index the same term on the same page.
 - **sampling operator**, and its "operations!" subentry (trigsys p. 70): `\opd{sampling operator}` in `def:opS` (925) and `\ope{sampling operator}` in `cor:psf` (978).
 
-Changing the second macro in each pair to `\emph{…}` would clear both. The other conflicts (65 in trigsys, 45 in abcdsp) come from other chapters.
+Changing the second macro in each pair to `\emph{…}` would clear both, but that was declined: both are left as is. The other conflicts (65 in trigsys, 45 in abcdsp) come from other chapters.
 
 ## Method
 
