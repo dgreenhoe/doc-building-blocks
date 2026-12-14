@@ -12,18 +12,20 @@ Categories (as in the harFour audit):
 
 | Item | Status | Change |
 |---|---|---|
-| A1 | uncommitted | Intro (36–41) now reads $\spLLR\subseteq\clFrc$. `\spCC`→`\clFrc` in `def:opT` (110–111, which now also quantifies τ, α ∈ ℝ), `prop:opTi` (171–175), `prop:DjTn` (214) and `prop:DjTnfg` (403, which now also quantifies g). Commented stubs are left for C5. |
-| A2 | uncommitted | `thm:opTD_linear` (305–315): added a "Let f, g ∈ ℱ(ℝ,ℂ)" line. Homogeneity rows now scale by c on both sides, with x, τ, α ∈ ℝ and c ∈ ℂ. Proof (343–347) now uses D_α and c. Citation at 341 changed from `def:opTrn` to `def:opDil` (part of C3). |
-| A3 | uncommitted | `prop:DTTD` (455–456): row 1 now reads T_{2^{−j}n} D^j, and both rows use the subscript form T_τ, so the shifts may be non-integer. Proof (462–481) now uses the 2^{−j}n shift. Citations at 464 and 475 changed from `prop:DjTnfg` to `def:opT` and `prop:DjTn` (part of C3). |
-| A4 | uncommitted | Adjoint prose (491–495) now says "bounded linear operator on a Hilbert space" and states that T and D are linear and norm-preserving, hence bounded on L². In `prop:wavstrct_Ta`'s proof (532, 544), `def:adjoint` changed to `prop:op_adjoint` (part of C3). |
-| A5 | uncommitted | `prop:opD_constant` (605): now quantified over ℱ(ℝ,ℂ) instead of L². The remark and counterexamples are unchanged. Caller issue logged under "Not part of this branch". |
-| A6 | uncommitted | `prop:wavstrct_BTD` proof (853–897): dropped every 1/√2π (`\Lscale` is empty). Fixed the exponent e^{−s2^{−j}u} and the factor 2^{−j/2}, and the step now uses D^{−j}. Citations now go to `prop:DjTn` and `prop:opDi` instead of the adjoint and unitary results (part of C3). Statement rows 3–5 (845–847): the unused `\forall n\in\Z` is blanked. |
-| A7 | uncommitted | `cor:FTD` proof (950–953): now states F h(ω) = (1/√2π)(L h)(iω) for h ∈ L¹ and notes that the factor cancels row by row. The L² hypothesis is left for B4. `prop:FTDf` proof: citations changed from (3),(3) to (2),(1), and the last step now cites `prop:DjTn` instead of `prop:opDi` (part of C3). |
-| A10 | uncommitted | `ex:TD_cardinalseries` (1388–1389): index set ℤ⁺ changed to ℤ, and the sum now runs over n ∈ ℤ. (1) now reads "orthonormal basis for PW_{1/2}". |
-| A11 | uncommitted | `ex:TD_fs` (1401–1403): `\spL\intoo{0}{2\pi}` changed to `\spLLab{0}{2\pi}`. (2) now holds "for a.e. x" instead of ∀x. |
-| A12 | uncommitted | `ex:TD_ft` (1416–1421): (1) now says e^{iωx} is the kernel of F and not in L², instead of calling it a basis. (2) now holds for a.e. x, for f, F f ∈ L¹, and F is defined on L¹. The footnote now also cites `thm:opFTi`. |
-| A13 | uncommitted | `ex:TD_gt` (1437–1439): (1) now says "continuous frame (not a basis)". (2) is now the full reconstruction (1/(√2π))∬G·T_τg·e^{iωx}dω dτ, weakly on L². (3) is now quantified over τ, ω instead of x. |
-| A14 | uncommitted | `ex:TD_flinear` (1347–1354): "linear functions in L²" (`\clLcc`) changed to the set A of affine functions ax + b, a, b ∈ ℂ, in ℱ(ℝ,ℂ). Rows and proof now say "affine". |
+| A1 | `40704ec` | Intro (36–41) now reads $\spLLR\subseteq\clFrc$. `\spCC`→`\clFrc` in `def:opT` (110–111, which now also quantifies τ, α ∈ ℝ), `prop:opTi` (171–175), `prop:DjTn` (214) and `prop:DjTnfg` (403, which now also quantifies g). Commented stubs are left for C5. |
+| A2 | `459aee0` | `thm:opTD_linear` (305–315): added a "Let f, g ∈ ℱ(ℝ,ℂ)" line. Homogeneity rows now scale by c on both sides, with x, τ, α ∈ ℝ and c ∈ ℂ. Proof (343–347) now uses D_α and c. Citation at 341 changed from `def:opTrn` to `def:opDil` (part of C3). |
+| A3 | `459aee0` | `prop:DTTD` (455–456): row 1 now reads T_{2^{−j}n} D^j, and both rows use the subscript form T_τ, so the shifts may be non-integer. Proof (462–481) now uses the 2^{−j}n shift. Citations at 464 and 475 changed from `prop:DjTnfg` to `def:opT` and `prop:DjTn` (part of C3). |
+| A4 | `459aee0` | Adjoint prose (491–495) now says "bounded linear operator on a Hilbert space" and states that T and D are linear and norm-preserving, hence bounded on L². In `prop:wavstrct_Ta`'s proof (532, 544), `def:adjoint` changed to `prop:op_adjoint` (part of C3). |
+| A5 | `459aee0` | `prop:opD_constant` (605): now quantified over ℱ(ℝ,ℂ) instead of L². The remark and counterexamples are unchanged. Caller issue logged under "Not part of this branch". |
+| A6 | `459aee0` | `prop:wavstrct_BTD` proof (853–897): dropped every 1/√2π (`\Lscale` is empty). Fixed the exponent e^{−s2^{−j}u} and the factor 2^{−j/2}, and the step now uses D^{−j}. Citations now go to `prop:DjTn` and `prop:opDi` instead of the adjoint and unitary results (part of C3). Statement rows 3–5 (845–847): the unused `\forall n\in\Z` is blanked. |
+| A7 | `459aee0` | `cor:FTD` proof (950–953): now states F h(ω) = (1/√2π)(L h)(iω) for h ∈ L¹ and notes that the factor cancels row by row. The L² hypothesis is left for B4. `prop:FTDf` proof: citations changed from (3),(3) to (2),(1), and the last step now cites `prop:DjTn` instead of `prop:opDi` (part of C3). |
+| A10 | `459aee0` | `ex:TD_cardinalseries` (1388–1389): index set ℤ⁺ changed to ℤ, and the sum now runs over n ∈ ℤ. (1) now reads "orthonormal basis for PW_{1/2}". |
+| A11 | `459aee0` | `ex:TD_fs` (1401–1403): `\spL\intoo{0}{2\pi}` changed to `\spLLab{0}{2\pi}`. (2) now holds "for a.e. x" instead of ∀x. |
+| A12 | `459aee0` | `ex:TD_ft` (1416–1421): (1) now says e^{iωx} is the kernel of F and not in L², instead of calling it a basis. (2) now holds for a.e. x, for f, F f ∈ L¹, and F is defined on L¹. The footnote now also cites `thm:opFTi`. |
+| A13 | `459aee0` | `ex:TD_gt` (1437–1439): (1) now says "continuous frame (not a basis)". (2) is now the full reconstruction (1/(√2π))∬G·T_τg·e^{iωx}dω dτ, weakly on L². (3) is now quantified over τ, ω instead of x. |
+| A14 | `4e1455c` | `ex:TD_flinear` (1347–1354): "linear functions in L²" (`\clLcc`) changed to the set A of affine functions ax + b, a, b ∈ ℂ, in ℱ(ℝ,ℂ). Rows and proof now say "affine". |
+| B1 + A8 + A9 | uncommitted | PSF/IPSF (1033–1180) rewritten in coefficient form, following harFour `lem:sfixceq`. `def:opS` (A9) now maps ℱ(ℝ,ℂ) → ℂ^ℤ, with a note that it is applied only to continuous functions. `thm:psf`: for f ∈ L¹, the coefficients of the periodization are √(2π/τ) F(2πk/τ), proved by Tonelli/Fubini with explicit integrals (no `def:opFS`). New `cor:psf` gives the pointwise form under Σ\|F(2πk/τ)\| < ∞, a.e. or everywhere if P is continuous, and keeps the operator form. `thm:ipsf`: for f continuous with f, F ∈ L¹, the coefficients are √τ f(−kτ); S no longer appears (A8), and the τ/√(2π/τ) slip is gone. New `cor:ipsf` gives the pointwise form under Σ\|f(nτ)\| < ∞. Removed: `ilem:psf_h`, `ilem:ipsf_h`, the commented spectral-theorem proof (part of C5), the plain IPSF `\index` lines (fixes the multiple-encaps conflict, part of C2), and the stray `\\` (part of D). Coefficient formulas checked numerically (Gaussian and bump, τ = 0.8 and 1.7; worst error 6e-7). |
+| B8 | uncommitted | `prop:opT_periodic` (132–137): now quantified over f ∈ ℱ(ℝ,ℂ) and x with Σ\|f(x − nτ)\| < ∞, which avoids a circular reference to `thm:psf`. Added a sentence: for f ∈ L¹ this holds a.e. (proof of `thm:psf`). |
 
 ## Method
 
@@ -241,6 +243,17 @@ Options:
 - `pwspace.tex:370` `thm:ipsf` is undefined in abcssp (in the log) and msdsams.
 - `fs.tex` `thm:opFSi` proof: Carleson gives a.e. convergence, not convergence everywhere.
 - `wavelets_partuni.tex:168–171` concludes Σₙ Tⁿφ is constant via `prop:opD_constant` without showing that the periodization is continuous, which hypothesis (2) requires. It needs continuity, for example from φ continuous with Σₙ Tⁿφ converging uniformly on compacts, or a different argument.
+- Callers of the PSF and IPSF, after B1. `thm:psf` and `thm:ipsf` are now the coefficient forms; the pointwise and operator forms are `cor:psf` and `cor:ipsf`. These callers use the pointwise or operator form, so they should cite the corollaries and meet their hypotheses (Σ\|F(2πk/τ)\| < ∞, or Σ\|f(nτ)\| < ∞, plus continuity for equality everywhere):
+  - `partuni.tex:91, 106`;
+  - `wavelets_partuni.tex:137, 163, 178` (operator form, `\opS_2`);
+  - `wavelets/wavseq.tex:453–503`;
+  - `pwspace.tex:370`;
+  - `isi.tex:382, 1075, 1716`;
+  - `pwrspec.tex:145`;
+  - `fourierf.tex:359, 391`.
+
+  The partition-of-unity callers (partuni, wavelets_partuni) only need "Σₙ f(x − n) constant a.e. ⇔ F(2πk) = 0 for k ≠ 0", which follows from `thm:psf` directly. `harFour.tex:741` already uses the coefficient form and is fine.
+- `fs.tex` `def:opFS` (71): the domain is "periodic functions in L²(ℝ)", and that set is {0}. It should be L²(0, τ), or locally integrable τ-periodic functions with the L² restriction on the range. The B1 proofs avoid citing it for this reason.
 
 ## Token usage (estimate)
 

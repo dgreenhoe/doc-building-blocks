@@ -131,10 +131,11 @@ Let $\opT$ and $\opD$ be defined as in \prefpp{def:opTD}.
 Let $\opTrn_\tau$ be a \fncte{translation operator} \xref{def:opT}.
 \propbox{
   \sum_{n\in\Z}\opTrn_\tau^n\ff(x) = \sum_{n\in\Z}\opTrn_\tau^n\ff(x+\tau)
-  \qquad \scy \forall \ff\in\spRR
+  \qquad \scy \forall \ff\in\clFrc,\,x\in\R \text{ with } \sum_{n\in\Z}\abs{\ff(x-n\tau)}<\infty
   \qquad \brp{\text{\scs$\ds\sum_{n\in\Z}\opTrn_\tau^n\ff(x)$ is \prope{periodic} with period $\tau$}}
   }
 \end{proposition}
+For $\ff\in\spLp{1}{\R}$ the condition holds for almost every $x\in\R$ (see the proof of \prefp{thm:psf}).
 \begin{proof}
 \begin{align*}
   \sum_{n\in\Z}\opTrn_\tau^n\ff(x+\tau)
@@ -1034,14 +1035,14 @@ Let $\Da(\omega)$ be the \ope{DTFT} \xref{def:dtft} of a sequence $\seqxZ{a_n}\i
 \begin{definition}
 \label{def:opS}
 %--------------------------------------
-Let $\spLLRBu$ be the \structe{space of Lebesgue square-integrable functions} \xref{def:spLLRBu}.
-Let $\spllR$ be the \structe{space of all absolutely square summable sequences over $\R$} \xref{def:spLLR}.
+Let $\tau\in\Rp$.
 \defboxt{
-  $\opS$  is the \opd{sampling operator} in $\clO{\spLLR}{\spllR}$ if
-  \quad$\ds\brs{\opS\ff(x)}(n) \eqd \ff\brp{\frac{2\pi}{\tau} n}\qquad \scy\forall \ff\in\spLLRBu,\,\tau\in\Rp$
+  $\opS$ is the \opd{sampling operator} in $\clO{\clFrc}{\clF{\Z}{\C}}$ if
+  \quad$\ds\brs{\opS\ff}(n) \eqd \ff\brp{\frac{2\pi}{\tau} n}\qquad \scy\forall \ff\in\clFrc,\,n\in\Z$
   }
 \end{definition}
-
+Point samples are not defined on the equivalence classes in $\spLLR$,
+so $\opS$ is applied below only to continuous functions, such as $\opFT\ff$ with $\ff\in\spLp{1}{\R}$.
 
 %--------------------------------------
 \begin{theorem}[\thmd{Poisson Summation Formula}---\thmd{PSF}]
@@ -1049,158 +1050,71 @@ Let $\spllR$ be the \structe{space of all absolutely square summable sequences o
   \citerp{andrews}{624},
   \citerpg{knappb2005}{389}{0817632506},
   \citerp{lasser}{254},
-  %\citerp{goswami}{44}  \\
+  %\citerp{goswami}{44} \\
   \citerpp{rudinr}{194}{195},
   \citerp{folland}{337}
   }
 \label{thm:psf}
 %--------------------------------------
-Let $\Ff(\omega)$ be the \fncte{Fourier transform} \xref{def:opFT} of a function $\ff(x)\in\spLLR$.
-Let $\opS$ be the \ope{sampling operator} \xref{def:opS}.
-%Let $\opFT$ be the \hie{Fourier Transform} operator,
-%    $\opFS$ the \hie{Fourier Series} operator,
-%    $\opFSi$ the \hie{inverse Fourier Series} operator,
-%and $\Ff(\omega)\eqd\opFT\ff(x)$ (the Fourier transform of a function $\ff(x)$).
-\thmboxt{
-   $\ds
-   \mcom{\ds\sum_{n\in\Z} \opTrn_{\tau}^n\ff\brp{x} =
-            \sum_{n\in\Z} \ff\brp{x+n\tau}}
-        {summation in ``time"}
-   =
-   \mcom{\ds\sqrt{\frac{2\pi}{\tau}}\: \opFSi \opS\opFT\brs{\ff(x)}}
-        {operator notation}
-        %{\parbox{6\tw/16}{proportional to the inverse Fourier series
-        % of the Fourier transform of $\ff(x)$
-        % sampled at $\frac{2\pi}{\tau}$ intervals}
-        %}
-   =
-   \mcom{\ds\frac{\sqrt{2\pi}}{\tau} \sum_{n\in\Z} \Ff\brp{\frac{2\pi}{\tau}n} e^{i\frac{2\pi}{\tau}nx}}
-        {summation in ``frequency"}
+Let $\tau\in\Rp$, let $\ff\in\spLp{1}{\R}$, and let $\Ff\eqd\opFT\ff$ \xref{def:opFT}.
+Let $\fP(x)\eqd\sum_{n\in\Z}\opTrn_\tau^n\ff(x)=\sum_{n\in\Z}\ff(x+n\tau)$.
+\thmbox{\begin{array}{M}
+  The series $\fP(x)$ converges absolutely for almost every $x\in\R$,
+  \\$\fP$ is \prope{periodic} with period $\tau$ and integrable on $\intcc{0}{\tau}$, and
+  \\\indentx$\ds
+    \mcom{\fsscale\int_0^\tau \fP(x)\, e^{-i\frac{2\pi}{\tau}kx} \dx}{$k$th Fourier coefficient of $\fP$}
+    = \sqrt{\frac{2\pi}{\tau}}\;\Ff\brp{\frac{2\pi}{\tau}k}
+    \qquad\scy\forall k\in\Z
   $
-  %\\\qquad
-  %  $\begin{array}{Ml}
-  %    where & \text{$\opS\in\clO{\spLLR}{\spllR}$ is the \ope{sampling operator} defined as}\\
-  %          & \brs{\opS\ff(x)}(n) \eqd \ff\brp{\frac{2\pi}{\tau} n}\qquad \forall \ff\in\spLLRBu,\,\tau\in\Rp
-  %  \end{array}$
-  }
+\end{array}}
 \end{theorem}
-
 \begin{proof}
-%\begin{enumerate}
-%\item Proof using Fourier series (\prefpo{def:opFS}):
-\begin{enumerate}
-  \item lemma: If $\ds \fh(x)    \eqd \sum_{n\in\Z} \ff(x+n\tau)$ then $\fh\equiv\opFSi\opFS\fh$.
-        Proof: \label{ilem:psf_h}\\
-        Note that $\fh(x)$ is \prope{periodic} with period $\tau$\ifsxref{sums}{lem:series_sumT}.
-        %\[
-        %   \fh(x+\tau) \eqd \sum_{n\in\Z} \ff(x+T+n\tau) = \sum_{n\in\Z} \ff(x+(n+1)\tau) = \sum_{n\in\Z} \ff(x+n\tau) \eqd \fh(x).
-        %\]
-        Because $\fh$ is periodic, it is in the domain of $\opFS$ and thus $\fh\equiv\opFSi\opFS\fh$.
-  \item Proof of PSF (this theorem---\pref{thm:psf}):
-    \begin{align*}
-       \sum_{n\in\Z} \ff(x+n\tau)
-           &= \opFSi \opFS \sum_{n\in\Z} \ff(x+n\tau)
-           && \text{by \prefp{ilem:psf_h}}
-         \\&= \opFSi \brn{
-                \mcom{\brs{
-                  \fsscale\int_0^\tau \brp{\sum_{n\in\Z} \ff(x+n\tau)} e^{-i\frac{2\pi}{\tau}kx} \dx
-                  }}{$\opFS \brs{\sum_{n\in\Z} \ff(x+n\tau)}$}
-                }
-            && \text{by definition of $\opFS$} && \text{\xref{def:opFS}}
-         \\&= \opFSi \brs{
-                \fsscale \sum_{n\in\Z}
-                \int_{0}^\tau \ff(x+n\tau) e^{-i\frac{2\pi}{\tau}kx} \dx
-                }
-         \\&= \opFSi \brs{
-                \fsscale
-                \sum_{n\in\Z}
-                \int_{u=n\tau}^{u=(n+1)\tau} \ff(u) e^{-i\frac{2\pi}{\tau}k(u-n\tau)} \du
-                }
-           && \text{where $u\eqd x+n\tau$ $\implies$} && \text{$x=u-n\tau$}
-         \\&= \opFSi \brs{
-                \fsscale \sum_{n\in\Z}
-                \cancelto{\scy1}{e^{i2\pi kn}}\;
-                \int_{u=n\tau}^{u=(n+1)\tau} \ff(u) e^{-i\frac{2\pi}{\tau}ku} \du
-                }
-         \\&= \sqrt{\frac{2\pi}{\tau}} \opFSi \brn{
-                \mcom{\brs{\fscale \int_{u\in\R} \ff(u) e^{-i\left(\frac{2\pi}{\tau}k\right)u} \du}}
-                     {$\brs{\opFT\ff}\brp{\frac{2\pi}{\tau}k}$}
-                }
-           && \text{by evaluation of $\opFSi$} && \text{\xref{thm:opFSi}}
-         \\&= \sqrt{\frac{2\pi}{\tau}}\: \opFSi \brs{\brs{\opFT\ff(x)}\brp{\frac{2\pi}{\tau}k}}
-           && \text{by definition of $\opFT$} && \text{\xref{def:opFT}}
-         \\&= \sqrt{\frac{2\pi}{\tau}}\: \opFSi\opS\opFT \ff
-           && \text{by definition of $\opS$}
-           && \text{\xref{def:opS}}
-         \\&= \frac{\sqrt{2\pi}}{\tau}\:
-              \sum_{n\in\Z} \Ff\brp{\frac{2\pi}{\tau}n} e^{i\frac{2\pi}{\tau}nx}
-           && \text{by evaluation of $\opFSi$} && \text{\xref{thm:opFSi}}
-    \end{align*}
-\end{enumerate}
-%\item Proof using \hie{spectral theorem}\ifdochas{operator}{ (\prefpo{thm:spectral_theorem})}:
-%\begin{enumerate}
-%  \item Define operator $\opA$ as
-%        \[ (\opA \ff)(x) \eqd \sum_{n\in\Z} \ff(x+n) \]
-%
-%  \item $\opA$ can be expressed as an integral operator with
-%        kernel $\fh(t,u) = \sum_{n\in\Z} \delta(u-x-n)$:
-%        \begin{align*}
-%          (\opA \ff)(x)
-%            &= \sum_{n\in\Z} \ff(x+n)
-%          \\&= \sum_{n\in\Z} \int_{u\in\R} \delta(u-x-n) \ff(u) \du
-%            && \text{by \prefp{def:dirac}}
-%          \\&= \int_{u\in\R} \mcom{\sum_{n\in\Z} \delta(u-x-n)}{kernel $\fh(t,u)$} \ff(u) \du
-%        \end{align*}
-%
-%  \item $\opA$ has eigenpairs $\brp{2\pi\sum_{n\in\Z} \delta(\omega-2\pi n),\, e^{i\omega x}}$:
-%        \begin{align*}
-%          \opA e^{i\omega x}
-%            &= \sum_{n\in\Z} e^{i\omega(x+n)}
-%          \\&= \mcomr{\brp{\sum_{n\in\Z} e^{i\omega n}}}{Dirichlet kernel}\: e^{i\omega x}
-%          \\&= \mcom{\brp{2\pi\sum_{n\in\Z} \delta(\omega-2\pi n)}}{eigenvalue}\:
-%               \mcoml{e^{-i\omega x}}{eigenvector}
-%            && \text{by \prefp{prop:dkernel}}
-%        \end{align*}
-%
-%  \item $\opA$ is \hie{self adjoint}:%
-%    \ifdochas{operator}{\footnote{\hie{self ajoint}: \prefp{def:op_selfadj}}}
-%        \begin{align*}
-%          \inprod{(\opA\ff)(x)}{\fg(x)}
-%            &= \inprod{\sum_{n\in\Z} \ff(x+n)}{\fg(x)}
-%          \\&= \sum_{n\in\Z} \inprod{\ff(x+n)}{\fg(x)}
-%            && \text{by additivity property of $\inprodn$ \ifdochas{vsinprod}{\prefpo{def:inprod}}}
-%          \\&= \sum_{n\in\Z} \inprod{\ff(u)}{\fg(u-n)}
-%            && \text{where $u=x+n$}
-%          \\&= \inprod{\ff(u)}{\sum_{n\in\Z} \fg(u-n)}
-%          \\&= \inprod{\ff(u)}{\sum_{n\in\Z} \fg(u+n)}
-%          \\&= \inprod{\ff(x)}{\sum_{n\in\Z} \fg(x+n)}
-%          \\&= \inprod{\ff(x)}{(\opA\fg)(x)}
-%          \\&\implies \opA=\opAa
-%        \end{align*}
-%
-%  \item Because the operator $\opA$ is self adjoint, it is also \hie{normal}.%
-%        \ifdochas{operator}{\footnote{\hie{normal}: \prefp{def:op_normal}}}
-%
-%  \item Because the operator $\opA$ is normal, it can be evaluated using the \hie{spectral theorem}
-%        \footnote{\hie{spectral theorem}: \ifdochas{operator}{\prefp{thm:spectral_theorem}}}.
-%        \begin{align*}
-%          \sum_{n\in\Z} \ff(x+n\tau)
-%            &= (\opA \ff)(x)
-%            && \text{by definition of $\opA$}
-%          \\&= \sum_{n\in\Z} \lambda_n \opP_n \ff
-%            && \text{by spectral theorem \ifdochas{operator}{\prefpo{thm:spectral_theorem}}}
-%          \\&= \sum_{n\in\Z} \brs{2\pi\sum_{m\in\Z} \delta(\omega_n-2\pi m)}\:
-%                      \inprod{\ff(x)}{e^{i\omega_n t}}
-%          \\&= \sum_{n\in\Z} \brs{2\pi\sum_{m\in\Z} \delta(\omega_n-2\pi m)}\:
-%                      \sqrt{2\pi}(\opFT\ff)(\omega_n)
-%          \\&= \brp{\sqrt{2\pi}}^\frac{3}{2}
-%               \sum_{n\in\Z} \brs{\sum_{m\in\Z} \delta(\omega_n-2\pi m)}\:
-%                      (\opFT\ff)(2\pi m)
-%        \end{align*}
-%\end{enumerate}
-%\end{enumerate}
+By \thme{Tonelli's theorem}, $\int_0^\tau\sum_{n\in\Z}\abs{\ff(x+n\tau)}\dx=\int_\R\abs{\ff(u)}\du<\infty$,
+so the series converges absolutely for almost every $x$, and $\fP$ is integrable on $\intcc{0}{\tau}$.
+It is periodic with period $\tau$ by \prefp{prop:opT_periodic}.
+For each $k\in\Z$,
+\begin{align*}
+  \fsscale\int_0^\tau \fP(x)\, e^{-i\frac{2\pi}{\tau}kx} \dx
+    &= \fsscale\sum_{n\in\Z}\int_0^\tau \ff(x+n\tau)\, e^{-i\frac{2\pi}{\tau}kx} \dx
+    && \text{by \thme{Fubini's theorem}}
+  \\&= \fsscale\sum_{n\in\Z}\int_{n\tau}^{(n+1)\tau} \ff(u)\, e^{-i\frac{2\pi}{\tau}ku} \du
+    && \text{where $u\eqd x+n\tau$, and $e^{i2\pi kn}=1$}
+  \\&= \fsscale\int_\R \ff(u)\, e^{-i\frac{2\pi}{\tau}ku} \du
+  \\&= \fsscale\sqrt{2\pi}\;\Ff\brp{\frac{2\pi}{\tau}k}
+    && \text{by definition of $\opFT$} && \text{\xref{def:opFT}}
+  \\&= \sqrt{\frac{2\pi}{\tau}}\;\Ff\brp{\frac{2\pi}{\tau}k}.
+\end{align*}
 \end{proof}
 
+%--------------------------------------
+\begin{corollary}[\thmd{PSF}, pointwise form]
+\label{cor:psf}
+%--------------------------------------
+Let $\tau$, $\ff$, $\Ff$ and $\fP$ be as in \prefp{thm:psf}, let $\opS$ be the \ope{sampling operator} \xref{def:opS},
+and suppose that $\sum_{k\in\Z}\abs{\Ff\brp{\frac{2\pi}{\tau}k}}<\infty$.
+\corbox{
+  \mcom{\ds\sum_{n\in\Z} \opTrn_{\tau}^n\ff\brp{x} = \sum_{n\in\Z} \ff\brp{x+n\tau}}{summation in ``time"}
+  =
+  \mcom{\ds\sqrt{\frac{2\pi}{\tau}}\: \opFSi \opS\opFT\brs{\ff(x)}}{operator notation}
+  =
+  \mcom{\ds\frac{\sqrt{2\pi}}{\tau} \sum_{k\in\Z} \Ff\brp{\frac{2\pi}{\tau}k} e^{i\frac{2\pi}{\tau}kx}}{summation in ``frequency"}
+  }
+The equality holds for almost every $x\in\R$.
+It holds for every $x\in\R$ if $\sum_{n\in\Z}\ff(x+n\tau)$ converges for every $x$ to a continuous function,
+for example if $\ff$ is continuous and $\abs{\ff(x)}\le C(1+\abs{x})^{-1-\delta}$ for some $C,\delta>0$.
+\end{corollary}
+\begin{proof}
+Let $c_k\eqd\sqrt{\frac{2\pi}{\tau}}\,\Ff\brp{\frac{2\pi}{\tau}k}$.
+Because $\sum_{k\in\Z}\abs{c_k}<\infty$, the series $\fQ(x)\eqd\fsscalei\sum_{k\in\Z}c_k e^{i\frac{2\pi}{\tau}kx}$
+converges absolutely and uniformly to a continuous function with period $\tau$,
+and integrating term by term shows that its $k$th Fourier coefficient is $c_k$.
+By \prefp{thm:psf}, $\fP$ has the same Fourier coefficients.
+Two $\tau$-periodic functions that are integrable on $\intcc{0}{\tau}$ are equal almost everywhere
+exactly when all their Fourier coefficients are equal, so $\fP=\fQ$ almost everywhere.
+If $\fP$ is continuous, then $\fP-\fQ$ is continuous and zero almost everywhere, hence zero everywhere.
+The middle expression is $\fQ$ written with \prefp{def:opS} and \prefp{thm:opFSi},
+and $\fsscalei\sqrt{\frac{2\pi}{\tau}}=\frac{\sqrt{2\pi}}{\tau}$ gives the right side.
+\end{proof}
 
 %--------------------------------------
 \begin{theorem}[\thmd{Inverse Poisson Summation Formula}---\thmd{IPSF}]
@@ -1208,106 +1122,61 @@ Let $\opS$ be the \ope{sampling operator} \xref{def:opS}.
   \citerp{gauss1900werke8}{88}
   }
 \label{thm:ipsf}
-\index{Inverse Poisson Summation Formula}
-\index{theorems!Inverse Poisson Summation Formula}
-\index{IPSF}
 %--------------------------------------
-\\Let $\Ff(\omega)$ be the \fncte{Fourier transform} \xref{def:opFT} of a function $\ff(x)\in\spLLR$.
-%Let $\opFT$ be the \hie{Fourier Transform} operator with inverse $\opFTi$,
-%    $\opFS$ be the \hie{Fourier Series} operator with inverse $\opFSi$,
-%and $\Ff(\omega)$ be the Fourier transform of a function $\ff(x)$
-%such that $\Ff \eqd \opFT\ff$.
-\thmbox{
-   \mcom{\sum_{n\in\Z} \opTrn_{2\pi/\tau}^n\Ff\brp{\omega} \eqd
+Let $\tau\in\Rp$, let $\ff\in\spLp{1}{\R}$ be \prope{continuous}, and let $\Ff\eqd\opFT\ff\in\spLp{1}{\R}$ \xref{def:opFT}.
+Let $\fH(\omega)\eqd\sum_{n\in\Z}\opTrn_{2\pi/\tau}^n\Ff(\omega)=\sum_{n\in\Z}\Ff\brp{\omega-\frac{2\pi}{\tau}n}$.
+\thmbox{\begin{array}{M}
+  The series $\fH(\omega)$ converges absolutely for almost every $\omega\in\R$,
+  \\$\fH$ is \prope{periodic} with period $\frac{2\pi}{\tau}$ and integrable on $\intcc{0}{\frac{2\pi}{\tau}}$, and
+  \\\indentx$\ds
+    \mcom{\sqrt{\frac{\tau}{2\pi}}\int_0^{2\pi/\tau} \fH(\omega)\, e^{-ik\tau\omega} \dw}{$k$th Fourier coefficient of $\fH$}
+    = \sqrt{\tau}\;\ff(-k\tau)
+    \qquad\scy\forall k\in\Z
+  $
+\end{array}}
+\end{theorem}
+\begin{proof}
+As in the proof of \prefp{thm:psf}, with $\Ff$ in place of $\ff$ and period $\frac{2\pi}{\tau}$ in place of $\tau$,
+\thme{Tonelli's theorem} gives the absolute convergence and the integrability of $\fH$, and for each $k\in\Z$
+\begin{align*}
+  \sqrt{\frac{\tau}{2\pi}}\int_0^{2\pi/\tau} \fH(\omega)\, e^{-ik\tau\omega} \dw
+    &= \sqrt{\frac{\tau}{2\pi}}\int_\R \Ff(\omega)\, e^{-ik\tau\omega} \dw
+    && \text{by \thme{Fubini's theorem}, and $e^{i2\pi kn}=1$}
+  \\&= \sqrt{\frac{\tau}{2\pi}}\,\sqrt{2\pi}\,\brs{\opFTi\Ff}(-k\tau)
+    && \text{by \prefp{thm:opFTi}}
+  \\&= \sqrt{\tau}\;\ff(-k\tau).
+\end{align*}
+The last step uses $\opFTi\Ff=\ff$, which holds almost everywhere by \prefp{thm:opFTi}.
+Both sides are continuous (the left side because $\Ff\in\spLp{1}{\R}$), so it holds at every point.
+\end{proof}
+
+%--------------------------------------
+\begin{corollary}[\thmd{IPSF}, pointwise form]
+\label{cor:ipsf}
+%--------------------------------------
+Let $\tau$, $\ff$, $\Ff$ and $\fH$ be as in \prefp{thm:ipsf}, and suppose that $\sum_{n\in\Z}\abs{\ff(n\tau)}<\infty$.
+\corbox{
+   \mcom{\sum_{n\in\Z} \opTrn_{2\pi/\tau}^n\Ff\brp{\omega} =
          \sum_{n\in\Z} \Ff\brp{\omega - \frac{2\pi}{\tau}n}}
         {summation in ``frequency"}
    \qquad=\qquad
-   %\mcom{\sqrt{\tau}\: \opFSi \opS \opFTi\Ff }
-   %     {\parbox{5\tw/16}{
-   %     proportional to the inverse Fourier series of the
-   %     inverse Fourier transform of $\Ff(\omega)$
-   %     sampled at $kT$ intervals and reversed in time about $x=0$
-   %     }}
-   %=
    \mcom{\frac{\tau}{\sqrt{2\pi}} \sum_{n\in\Z} \ff(n\tau) e^{-i\omega n\tau}}
         {summation in ``time"}
-%  \\\qquad
-%    \begin{array}{>{$}l<{$}>{\ds}l}
-%      where & \text{$\opS\in\clO{\spLLR}{\spllR}$ is the \ope{sampling operator} defined as}\\
-%            & \brs{\opS\ff(x)}(n) \eqd \ff\brp{-n\tau}\qquad\scriptstyle \forall \ff\in\spLLRBu
-%    \end{array}
   }
-\end{theorem}
+The equality holds for almost every $\omega\in\R$.
+It holds for every $\omega\in\R$ if $\sum_{n\in\Z}\Ff\brp{\omega-\frac{2\pi}{\tau}n}$ converges for every $\omega$ to a continuous function.
+\end{corollary}
 \begin{proof}
-\begin{enumerate}
-  \item lemma: \label{ilem:ipsf_h}
-        If $\fh(\omega) \eqd \sum_{n\in\Z} \Ff\left( \omega + \frac{2\pi}{\tau}n  \right)$,
-               then  $\fh\equiv\opFSi\opFS\fh$. Proof: \\
-        Note that $\fh(\omega)$ is periodic with period $2\pi/T$:
-    \[
-       \fh\left(\omega+\frac{2\pi}{\tau}\right)
-       \eqd \sum_{n\in\Z} \Ff\left( \omega+\frac{2\pi}{\tau}+ \frac{2\pi}{\tau}n \right)
-       =      \sum_{n\in\Z} \Ff\left( \omega+ (n+1)\frac{2\pi}{\tau} \right)
-       =      \sum_{n\in\Z} \Ff\left( \omega + \frac{2\pi}{\tau}n  \right)
-       \eqd \fh(\omega)
-    \]
-    Because $\fh$ is periodic, it is in the domain of $\opFS$ and is equivalent to $\opFSi\opFS\fh$.
-  \item Proof of IPSF (this theorem---\pref{thm:ipsf}):
-    \begin{align*}
-      &\sum_{n\in\Z} \Ff\left( \omega + \frac{2\pi}{\tau}n \right)
-      \\&= \opFSi\opFS\brn{ \sum_{n\in\Z} \Ff\left( \omega + \frac{2\pi}{\tau}n \right) }
-        && \text{by \prefp{ilem:ipsf_h}}
-      \\&= \opFSi\brn{
-             \mcom{\brs{ \sqrt{\frac{\tau}{2\pi}}\int_0^\frac{2\pi}{\tau} \sum_{n\in\Z} \Ff\brp{\omega + \frac{2\pi}{\tau}n} e^{-i\omega\frac{2\pi}{2\pi/\tau}k} \dw }}
-                  {$\opFS\brs{\sum_{n\in\Z} \Ff\brp{\omega + \frac{2\pi}{\tau}n}}$}
-             }
-        && \text{by definition of $\opFS$} && \text{\xref{def:opFS}}
-      \\&= \opFSi\brn{
-             \brs{ \sqrt{\frac{\tau}{2\pi}}\sum_{n\in\Z} \int_0^\frac{2\pi}{\tau} \Ff\brp{\omega + \frac{2\pi}{\tau}n} e^{-i\omega Tk} \dw }
-             }
-      \\&= \opFSi\brn{
-             \brs{ \sqrt{\frac{\tau}{2\pi}}\sum_{n\in\Z} \int_{u=\frac{2\pi}{\tau}n}^{u=\frac{2\pi}{\tau}(n+1)}
-                   \Ff\brp{u} e^{-i\brp{u-\frac{2\pi}{\tau}n} Tk} \du }
-             }
-        && \text{where $u\eqd\omega + \frac{2\pi}{\tau}n$ $\implies$} && \text{$\omega=u-\frac{2\pi}{\tau}n$}
-      \\&= \opFSi\brn{
-             \brs{\sqrt{\frac{\tau}{2\pi}} \sum_{n\in\Z}
-                  \cancelto{\scy1}{e^{i2\pi nk}}\;
-                  \int_{\frac{2\pi}{\tau}n}^{\frac{2\pi}{\tau}(n+1)} \Ff(u) e^{-iu\tau k} \du
-                 }
-             }
-      \\&= \opFSi\brn{
-             \brs{\sqrt{\frac{\tau}{2\pi}}
-                  \int_{\R} \Ff(u) e^{-iu \tau k} \du
-                 }
-             }
-      \\&= \sqrt{\tau}\: \opFSi\brn{
-             \mcom{\brs{
-                  \fscalei
-                  \int_{\R} \Ff(u) e^{iu(-\tau k)} \du
-                 }}{$\brs{\opFTi\Ff}(-k\tau)$}
-             }
-      \\&= \sqrt{\tau}\: \opFSi \brs{ \brs{\opFTi\Ff}(-k\tau) }
-        && \text{by value of $\opFTi$} && \text{\xref{thm:opFTi}}
-      \\&= \sqrt{\tau}\: \opFSi \opS \opFTi \:\Ff
-        && \text{by definition of $\opS$}
-        && \text{\xref{def:opS}}
-      \\&= \sqrt{\tau}\: \opFSi \opS \ff(x)
-        && \text{by definition of $\opFT$} && \text{\xref{def:opFT}}
-      \\&= \sqrt{\tau}\: \opFSi \ff(-k\tau)
-        && \text{by definition of $\opS$}
-        && \text{\xref{def:opS}}
-      \\&= \sqrt{\tau}\: \frac{1}{\sqrt{\frac{2\pi}{\tau}}}\:
-           \sum_{k\in\Z} \ff(-k\tau)e^{i2\pi\frac{1}{\frac{2\pi}{\tau}} k\omega}
-        && \text{by definition of $\opFSi$} && \text{\xref{thm:opFSi}}
-      \\&= \frac{\tau}{\sqrt{\frac{2\pi}{\tau}}}\:
-           \sum_{k\in\Z} \ff(-k\tau)e^{i k\tau\omega}
-        && \text{by definition of $\opFSi$} && \text{\xref{thm:opFSi}}
-      \\&= \frac{\tau}{\sqrt{2\pi}}\sum_{m\in\Z} \ff(m\tau) e^{-i\omega m\tau}
-        && \text{let $m\eqd-k$}
-    \end{align*}
-
-\end{enumerate}
+By \prefp{thm:ipsf}, the Fourier coefficients of $\fH$ with respect to the period $\frac{2\pi}{\tau}$
+are $c_k=\sqrt{\tau}\,\ff(-k\tau)$, and $\sum_{k\in\Z}\abs{c_k}<\infty$.
+As in the proof of \prefp{cor:psf}, $\fH$ equals the uniformly convergent series below almost everywhere,
+and everywhere if $\fH$ is continuous:
+\begin{align*}
+  \sqrt{\frac{\tau}{2\pi}}\sum_{k\in\Z} c_k\, e^{ik\tau\omega}
+    = \frac{\tau}{\sqrt{2\pi}}\sum_{k\in\Z} \ff(-k\tau)\, e^{ik\tau\omega}
+    = \frac{\tau}{\sqrt{2\pi}}\sum_{m\in\Z} \ff(m\tau)\, e^{-i\omega m\tau}
+    && \text{where $m\eqd-k$.}
+\end{align*}
 \end{proof}
 
 
