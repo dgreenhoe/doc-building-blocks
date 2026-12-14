@@ -13,6 +13,16 @@ Categories (as in the harFour audit):
 | Item | Status | Change |
 |---|---|---|
 | A1 | uncommitted | Intro (36–41) now reads $\spLLR\subseteq\clFrc$. `\spCC`→`\clFrc` in `def:opT` (110–111, which now also quantifies τ, α ∈ ℝ), `prop:opTi` (171–175), `prop:DjTn` (214) and `prop:DjTnfg` (403, which now also quantifies g). Commented stubs are left for C5. |
+| A2 | uncommitted | `thm:opTD_linear` (305–315): added a "Let f, g ∈ ℱ(ℝ,ℂ)" line. Homogeneity rows now scale by c on both sides, with x, τ, α ∈ ℝ and c ∈ ℂ. Proof (343–347) now uses D_α and c. Citation at 341 changed from `def:opTrn` to `def:opDil` (part of C3). |
+| A3 | uncommitted | `prop:DTTD` (455–456): row 1 now reads T_{2^{−j}n} D^j, and both rows use the subscript form T_τ, so the shifts may be non-integer. Proof (462–481) now uses the 2^{−j}n shift. Citations at 464 and 475 changed from `prop:DjTnfg` to `def:opT` and `prop:DjTn` (part of C3). |
+| A4 | uncommitted | Adjoint prose (491–495) now says "bounded linear operator on a Hilbert space" and states that T and D are linear and norm-preserving, hence bounded on L². In `prop:wavstrct_Ta`'s proof (532, 544), `def:adjoint` changed to `prop:op_adjoint` (part of C3). |
+| A5 | uncommitted | `prop:opD_constant` (605): now quantified over ℱ(ℝ,ℂ) instead of L². The remark and counterexamples are unchanged. Caller issue logged under "Not part of this branch". |
+| A6 | uncommitted | `prop:wavstrct_BTD` proof (853–897): dropped every 1/√2π (`\Lscale` is empty). Fixed the exponent e^{−s2^{−j}u} and the factor 2^{−j/2}, and the step now uses D^{−j}. Citations now go to `prop:DjTn` and `prop:opDi` instead of the adjoint and unitary results (part of C3). Statement rows 3–5 (845–847): the unused `\forall n\in\Z` is blanked. |
+| A7 | uncommitted | `cor:FTD` proof (950–953): now states F h(ω) = (1/√2π)(L h)(iω) for h ∈ L¹ and notes that the factor cancels row by row. The L² hypothesis is left for B4. `prop:FTDf` proof: citations changed from (3),(3) to (2),(1), and the last step now cites `prop:DjTn` instead of `prop:opDi` (part of C3). |
+| A10 | uncommitted | `ex:TD_cardinalseries` (1388–1389): index set ℤ⁺ changed to ℤ, and the sum now runs over n ∈ ℤ. (1) now reads "orthonormal basis for PW_{1/2}". |
+| A11 | uncommitted | `ex:TD_fs` (1401–1403): `\spL\intoo{0}{2\pi}` changed to `\spLLab{0}{2\pi}`. (2) now holds "for a.e. x" instead of ∀x. |
+| A12 | uncommitted | `ex:TD_ft` (1416–1421): (1) now says e^{iωx} is the kernel of F and not in L², instead of calling it a basis. (2) now holds for a.e. x, for f, F f ∈ L¹, and F is defined on L¹. The footnote now also cites `thm:opFTi`. |
+| A13 | uncommitted | `ex:TD_gt` (1437–1439): (1) now says "continuous frame (not a basis)". (2) is now the full reconstruction (1/(√2π))∬G·T_τg·e^{iωx}dω dτ, weakly on L². (3) is now quantified over τ, ω instead of x. |
 
 ## Method
 
@@ -229,6 +239,7 @@ Options:
 - `def:setind` references in abcstat (pwrspec, spline), which includes neither relation nor transop.
 - `pwspace.tex:370` `thm:ipsf` is undefined in abcssp (in the log) and msdsams.
 - `fs.tex` `thm:opFSi` proof: Carleson gives a.e. convergence, not convergence everywhere.
+- `wavelets_partuni.tex:168–171` concludes Σₙ Tⁿφ is constant via `prop:opD_constant` without showing that the periodization is continuous, which hypothesis (2) requires. It needs continuity, for example from φ continuous with Σₙ Tⁿφ converging uniformly on compacts, or a different argument.
 
 ## Token usage (estimate)
 
