@@ -23,6 +23,7 @@ Categories (as in the harFour audit):
 | A11 | uncommitted | `ex:TD_fs` (1401–1403): `\spL\intoo{0}{2\pi}` changed to `\spLLab{0}{2\pi}`. (2) now holds "for a.e. x" instead of ∀x. |
 | A12 | uncommitted | `ex:TD_ft` (1416–1421): (1) now says e^{iωx} is the kernel of F and not in L², instead of calling it a basis. (2) now holds for a.e. x, for f, F f ∈ L¹, and F is defined on L¹. The footnote now also cites `thm:opFTi`. |
 | A13 | uncommitted | `ex:TD_gt` (1437–1439): (1) now says "continuous frame (not a basis)". (2) is now the full reconstruction (1/(√2π))∬G·T_τg·e^{iωx}dω dτ, weakly on L². (3) is now quantified over τ, ω instead of x. |
+| A14 | uncommitted | `ex:TD_flinear` (1347–1354): "linear functions in L²" (`\clLcc`) changed to the set A of affine functions ax + b, a, b ∈ ℂ, in ℱ(ℝ,ℂ). Rows and proof now say "affine". |
 
 ## Method
 
