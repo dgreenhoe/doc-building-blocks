@@ -12,6 +12,7 @@ Categories (as in the harFour audit):
 
 | Item | Status | Change |
 |---|---|---|
+| A1 | uncommitted | Intro (36–41) now reads $\spLLR\subseteq\clFrc$. `\spCC`→`\clFrc` in `def:opT` (110–111, which now also quantifies τ, α ∈ ℝ), `prop:opTi` (171–175), `prop:DjTn` (214) and `prop:DjTnfg` (403, which now also quantifies g). Commented stubs are left for C5. |
 
 ## Method
 
