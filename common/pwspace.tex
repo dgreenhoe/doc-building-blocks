@@ -37,7 +37,7 @@ follows:
 \defbox{\begin{array}{M}
   A function $\ff\in\clFcc$ is in the \hid{Paley-Wiener} class of functions $\ds\spPW^p_\sigma$ if\\
   there exists $\fF\in\spL^p\intoo{-\sigma}{\sigma}$ such that 
-  \\\qquad$\ds\ff(x) = \int_{-\sigma}^{\sigma} \fF(\omega)e^{ix\omega}\dw$
+  \\\qquad$\ds\ff(x) = \fscalei\int_{-\sigma}^{\sigma} \fF(\omega)e^{ix\omega}\dw$
   \qquad({\scs $\ff$ has a \prope{bandlimited} Fourier transform $\fF$  with bandwidth $\sigma$})
   \\for $p\in\intco{1}{\infty}$ and $\sigma\in\intoo{0}{\infty}$.
 \end{array}}
@@ -86,14 +86,37 @@ Let $\sigma\in\Rp$.
 %If the sample rate $$ then
 \thmbox{
   %\mcom{\frac{1}{\tau}\ge 2\sigma}{sample rate $\frac{1}{\tau}$ $\ge$ $2\times$ bandwidth $\sigma$}
-  \brb{\frac{1}{\tau}\ge 2\sigma}
+  \brb{\tau = \frac{\pi}{\sigma}}
   \implies
-  \text{The sequence}\quad
+  \text{The sequence }
   %\setbigleft{\frac{\sin\left[\frac{\pi}{\tau}(x-n\tau)\right]}{\frac{\pi}{\tau}(x-n\tau)}}{n\in\Z}
-  \seqnZ{\frac{\sin\left[\frac{\pi}{\tau}(x-n\tau)\right]}{\frac{\pi}{\tau}(x-n\tau)}}
+  \seqnZ{\frac{1}{\sqrt{\tau}}\,\frac{\sin\left[\frac{\pi}{\tau}(x-n\tau)\right]}{\frac{\pi}{\tau}(x-n\tau)}}
   \text{is an \prope{orthonormal} \structe{basis} for $\spPW_\sigma^2$.}
   }
 \end{theorem}
+\begin{proof}
+\begin{enumerate}
+  \item Let $\vu_n(\omega)\eqd\sqrt{\frac{\tau}{2\pi}}\,e^{-in\tau\omega}$.
+    Because $\tau=\frac{\pi}{\sigma}$, the interval $\intoo{-\sigma}{\sigma}$ has length $\frac{2\pi}{\tau}$,
+    and so $\seqnZ{\vu_n}$ is an orthonormal basis for $\spLLab{-\sigma}{\sigma}$\ifsxref{fs}{thm:opFSc}.
+
+  \item For $\fF\in\spLLab{-\sigma}{\sigma}$, let
+    $\ds\brs{\opA\fF}(x)\eqd\fscalei\int_{-\sigma}^{\sigma}\fF(\omega)e^{ix\omega}\dw$.
+    By \prefp{def:PW}, $\opA$ maps $\spLLab{-\sigma}{\sigma}$ onto $\spPW_\sigma^2$.
+    Moreover, $\opA\fF$ is the inverse Fourier transform of $\fF$ (extended by $0$ to all of $\R$),
+    and so $\opA$ preserves inner products\ifsxref{harFour}{thm:ft_prop}.
+    Therefore $\opA$ maps an orthonormal basis for $\spLLab{-\sigma}{\sigma}$
+    to an orthonormal basis for $\spPW_\sigma^2$.
+
+  \item The image of $\seqnZ{\vu_n}$ is the sequence in the theorem:
+    \begin{align*}
+      \brs{\opA\vu_n}(x)
+        &= \fscalei\sqrt{\frac{\tau}{2\pi}} \int_{-\pi/\tau}^{\pi/\tau} e^{i(x-n\tau)\omega}\dw
+      \\&= \frac{\sqrt{\tau}}{2\pi}\, \frac{2\sin\brs{\frac{\pi}{\tau}(x-n\tau)}}{x-n\tau}
+      \\&= \frac{1}{\sqrt{\tau}}\, \frac{\sin\brs{\frac{\pi}{\tau}(x-n\tau)}}{\frac{\pi}{\tau}(x-n\tau)}
+    \end{align*}
+\end{enumerate}
+\end{proof}
 
 
 %--------------------------------------
@@ -128,14 +151,51 @@ Let $\sigma\in\Rp$.
 \thmbox{
   \brb{\begin{array}{F>{\ds}lD}
     1. & \ff\in\spPW_\sigma^2 & and\\
-    2. & \frac{1}{\tau}\ge 2\sigma
+    2. & 0 < \tau \le \frac{\pi}{\sigma}
   \end{array}}
   \qquad\implies\qquad
-  \ff(x) = \mcom{\ds\sum_{n=1}^\infty \ff(n\tau) \frac{\sin\brs{\frac{\pi}{\tau}(x-n\tau)}}{\frac{\pi}{\tau}(x-n\tau)}}
+  \ff(x) = \mcom{\ds\sum_{n\in\Z} \ff(n\tau) \frac{\sin\brs{\frac{\pi}{\tau}(x-n\tau)}}{\frac{\pi}{\tau}(x-n\tau)}}
                 {\hie{Cardinal series}}.
   }
 \end{theorem}
 \begin{proof}
+This proof uses Fourier series.
+\begin{enumerate}
+  \item Let $\fF$ be as in \prefp{def:PW}. Because $\sigma\le\frac{\pi}{\tau}$, $\fF$ can be extended by $0$ to a function in
+    $\spLLab{-\frac{\pi}{\tau}}{\frac{\pi}{\tau}}$.
+    Let $\vu_n$ and $\opA$ be as in the proof of \prefp{thm:cardinalSeries}, with $\frac{\pi}{\tau}$ in place of $\sigma$.
+    Then $\ff=\opA\fF$, and $\seqnZ{\vu_n}$ is an orthonormal basis for $\spLLab{-\frac{\pi}{\tau}}{\frac{\pi}{\tau}}$.
+
+  \item The coefficients of $\fF$ with respect to this basis are scaled samples of $\ff$:
+    \begin{align*}
+      \inprod{\fF}{\vu_n}
+        &= \sqrt{\frac{\tau}{2\pi}} \int_{-\pi/\tau}^{\pi/\tau} \fF(\omega) e^{in\tau\omega} \dw
+         = \sqrt{\tau}\,\ff(n\tau)
+        && \text{by \prefp{def:PW}}
+    \end{align*}
+    Therefore $\fF=\sum_{n\in\Z}\sqrt{\tau}\,\ff(n\tau)\vu_n$, with convergence in $\spLLab{-\frac{\pi}{\tau}}{\frac{\pi}{\tau}}$.
+
+  \item $\opA$ can be applied to this sum term by term, because by the Cauchy-Schwarz inequality, for every
+    $\fG\in\spLLab{-\frac{\pi}{\tau}}{\frac{\pi}{\tau}}$ and every $x\in\R$,
+    \[
+      \abs{\brs{\opA\fG}(x)}
+        \le \fscalei \int_{-\pi/\tau}^{\pi/\tau} \abs{\fG(\omega)} \dw
+        \le \fscalei \sqrt{\frac{2\pi}{\tau}}\, \norm{\fG}
+         =  \frac{1}{\sqrt{\tau}}\, \norm{\fG}.
+    \]
+    This bound does not depend on $x$, and so the resulting series converges uniformly on $\R$:
+    \begin{align*}
+      \ff(x)
+         = \brs{\opA\fF}(x)
+        &= \sum_{n\in\Z} \sqrt{\tau}\,\ff(n\tau) \brs{\opA\vu_n}(x)
+      \\&= \sum_{n\in\Z} \ff(n\tau) \frac{\sin\brs{\frac{\pi}{\tau}(x-n\tau)}}{\frac{\pi}{\tau}(x-n\tau)}
+        && \text{by the proof of \prefp{thm:cardinalSeries}}
+    \end{align*}
+\end{enumerate}
+\end{proof}
+
+\begin{proof}
+This is an alternative proof, using the Dirac delta distribution.
 \[ \mbox{Let }\hspace{3ex}
    \fs(x) \eqd \frac{\sin\left[\frac{\pi}{\tau}x\right]}{\frac{\pi}{\tau}x}
    \iff
@@ -199,9 +259,9 @@ Let $\delta(x)$ be the \fncte{Dirac delta} distribution.
   }
 \end{definition}
 
-If $\ffd(x)$ is the function $\ff(x)$ sampled at rate $1/T$, 
+If $\ffd(x)$ is the function $\ff(x)$ sampled at intervals of length $\tau$,
 then $\Ffd(\omega)$ is simply $\Ff(\omega)$
-{\em replicated} every $1/T$ Hertz and {\em scaled} by $1/T$.
+{\em replicated} at intervals of length $2\pi/\tau$ in $\omega$ and {\em scaled} by $1/\tau$.
 This is proven in Theorem~\ref{thm:f_sampling} (next) and 
 illustrated in \prefpp{fig:f_sampling}.
 
@@ -225,15 +285,15 @@ illustrated in \prefpp{fig:f_sampling}.
   \put(- 20, 100){\makebox(0,0)[r]{$A$} }
   \put(-100, -10){\line( 0,1){  20} }
   \put( 100, -10){\line( 0,1){  20} }
-  \put(-100, -20){\makebox(0,0)[t]{$-W$} }
-  \put( 100, -20){\makebox(0,0)[t]{$+W$} }
-  \put( 770,   0){\makebox(0,0)[l]{$f$} }
+  \put(-100, -20){\makebox(0,0)[t]{$-\sigma$} }
+  \put( 100, -20){\makebox(0,0)[t]{$+\sigma$} }
+  \put( 770,   0){\makebox(0,0)[l]{$\omega$} }
 \end{picture}
 \\
 \begin{picture}(1550,200)(-750,-50)
   %\graphpaper[10](0,0)(600,200)
   \thicklines
-  \put(  20, 140){\makebox(0,0)[lt]{$\Ffd(\omega)$ at sample rate $\frac{1}{\tau}=3W$ (``oversampling")} }
+  \put(  20, 140){\makebox(0,0)[lt]{$\Ffd(\omega)$ at sample rate $\frac{2\pi}{\tau}=3\sigma$ (``oversampling")} }
   \multiput(-600,0)(+300,0){5}{
      \put(-100,   0){\line( 1,1){ 100} }
      \put( 100,   0){\line(-1,1){ 100} }
@@ -244,24 +304,24 @@ illustrated in \prefpp{fig:f_sampling}.
   \put(- 20, 100){\makebox(0,0)[r]{$\frac{A}{\tau}$} }
   \put(-100, -10){\line( 0,1){  20} }
   \put( 100, -10){\line( 0,1){  20} }
-  \put(-100, -20){\makebox(0,0)[t]{$-W$} }
-  \put( 100, -20){\makebox(0,0)[t]{$+W$} }
-  \put( 770,   0){\makebox(0,0)[l]{$f$} }
+  \put(-100, -20){\makebox(0,0)[t]{$-\sigma$} }
+  \put( 100, -20){\makebox(0,0)[t]{$+\sigma$} }
+  \put( 770,   0){\makebox(0,0)[l]{$\omega$} }
 
   \put(-600, -10){\line( 0,1){  20} }
-  \put(-600, -20){\makebox(0,0)[t]{$\frac{-2}{\tau}$} }
+  \put(-600, -20){\makebox(0,0)[t]{$\frac{-4\pi}{\tau}$} }
   \put(-300, -10){\line( 0,1){  20} }
-  \put(-300, -20){\makebox(0,0)[t]{$\frac{-1}{\tau}$} }
+  \put(-300, -20){\makebox(0,0)[t]{$\frac{-2\pi}{\tau}$} }
   \put( 300, -10){\line( 0,1){  20} }
-  \put( 290, -20){\makebox(0,0)[lt]{$\frac{1}{\tau}=3W$} }
+  \put( 290, -20){\makebox(0,0)[lt]{$\frac{2\pi}{\tau}=3\sigma$} }
   \put( 600, -10){\line( 0,1){  20} }
-  \put( 600, -20){\makebox(0,0)[t]{$\frac{2}{\tau}$} }
+  \put( 600, -20){\makebox(0,0)[t]{$\frac{4\pi}{\tau}$} }
 \end{picture}
 \\
 \begin{picture}(1550,200)(-750,-50)
   %\graphpaper[10](0,0)(600,200)
   \thicklines
-  \put(  20, 80){\makebox(0,0)[lb]{$\Ffd(\omega)$ at sample rate $\frac{1}{\tau}=2W$ (at Nyquist rate)} }
+  \put(  20, 80){\makebox(0,0)[lb]{$\Ffd(\omega)$ at sample rate $\frac{2\pi}{\tau}=2\sigma$ (at Nyquist rate)} }
   \multiput(-600,0)(+200,0){7}{
      \put(-100,   0){\line( 3,2){ 100} }
      \put( 100,   0){\line(-3,2){ 100} }
@@ -272,28 +332,28 @@ illustrated in \prefpp{fig:f_sampling}.
   \put(- 20,  67){\makebox(0,0)[r]{$\frac{A}{\tau}$} }
   \put(-100, -10){\line( 0,1){  20} }
   \put( 100, -10){\line( 0,1){  20} }
-  \put(-100, -20){\makebox(0,0)[t]{$-W$} }
-  \put( 100, -20){\makebox(0,0)[t]{$+W$} }
-  \put( 770,   0){\makebox(0,0)[l]{$f$} }
+  \put(-100, -20){\makebox(0,0)[t]{$-\sigma$} }
+  \put( 100, -20){\makebox(0,0)[t]{$+\sigma$} }
+  \put( 770,   0){\makebox(0,0)[l]{$\omega$} }
 
   \put(-600, -10){\line( 0,1){  20} }
-  \put(-600, -20){\makebox(0,0)[t]{$\frac{-3}{\tau}$} }
+  \put(-600, -20){\makebox(0,0)[t]{$\frac{-6\pi}{\tau}$} }
   \put(-400, -10){\line( 0,1){  20} }
-  \put(-400, -20){\makebox(0,0)[t]{$\frac{-2}{\tau}$} }
+  \put(-400, -20){\makebox(0,0)[t]{$\frac{-4\pi}{\tau}$} }
   \put(-200, -10){\line( 0,1){  20} }
-  \put(-200, -20){\makebox(0,0)[t]{$\frac{-1}{\tau}$} }
+  \put(-200, -20){\makebox(0,0)[t]{$\frac{-2\pi}{\tau}$} }
   \put( 200, -10){\line( 0,1){  20} }
-  \put( 190, -20){\makebox(0,0)[lt]{$\frac{1}{\tau}=2W$} }
+  \put( 190, -20){\makebox(0,0)[lt]{$\frac{2\pi}{\tau}=2\sigma$} }
   \put( 400, -10){\line( 0,1){  20} }
-  \put( 400, -20){\makebox(0,0)[t]{$\frac{2}{\tau}$} }
+  \put( 400, -20){\makebox(0,0)[t]{$\frac{4\pi}{\tau}$} }
   \put( 600, -10){\line( 0,1){  20} }
-  \put( 600, -20){\makebox(0,0)[t]{$\frac{3}{\tau}$} }
+  \put( 600, -20){\makebox(0,0)[t]{$\frac{6\pi}{\tau}$} }
 \end{picture}
 \\
 \begin{picture}(1550,200)(-750,-50)
   %\graphpaper[10](0,0)(600,200)
   \thicklines
-  \put(  20, 43){\makebox(0,0)[lb]{$\Ffd(\omega)$ at sample rate $\frac{1}{\tau}=W$ (``undersampling")} }
+  \put(  20, 43){\makebox(0,0)[lb]{$\Ffd(\omega)$ at sample rate $\frac{2\pi}{\tau}=\sigma$ (``undersampling")} }
   \multiput(-600,0)(+100,0){13}{
      \put(-100,   0){\line( 3,1){ 100} }
      \put( 100,   0){\line(-3,1){ 100} }
@@ -304,34 +364,34 @@ illustrated in \prefpp{fig:f_sampling}.
   \put(- 20,  33){\makebox(0,0)[r]{$\frac{A}{\tau}$} }
   \put(-100, -10){\line( 0,1){  20} }
   \put( 100, -10){\line( 0,1){  20} }
-  %\put(-100, -20){\makebox(0,0)[t]{$-W$} }
-  %\put( 100, -20){\makebox(0,0)[t]{$+W$} }
-  \put( 770,   0){\makebox(0,0)[l]{$f$} }
+  %\put(-100, -20){\makebox(0,0)[t]{$-\sigma$} }
+  %\put( 100, -20){\makebox(0,0)[t]{$+\sigma$} }
+  \put( 770,   0){\makebox(0,0)[l]{$\omega$} }
 
   \put(-600, -10){\line( 0,1){  20} }
-  \put(-600, -20){\makebox(0,0)[t]{$\frac{-6}{\tau}$} }
+  \put(-600, -20){\makebox(0,0)[t]{$\frac{-12\pi}{\tau}$} }
   \put(-500, -10){\line( 0,1){  20} }
-  \put(-500, -20){\makebox(0,0)[t]{$\frac{-5}{\tau}$} }
+  \put(-500, -20){\makebox(0,0)[t]{$\frac{-10\pi}{\tau}$} }
   \put(-400, -10){\line( 0,1){  20} }
-  \put(-400, -20){\makebox(0,0)[t]{$\frac{-4}{\tau}$} }
+  \put(-400, -20){\makebox(0,0)[t]{$\frac{-8\pi}{\tau}$} }
   \put(-300, -10){\line( 0,1){  20} }
-  \put(-300, -20){\makebox(0,0)[t]{$\frac{-3}{\tau}$} }
+  \put(-300, -20){\makebox(0,0)[t]{$\frac{-6\pi}{\tau}$} }
   \put(-200, -10){\line( 0,1){  20} }
-  \put(-200, -20){\makebox(0,0)[t]{$\frac{-2}{\tau}$} }
+  \put(-200, -20){\makebox(0,0)[t]{$\frac{-4\pi}{\tau}$} }
   \put(-100, -10){\line( 0,1){  20} }
-  \put(-100, -20){\makebox(0,0)[t]{$\frac{-1}{\tau}$} }
+  \put(-100, -20){\makebox(0,0)[t]{$\frac{-2\pi}{\tau}$} }
   \put( 100, -10){\line( 0,1){  20} }
-  \put( 100, -20){\makebox(0,0)[ct]{$\frac{1}{\tau}=W$} }
+  \put( 100, -20){\makebox(0,0)[ct]{$\frac{2\pi}{\tau}=\sigma$} }
   \put( 200, -10){\line( 0,1){  20} }
-  \put( 200, -20){\makebox(0,0)[t]{$\frac{2}{\tau}$} }
+  \put( 200, -20){\makebox(0,0)[t]{$\frac{4\pi}{\tau}$} }
   \put( 300, -10){\line( 0,1){  20} }
-  \put( 300, -20){\makebox(0,0)[t]{$\frac{3}{\tau}$} }
+  \put( 300, -20){\makebox(0,0)[t]{$\frac{6\pi}{\tau}$} }
   \put( 400, -10){\line( 0,1){  20} }
-  \put( 400, -20){\makebox(0,0)[t]{$\frac{4}{\tau}$} }
+  \put( 400, -20){\makebox(0,0)[t]{$\frac{8\pi}{\tau}$} }
   \put( 500, -10){\line( 0,1){  20} }
-  \put( 500, -20){\makebox(0,0)[t]{$\frac{5}{\tau}$} }
+  \put( 500, -20){\makebox(0,0)[t]{$\frac{10\pi}{\tau}$} }
   \put( 600, -10){\line( 0,1){  20} }
-  \put( 600, -20){\makebox(0,0)[t]{$\frac{6}{\tau}$} }
+  \put( 600, -20){\makebox(0,0)[t]{$\frac{12\pi}{\tau}$} }
 \end{picture}
 \end{tabular}
 \end{fsL}
@@ -372,7 +432,7 @@ Let $\ffd(x)$ be the {\bf sampled} $\ff(x)$ such that
 \end{align*}
 \end{proof}
 
-Suppose a waveform $\ff(x)$ is sampled at every time $T$
+Suppose a waveform $\ff(x)$ is sampled at intervals of length $\tau$
 generating a sequence of sampled values $\ff(n\tau)$.
 Then in general, we can {\em approximate} $\ff(x)$ by 
 using interpolation between the points $\ff(n\tau)$.
@@ -394,7 +454,7 @@ Interpolation can be performed using several interpolation techniques. %:\\
 
 In general all techniques lead only to an approximation of $\ff(x)$.
 However, if $\ff(x)$ is \prope{bandlimited} with bandwidth 
-$W\le\frac{1}{2T}$,
+$\sigma\le\frac{\pi}{\tau}$,
 then $\ff(x)$ is {\em perfectly reconstructed} (not just approximated)
 from the sampled values $\ff(n\tau)$ \xref{thm:sampling}.
  %using ``\hie{lowpass smoothing}" (the last technique in the list).

@@ -12,6 +12,27 @@ Categories (as in the transop audit):
 
 | Item | Status | Change |
 |---|---|---|
+| A1 | applied, not committed | `thm:t_sampling`: the cardinal series now runs over n ∈ ℤ. |
+| A5 | applied, not committed | `def:PW`: added `\fscalei` in front of the integral, so that F = F f. Applied now because the B2 proof uses this normalization. |
+| A6 | applied, not committed | `thm:cardinalSeries`: "1/τ ≥ 2σ" is now τ = π/σ, and the sequence is normalized by 1/√τ (both are in the text of B1 (a)). |
+| B1 | applied, not committed | Option (a), angular. `thm:t_sampling` needs 0 < τ ≤ π/σ. The figure uses ω, ±σ and ticks 2πk/τ, with sample rates 2π/τ = 3σ, 2σ, σ. The prose uses σ and τ (D5 included). transop `ex:TD_cardinalseries`: PW_{1/2} → PW_π and σ ≤ ½ → σ ≤ π. |
+| B2 | applied, not committed | Fourier-series proofs added for `thm:cardinalSeries` (which had no proof) and `thm:t_sampling`. Decision: keep the delta-function proof for now. It follows the new proof, with an added opening sentence ("This is an alternative proof, …") and its text otherwise unchanged. A8, A9 and the C1 guards at 156, 161 and 164 are therefore still open. |
+| C2 | applied, not committed | `pwspace` was already declared (switches.sty:117) but no book set it. `\dochas{pwspace}` added to the main.tex of trigsys, abcdsp, abctran, abcssp and msdwsd (all git-ignored), and the four transop guards changed from `interpo` to `pwspace`. |
+
+## Check builds (2026-12-16, A1, A5, A6, B1, B2, C2 applied)
+
+`make new` in trigsys and then abcdsp, both exit code 0. A blank line between the two proofs of `thm:t_sampling` was added afterwards, and only trigsys was rebuilt for it. The pre-merge builds are still to be done.
+
+| Check | trigsys (pwspace pp. 74–78) | abcdsp (pwspace pp. 3–7) |
+|---|---|---|
+| `!` errors in `mainx.log` | none | none |
+| Overfull boxes in pwspace's file block | none | none |
+| Undefined references on pwspace's pages | none | `def:conv`, p. 5 (the kept delta proof; C1) |
+| `.ilg` rejected entries | 0 | 0 |
+| Multiple encaps, whole book | 67 (same as baseline) | 47 (same as baseline) |
+| Multiple encaps on pwspace's pages | 1 (p. 74) | 1 (p. 3) |
+
+The one conflict on pwspace's pages is "Paley-Wiener", plain at 12 and bold at 38 (C4). It is part of the baseline count.
 
 ## Where the chapter is used
 
