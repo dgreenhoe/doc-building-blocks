@@ -12,12 +12,15 @@ Categories (as in the transop audit):
 
 | Item | Status | Change |
 |---|---|---|
-| A1 | applied, not committed | `thm:t_sampling`: the cardinal series now runs over n ∈ ℤ. |
-| A5 | applied, not committed | `def:PW`: added `\fscalei` in front of the integral, so that F = F f. Applied now because the B2 proof uses this normalization. |
-| A6 | applied, not committed | `thm:cardinalSeries`: "1/τ ≥ 2σ" is now τ = π/σ, and the sequence is normalized by 1/√τ (both are in the text of B1 (a)). |
-| B1 | applied, not committed | Option (a), angular. `thm:t_sampling` needs 0 < τ ≤ π/σ. The figure uses ω, ±σ and ticks 2πk/τ, with sample rates 2π/τ = 3σ, 2σ, σ. The prose uses σ and τ (D5 included). transop `ex:TD_cardinalseries`: PW_{1/2} → PW_π and σ ≤ ½ → σ ≤ π. |
-| B2 | applied, not committed | Fourier-series proofs added for `thm:cardinalSeries` (which had no proof) and `thm:t_sampling`. Decision: keep the delta-function proof for now. It follows the new proof, with an added opening sentence ("This is an alternative proof, …") and its text otherwise unchanged. A8, A9 and the C1 guards at 156, 161 and 164 are therefore still open. |
-| C2 | applied, not committed | `pwspace` was already declared (switches.sty:117) but no book set it. `\dochas{pwspace}` added to the main.tex of trigsys, abcdsp, abctran, abcssp and msdwsd (all git-ignored), and the four transop guards changed from `interpo` to `pwspace`. |
+| A1 | `bf5181e` | `thm:t_sampling`: the cardinal series now runs over n ∈ ℤ. |
+| A5 | `bf5181e` | `def:PW`: added `\fscalei` in front of the integral, so that F = F f. Applied now because the B2 proof uses this normalization. |
+| A6 | `bf5181e` | `thm:cardinalSeries`: "1/τ ≥ 2σ" is now τ = π/σ, and the sequence is normalized by 1/√τ (both are in the text of B1 (a)). |
+| B1 | `bf5181e` | Option (a), angular. `thm:t_sampling` needs 0 < τ ≤ π/σ. The figure uses ω, ±σ and ticks 2πk/τ, with sample rates 2π/τ = 3σ, 2σ, σ. The prose uses σ and τ (D5 included). transop `ex:TD_cardinalseries`: PW_{1/2} → PW_π and σ ≤ ½ → σ ≤ π. |
+| B2 | `bf5181e` | Fourier-series proofs added for `thm:cardinalSeries` (which had no proof) and `thm:t_sampling`. Decision: keep the delta-function proof for now. It follows the new proof, with an added opening sentence ("This is an alternative proof, …") and its text otherwise unchanged. A8, A9 and the C1 guards at 156, 161 and 164 are therefore still open. |
+| C2 | `bf5181e` | `pwspace` was already declared (switches.sty:117) but no book set it. `\dochas{pwspace}` added to the main.tex of trigsys, abcdsp, abctran, abcssp and msdwsd (all git-ignored), and the four transop guards changed from `interpo` to `pwspace`. |
+| B3 + A2 + A3 + A4 | applied, not committed | `thm:f_sampling` now assumes what `cor:ipsf` needs (f continuous, f, F f ∈ L¹, Σ\|f(nτ)\| < ∞), instead of f_d, F_d ∈ L² (A4). F_d is defined as (1/√2π) Σ f(nτ) e^{−iωnτ}, the factor is 1/τ (A2), equality holds a.e., and the ш(x) term is gone (A3). The delta steps stay in the proof as the formal reason for the definition. The last step cites `cor:ipsf` (guarded by `transop`) instead of `thm:ipsf`. |
+| A8 + A9 | applied, not committed | Kept delta proof of `thm:t_sampling` corrected and labelled formal. F s = τ/√2π on \|ω\| ≤ π/τ (A8). The stray translation operator and the undefined W and T are gone, and F f = √2π·F_d·F s is now derived from σ ≤ π/τ (A9). x and t are no longer mixed. The "orthonormal: see hardy1941" item was dropped: the sequence without 1/√τ is not orthonormal, and `thm:cardinalSeries` now has its own proof and cites hardy1941. Checked numerically at τ = π/σ and 0.6π/σ (errors ≤ 3e-7). |
+| C1 (part) | applied, not committed | Within the two rewritten proofs: `thm:opFTi` citation replaced by `def:PW`; `thm:conv`, `def:conv`, `cor:ipsf` guarded by `harFour`, `convolution`, `transop`; `def:dirac` guard changed from `relation` to `delta`. Still open: the `def:dirac` guard in the intro (24). |
 
 ## Check builds (2026-12-16, A1, A5, A6, B1, B2, C2 applied)
 
@@ -33,6 +36,8 @@ Categories (as in the transop audit):
 | Multiple encaps on pwspace's pages | 1 (p. 74) | 1 (p. 3) |
 
 The one conflict on pwspace's pages is "Paley-Wiener", plain at 12 and bold at 38 (C4). It is part of the baseline count.
+
+After B3, A8 and A9, both books were built again (exit code 0). The table is unchanged except that `def:conv` on abcdsp p. 5 is now resolved (guarded), so no undefined references remain on pwspace's pages in either book. A last wording and line-break touch-up in pwspace was then rebuilt in trigsys only.
 
 ## Where the chapter is used
 

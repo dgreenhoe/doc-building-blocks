@@ -196,39 +196,44 @@ This proof uses Fourier series.
 
 \begin{proof}
 This is an alternative proof, using the Dirac delta distribution.
+It is \emph{formal}: it applies \pref{thm:f_sampling} to $\ff$ without requiring the hypotheses of that theorem,
+it applies the convolution theorem to $\ffd$, which is not a function,
+and it exchanges a sum and an integral without justification.
+
 \[ \mbox{Let }\hspace{3ex}
    \fs(x) \eqd \frac{\sin\left[\frac{\pi}{\tau}x\right]}{\frac{\pi}{\tau}x}
    \iff
    \Fs(\omega) = \left\{\begin{array}{ll}
-      \tau & : |f|\le \frac{1}{2\tau} \\
+      \frac{\tau}{\sqrt{2\pi}} & : \abs{\omega}\le \frac{\pi}{\tau} \\
       0 & : \mbox{otherwise}
       \end{array}\right.
 \]
 
 \begin{enumerate}
-  \item Proof that the set is \prope{orthonormal}: see \citer{hardy1941}
+  \item Proof that $\Ff(\omega)=\sqrt{2\pi}\,\Ffd(\omega)\Fs(\omega)$:
+    By \prefp{thm:f_sampling}, $\Ffd(\omega) = \frac{1}{\tau}\sum_{n\in\Z} \Ff\brp{\omega-\frac{2\pi}{\tau}n}$.
+    Because $\sigma\le\frac{\pi}{\tau}$, the terms of this sum do not overlap, and so
+    $\Ffd(\omega)=\frac{1}{\tau}\Ff(\omega)$ for $\abs{\omega}<\frac{\pi}{\tau}$.
+    Multiplying by $\sqrt{2\pi}\,\Fs(\omega)$ gives $\Ff(\omega)$ for $\abs{\omega}<\frac{\pi}{\tau}$,
+    and $0=\Ff(\omega)$ for $\abs{\omega}>\frac{\pi}{\tau}$.
 
-  \item Proof that the set is a \prope{basis}:
+  \item Proof of the cardinal series:
     \begin{align*}
       \ff(x)
-        &= \int_\omega \Ff(\omega) e^{i\omega t} \dw
-        && \text{by \thme{inverse Fourier transform}}
-        && \text{\xref{thm:opFTi}}
-      \\&= \int_\omega \opT \Ffd(\omega)\Fs(\omega) e^{i\omega t} \dw
-        && \text{if $W\le\frac{1}{2T}$}
-      \\&= \opT \ffd(x) \conv \fs(x) 
-        && \text{by \thme{Convolution theorem}}
-        && \text{\xref{thm:conv}}
-      \\&= \opT \int_u [\ffd(u)] \fs(x-u) \du
-        && \text{by \ope{convolution} definition}
-        && \text{\xref{def:conv}} 
-      \\&= \opT \int_u \left[ \sum_{n\in\Z}\ff(u)\delta(u-n\tau) \right] \fs(x-u) \du
-        && \text{by \ope{sampling} definition}
-        && \text{\xref{thm:f_sampling}}
-      \\&= \opT \sum_{n\in\Z} \int_u \ff(u)\fs(x-u)\delta(u-n\tau) \du
-      \\&= \opT \sum_{n\in\Z} \ff(n\tau)\fs(x-n\tau)
+        &= \fscalei\int_\R \Ff(\omega) e^{i\omega x} \dw
+        && \text{by \prefp{def:PW}}
+      \\&= \fscalei\int_\R \sqrt{2\pi}\,\Ffd(\omega)\Fs(\omega) e^{i\omega x} \dw
+        && \text{by item 1}
+      \\&= \ffd(x) \conv \fs(x)
+        && \text{by \thme{Convolution theorem}\ifsxref{harFour}{thm:conv}}
+      \\&= \int_\R \ffd(u) \fs(x-u) \du
+        && \text{by \ope{convolution} definition\ifsxref{convolution}{def:conv}}
+      \\&= \int_\R \left[ \sum_{n\in\Z}\ff(u)\delta(u-n\tau) \right] \fs(x-u) \du
+        && \text{by definition of $\ffd$ \xref{thm:f_sampling}}
+      \\&= \sum_{n\in\Z} \int_\R \ff(u)\fs(x-u)\delta(u-n\tau) \du
+      \\&= \sum_{n\in\Z} \ff(n\tau)\fs(x-n\tau)
         && \text{by prop. of \fncte{Dirac delta}}
-      \\&= \opT \sum_{n\in\Z} \ff(n\tau) 
+      \\&= \sum_{n\in\Z} \ff(n\tau)
              \frac{\sin\left[\frac{\pi}{\tau}(x-n\tau)\right]}
                   {\frac{\pi}{\tau}(x-n\tau)       }
         && \text{by definition of $\fs(x)$}
@@ -406,30 +411,37 @@ illustrated in \prefpp{fig:f_sampling}.
 \begin{theorem}
 \label{thm:f_sampling}
 %--------------------------------------
-Let $\ff,\ffd\in\spLLR$ and $\Ff,\Ffd\in\spLLR$ 
-be their respective fourier transforms.
-Let $\ffd(x)$ be the {\bf sampled} $\ff(x)$ such that
-  \[ \ffd(x) \eqd \sum_{n\in\Z} \ff(x) \delta(x-n\tau). \]
+Let $\tau\in\Rp$, let $\ff\in\spLp{1}{\R}$ be \prope{continuous} with $\Ff\in\spLp{1}{\R}$,
+and suppose that $\sum_{n\in\Z}\abs{\ff(n\tau)}<\infty$.
+Let $\ffd(x)\eqd\sum_{n\in\Z} \ff(x) \delta(x-n\tau)$ be the {\bf sampled} $\ff(x)$, and define its Fourier transform as
+  \[ \Ffd(\omega)\eqd\fscale\sum_{n\in\Z}\ff(n\tau)e^{-i\omega n\tau}. \]
 \thmbox{
-  \brb{\ffd(x) \eqd \ff(x)\sha(x) \eqd \ff(x) \sum_{n\in\Z} \delta(x-n\tau)}
-  \quad\implies\quad
-  \brb{\Ffd(\omega) = \frac{2\pi}{\tau}\sum_{n\in\Z} \Ff\brp{\omega -\frac{2\pi}{\tau}n}}
-   }
+  \Ffd(\omega) = \frac{1}{\tau}\sum_{n\in\Z} \Ff\brp{\omega -\frac{2\pi}{\tau}n}
+  \qquad\text{for almost every $\omega\in\R$}
+  }
 \end{theorem}
 \begin{proof}
-\begin{align*}
-   \Ffd(\omega) 
-     &\eqd \int_t \ffd(x) e^{-i\omega t} \dt
-   \\&=    \int_t \left[\sum_{n\in\Z} \ff(x) \delta(x-n\tau)\right] e^{-i\omega t} \dt
-   \\&=    \sum_{n\in\Z} \int_t \ff(x) \delta(x-n\tau) e^{-i\omega t} \dt
-   \\&=    \sum_{n\in\Z} \ff(n\tau) e^{-i\omega n\tau}
-     &&    \text{by definition of $\delta$}
-     &&    \text{\ifxref{relation}{def:dirac}}
-   \\&=    \frac{2\pi}{\tau} \sum_{n\in\Z} \Ff\left(\omega + \frac{2\pi}{\tau}n \right)
-     &&    \text{by \thme{IPSF}}
-     &&    \text{\xref{thm:ipsf}}
-   \\&=    \frac{2\pi}{\tau} \sum_{n\in\Z} \Ff\left(\omega-\frac{2\pi}{\tau}n\right)
-\end{align*}
+\begin{enumerate}
+  \item The definition of $\Ffd$ is what the Fourier transform integral gives when it is applied \emph{formally} to $\ffd$:
+    \begin{align*}
+      \fscale\int_\R \ffd(x) e^{-i\omega x} \dx
+        &= \fscale\int_\R \left[\sum_{n\in\Z} \ff(x) \delta(x-n\tau)\right] e^{-i\omega x} \dx
+      \\&= \fscale\sum_{n\in\Z} \int_\R \ff(x) \delta(x-n\tau) e^{-i\omega x} \dx
+      \\&= \fscale\sum_{n\in\Z} \ff(n\tau) e^{-i\omega n\tau}
+        && \text{by definition of $\delta$\ifsxref{delta}{def:dirac}}
+      \\&= \Ffd(\omega)
+    \end{align*}
+
+  \item Proof of the theorem:
+    \begin{align*}
+      \Ffd(\omega)
+        &= \fscale\sum_{n\in\Z} \ff(n\tau) e^{-i\omega n\tau}
+        && \text{by definition of $\Ffd$}
+      \\&= \fscale\,\frac{\sqrt{2\pi}}{\tau} \sum_{n\in\Z} \Ff\left(\omega-\frac{2\pi}{\tau}n\right)
+        && \text{by \thme{IPSF}\ifsxref{transop}{cor:ipsf}}
+      \\&= \frac{1}{\tau} \sum_{n\in\Z} \Ff\left(\omega-\frac{2\pi}{\tau}n\right)
+    \end{align*}
+\end{enumerate}
 \end{proof}
 
 Suppose a waveform $\ff(x)$ is sampled at intervals of length $\tau$
