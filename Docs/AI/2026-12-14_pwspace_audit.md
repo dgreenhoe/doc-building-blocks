@@ -21,8 +21,9 @@ Categories (as in the transop audit):
 | B3 + A2 + A3 + A4 | `1fda495` | `thm:f_sampling` now assumes what `cor:ipsf` needs (f continuous, f, F f ∈ L¹, Σ\|f(nτ)\| < ∞), instead of f_d, F_d ∈ L² (A4). F_d is defined as (1/√2π) Σ f(nτ) e^{−iωnτ}, the factor is 1/τ (A2), equality holds a.e., and the ш(x) term is gone (A3). The delta steps stay in the proof as the formal reason for the definition. The last step cites `cor:ipsf` (guarded by `transop`) instead of `thm:ipsf`. |
 | A8 + A9 | `1fda495` | Kept delta proof of `thm:t_sampling` corrected and labelled formal. F s = τ/√2π on \|ω\| ≤ π/τ (A8). The stray translation operator and the undefined W and T are gone, and F f = √2π·F_d·F s is now derived from σ ≤ π/τ (A9). x and t are no longer mixed. The "orthonormal: see hardy1941" item was dropped: the sequence without 1/√τ is not orthonormal, and `thm:cardinalSeries` now has its own proof and cites hardy1941. Checked numerically at τ = π/σ and 0.6π/σ (errors ≤ 3e-7). |
 | C1 (part) | `1fda495` | Within the two rewritten proofs: `thm:opFTi` citation replaced by `def:PW`; `thm:conv`, `def:conv`, `cor:ipsf` guarded by `harFour`, `convolution`, `transop`; `def:dirac` guard changed from `relation` to `delta`. |
-| C1 (rest) | applied, not committed | Intro: `\ifxref{relation}{def:dirac}` → `\ifsxref{delta}{def:dirac}`. This closes C1. |
-| A7 | applied, not committed | Intro: the coefficients are now "proportional to" the samples, with the value √τ f(nτ) in the orthonormal basis of `thm:cardinalSeries`. The δ pairing now represents "the samples" instead of "the coefficients". |
+| C1 (rest) | `03ff93b` | Intro: `\ifxref{relation}{def:dirac}` → `\ifsxref{delta}{def:dirac}`. This closes C1. |
+| A7 | `03ff93b` | Intro: the coefficients are now "proportional to" the samples, with the value √τ f(nτ) in the orthonormal basis of `thm:cardinalSeries`. The δ pairing now represents "the samples" instead of "the coefficients". |
+| D1, D2, D4, D7 | applied, not committed | D1: `\dt` → `\dx` in the intro δ pairing. D2: comma after `\citePp{shannon1949}{11}`. D4: "consists of the functions with". D7: "every function f ∈ H". D3, D5, D8 and D9 were resolved by B1–B3, A8 and A9. D6 is open. |
 
 ## Check builds (2026-12-16, A1, A5, A6, B1, B2, C2 applied)
 
