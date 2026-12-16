@@ -32,7 +32,7 @@ There is no stash or known fix to recover for this chapter. The first commit wil
 - Check that every hypothesis is stated and sufficient: L¹ versus L², continuity, decay, and which integrals are assumed to converge. Check that each "∀x∈ℝ" holds where the formula divides by something.
 - Then check proof logic, citations (labels, `\xref`/`\ifsxref` targets, theorem names) and LaTeX.
 - Several labels and blocks are commented out: `fig:ft_pairs`, `fig:sinc_ab`, `fig:sinc_sq`, `prop:ft_cos`, `prop:ft_sin`, `ex:coseatau`, `ex:sineatau`, `ex:cosexp`. Grep the whole repo for `\ref`/`\xref` uses of these labels, and of every live harFour label, that would be undefined in some book.
-- Sort the findings into the following categories, and write them with line numbers to `trigsys/Docs/AI/2026-12-08_harFour_audit.md`:
+- Sort the findings into the following categories, and write them with line numbers to `Docs/AI/2026-12-08_harFour_audit.md`:
   - A: wrong statements
   - B: logical gaps
   - C: naming/labels

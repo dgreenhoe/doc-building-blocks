@@ -38,7 +38,7 @@ Also: `thm:ltrigids` and `thm:ltinxy` say ∀x∈ℝ, but they divide by sin(x/2
 
 - Check every displayed identity numerically with a short Python script at random arguments, before reading the proofs. Three closed-form sums near `thm:ltinxy` were wrong and the earlier harTrig audit had not caught them.
 - Then check proof logic, citations (labels, `\xref`/`\ifsxref` targets, theorem names), and LaTeX.
-- Sort the findings into A (wrong statements), B (logical gaps), C (naming/labels) and D (typos/LaTeX). Write them to `trigsys/Docs/AI/2026-11-29_harPoly_audit.md` with line numbers.
+- Sort the findings into A (wrong statements), B (logical gaps), C (naming/labels) and D (typos/LaTeX). Write them to `Docs/AI/2026-11-29_harPoly_audit.md` with line numbers.
 - harTrig names and labels changed recently. Cite them as they are now:
   - `thm:trig_add` / `thm:trig_a+b`, named "angle addition formulas". `thm:trig_double` no longer exists.
   - `thm:D2f_cos_sin`, named "second order ODE solutions".

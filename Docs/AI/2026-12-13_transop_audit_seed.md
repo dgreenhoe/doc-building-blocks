@@ -37,13 +37,13 @@ There is no stash or known fix to recover for this chapter.
 - Grep the whole repo for `\ref`/`\xref` uses of every transop label that would be undefined in some book, and for transop's own citations into chapters that a book may not include. Guard them:
   - one flag: `\ifxref{flag}{label}` or `\ifsxref{flag}{label}` (math.sty:121–122);
   - several flags: `\ifthenelse{\boolean{a}\OR\boolean{b}}{\xref{label}}{}`.
-- Sort the findings into the following categories, and write them with line numbers to `trigsys/Docs/AI/2026-12-13_transop_audit.md`:
+- Sort the findings into the following categories, and write them with line numbers to `Docs/AI/2026-12-13_transop_audit.md`:
   - A: wrong statements
   - B: logical gaps
   - C: naming/labels
   - D: typos/LaTeX
 
-  Keep a Progress table in that doc (item → commit hash), as the harFour audit did (`trigsys/Docs/AI/2026-12-08_harFour_audit.md`). Fill in each hash once I commit; don't leave rows saying "uncommitted" at merge time.
+  Keep a Progress table in that doc (item → commit hash), as the harFour audit did (`Docs/AI/2026-12-08_harFour_audit.md`). Fill in each hash once I commit; don't leave rows saying "uncommitted" at merge time.
 - For anything you cite from another chapter, check the target file first.
 
 **Working pattern**

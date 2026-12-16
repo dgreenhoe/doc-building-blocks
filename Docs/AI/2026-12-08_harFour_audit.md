@@ -243,7 +243,7 @@ Fixes: 15 A items, 5 B rewrites (an L¹/L² restructuring, a direct convolution 
 - `convolution.tex` `def:conv` also says "∀f, g ∈ L²", but f⋆g needs f, g ∈ L¹ (or one in L¹, one in L^p).
 - The other `def:conv` references in abcdsp (input lines 175, 76, 1320, 1362) are unguarded; they come from other chapters.
 - Index: "multiple encaps for the same page" warnings appear book-wide (bold and plain entry on one page); a repo-wide pass could fix them.
-- Keep the numerical check script in `trigsys/Docs/AI/` next to the audits. Two audits in a row have found wrong closed forms that earlier readings missed.
+- Keep the numerical check script in `Docs/AI/` next to the audits. Two audits in a row have found wrong closed forms that earlier readings missed.
 
 ## Build verification
 

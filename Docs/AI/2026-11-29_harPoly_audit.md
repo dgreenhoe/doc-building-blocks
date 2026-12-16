@@ -240,7 +240,7 @@ That is about 6–9 h in total. The session took about 45 min of wall-clock time
 
 ## Future direction
 
-- Keep a permanent numeric-check script next to the chapter, for example `trigsys/Docs/AI/harPoly_numcheck.py`. Run it after each edit to a displayed identity. The section 2 and A1 errors survived an earlier audit because nobody evaluated the closed forms.
+- Keep a permanent numeric-check script next to the chapter, for example `Docs/AI/harPoly_numcheck.py`. Run it after each edit to a displayed identity. The section 2 and A1 errors survived an earlier audit because nobody evaluated the closed forms.
 - Audit every closed form for its singular set (division by sin, cot, or a series with a radius of convergence) and state the domain in the thm box.
 - `\thmd` already writes index entries. A repository-wide grep for `\index` lines that duplicate a neighbouring `\thmd` would clear most of the 72 "conflicting encaps" warnings in the trigsys build.
 - Consider moving the summability-kernel section, which is `\ifexclude{wsd}`, next to the Fourier-series chapter. It depends on L¹(𝕋) and convergence theory that harPoly doesn't develop.

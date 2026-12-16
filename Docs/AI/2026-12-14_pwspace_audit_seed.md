@@ -41,7 +41,7 @@ External uses of pwspace labels (excluding pwspace itself):
   - Only `thm:opFTa`, `cor:ft_unitary` and `thm:ft_prop` hold on L², via the Plancherel extension.
 
   pwspace writes unnormalized transforms (∫ f e^{−iωt} dt, 362) and mixes x and t in the same integral (154–168, 362–364).
-- Leads from the transop audit (`trigsys/Docs/AI/2026-12-13_transop_audit.md`, "Not part of this branch"):
+- Leads from the transop audit (`Docs/AI/2026-12-13_transop_audit.md`, "Not part of this branch"):
   - `def:PW` (40) integrates ω over [−σ, σ], an angular bandwidth, but `thm:cardinalSeries` uses Hz (1/τ ≥ 2σ). transop's `ex:TD_cardinalseries` now follows the Hz convention: the integer translates of sinc form an orthonormal basis for PW_{1/2}, and (2) holds for σ ≤ ½. Pick one convention and make transop:1131–1147 agree with it.
   - pwspace:370 cites `thm:ipsf`. After the transop B1 rewrite, `thm:ipsf` is the coefficient form. The pointwise form is `cor:ipsf`, which needs f continuous, f, F ∈ L¹ and Σ|f(nτ)| < ∞. `thm:ipsf` is undefined in abcssp and msdsams (it lives in transop); guard the citation.
 - Check that every hypothesis is stated and sufficient:
@@ -52,7 +52,7 @@ External uses of pwspace labels (excluding pwspace itself):
 - Grep the whole repo for references to pwspace's labels that would be undefined in some book, and for pwspace's own citations into chapters that a book may not include (`thm:conv`, `thm:opFTi`, `thm:ipsf`, `def:dirac`, `def:fcoef`). Guard them:
   - one flag: `\ifxref{flag}{label}` (no leading space) or `\ifsxref{flag}{label}` (leading space);
   - several flags: `\ifthenelse{\boolean{a}\OR\boolean{b}}{\xref{label}}{}`.
-- Sort the findings into the categories below, and write them with line numbers to `trigsys/Docs/AI/2026-12-14_pwspace_audit.md`:
+- Sort the findings into the categories below, and write them with line numbers to `Docs/AI/2026-12-14_pwspace_audit.md`:
   - A: wrong statements;
   - B: logical gaps;
   - C: naming/labels;

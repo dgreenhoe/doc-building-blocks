@@ -33,7 +33,7 @@ For a faster partial build, uncomment an `\includeonly{...}` line at the top of 
 - **Conditional content (`switches.sty`)** — every chapter flag is a boolean declared with `\newboolean{...}` in `switches.sty`; `main.tex` turns it on with `\dochas{name}`. Chapters use `\ifdochas{name}{...}`, `\ifdochasni{name}{...}` (prints "not included in this text"), and `\ifDocHasCommonInclude{name}` (conditional `\include{../common/name}`). A new flag must be declared in `switches.sty` before `\dochas` can set it.
 - **Three indices** via `imakeidx`: general (`mainx.idx`), references (`xref.idx`), symbols (`xsym.idx`). Macros used inside `\index{...}` that contain `\!` or other fragile content must be defined with `\DeclareRobustCommand` (not `\newcommand`), or makeindex sees a bare `!` level separator and the build fails with `Missing $ inserted`.
 - **Local `.fd` overrides** (e.g. `abcstat/Ustmry.fd`) sit in the project directory because XeLaTeX searches the build directory first.
-- **Session write-ups** go in `<project>/Docs/AI/YYYY-MM-DD_<topic>.md`.
+- **Session write-ups** on shared `common/` files ( e.g. chapter audits ) go in `Docs/AI/YYYY-MM-DD_<topic>.md` at the repo root; write-ups about a single book go in `<project>/Docs/AI/`.
 
 ## Version control gotchas
 
