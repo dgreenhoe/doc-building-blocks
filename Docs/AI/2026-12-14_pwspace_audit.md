@@ -1,6 +1,6 @@
 # pwspace.tex audit — 2026-12-14
 
-This audits `common/pwspace.tex` (402 lines, CRLF, 63 commented lines) on branch `20261214_pwspace_audit`. Line numbers in sections A–D refer to the file at `144b263`, where it is unchanged from master `9083bc4`. The Progress table gives line numbers as they were when each fix was made.
+This audits `common/pwspace.tex` (402 lines, CRLF, 63 commented lines) on branch `20261214_pwspace_audit`. Line numbers in sections A–D refer to the file at `144b263`, where it is unchanged from master `9083bc4`. Sections A–D record the findings and options as first written; the Progress table records what was decided and done, with line numbers as they were at the time.
 
 Categories (as in the transop audit):
 - **A**: a displayed statement, equation or hypothesis that is false as written. This includes equations inside proofs and missing domain restrictions.
@@ -13,34 +13,39 @@ Categories (as in the transop audit):
 | Item | Status | Change |
 |---|---|---|
 | A1 | `bf5181e` | `thm:t_sampling`: the cardinal series now runs over n ∈ ℤ. |
-| A5 | `bf5181e` | `def:PW`: added `\fscalei` in front of the integral, so that F = F f. Applied now because the B2 proof uses this normalization. |
+| A5 | `bf5181e` | `def:PW`: added `\fscalei` in front of the integral, so that F = F f. Applied together with B2 because the B2 proof uses this normalization. |
 | A6 | `bf5181e` | `thm:cardinalSeries`: "1/τ ≥ 2σ" is now τ = π/σ, and the sequence is normalized by 1/√τ (both are in the text of B1 (a)). |
 | B1 | `bf5181e` | Option (a), angular. `thm:t_sampling` needs 0 < τ ≤ π/σ. The figure uses ω, ±σ and ticks 2πk/τ, with sample rates 2π/τ = 3σ, 2σ, σ. The prose uses σ and τ (D5 included). transop `ex:TD_cardinalseries`: PW_{1/2} → PW_π and σ ≤ ½ → σ ≤ π. |
-| B2 | `bf5181e` | Fourier-series proofs added for `thm:cardinalSeries` (which had no proof) and `thm:t_sampling`. Decision: keep the delta-function proof for now. It follows the new proof, with an added opening sentence ("This is an alternative proof, …") and its text otherwise unchanged. A8, A9 and the C1 guards at 156, 161 and 164 are therefore still open. |
+| B2 | `bf5181e` | Fourier-series proofs added for `thm:cardinalSeries` (which had no proof) and `thm:t_sampling`. Decision: keep the delta-function proof for now. It follows the new proof, with an added opening sentence ("This is an alternative proof, …") and its text otherwise unchanged. Its remaining errors were fixed under A8 + A9. |
 | C2 | `bf5181e` | `pwspace` was already declared (switches.sty:117) but no book set it. `\dochas{pwspace}` added to the main.tex of trigsys, abcdsp, abctran, abcssp and msdwsd (all git-ignored), and the four transop guards changed from `interpo` to `pwspace`. |
 | B3 + A2 + A3 + A4 | `1fda495` | `thm:f_sampling` now assumes what `cor:ipsf` needs (f continuous, f, F f ∈ L¹, Σ\|f(nτ)\| < ∞), instead of f_d, F_d ∈ L² (A4). F_d is defined as (1/√2π) Σ f(nτ) e^{−iωnτ}, the factor is 1/τ (A2), equality holds a.e., and the ш(x) term is gone (A3). The delta steps stay in the proof as the formal reason for the definition. The last step cites `cor:ipsf` (guarded by `transop`) instead of `thm:ipsf`. |
 | A8 + A9 | `1fda495` | Kept delta proof of `thm:t_sampling` corrected and labelled formal. F s = τ/√2π on \|ω\| ≤ π/τ (A8). The stray translation operator and the undefined W and T are gone, and F f = √2π·F_d·F s is now derived from σ ≤ π/τ (A9). x and t are no longer mixed. The "orthonormal: see hardy1941" item was dropped: the sequence without 1/√τ is not orthonormal, and `thm:cardinalSeries` now has its own proof and cites hardy1941. Checked numerically at τ = π/σ and 0.6π/σ (errors ≤ 3e-7). |
 | C1 (part) | `1fda495` | Within the two rewritten proofs: `thm:opFTi` citation replaced by `def:PW`; `thm:conv`, `def:conv`, `cor:ipsf` guarded by `harFour`, `convolution`, `transop`; `def:dirac` guard changed from `relation` to `delta`. |
 | C1 (rest) | `03ff93b` | Intro: `\ifxref{relation}{def:dirac}` → `\ifsxref{delta}{def:dirac}`. This closes C1. |
 | A7 | `03ff93b` | Intro: the coefficients are now "proportional to" the samples, with the value √τ f(nτ) in the orthonormal basis of `thm:cardinalSeries`. The δ pairing now represents "the samples" instead of "the coefficients". |
-| D1, D2, D4, D7 | applied, not committed | D1: `\dt` → `\dx` in the intro δ pairing. D2: comma after `\citePp{shannon1949}{11}`. D4: "consists of the functions with". D7: "every function f ∈ H". D3, D5, D8 and D9 were resolved by B1–B3, A8 and A9. D6 is open. |
+| D1, D2, D4, D7 | `7ab26dd` | D1: `\dt` → `\dx` in the intro δ pairing. D2: comma after `\citePp{shannon1949}{11}`. D4: "consists of the functions with". D7: "every function f ∈ H". D3, D5, D8 and D9 were resolved by B1–B3, A8 and A9. |
+| D6 | last commit before the merge | `thm:t_sampling` footnote: history now lists E. T. Whittaker (1915), Kotelnikov (1933), J. M. Whittaker (1935) and Shannon (1948, 1949), with Nyquist (1928) credited for the related signaling rate. "(DSP?)" is gone. The Nyquist sentence has not been checked against the 1928 paper. This closes section D. |
+| C3 | last commit before the merge | distorted_frequency:427: the citation of `thm:f_sampling` is now inside `\ifdochas{pwspace}{…}`, so it drops out in abcdc, which does not include pwspace. abcdc was not rebuilt. fourierf:209–210 left as is (no book includes it). |
+| C5 | last commit before the merge | 34 dead commented lines deleted from pwspace, plus the trailing `%:\\` on the "interpolation techniques" line. Kept: the figure's `\graphpaper` and tick-label comments. |
+| B4, C4 | declined | Figure caption, theorem names and index entries are left as they are. The "Paley-Wiener" multiple-encaps conflict (C4) therefore stays, and so does the unverified Higgins (1996) locator. |
 
-## Check builds (2026-12-16, A1, A5, A6, B1, B2, C2 applied)
+## Pre-merge builds (2026-12-16, all items applied)
 
-`make new` in trigsys and then abcdsp, both exit code 0. A blank line between the two proofs of `thm:t_sampling` was added afterwards, and only trigsys was rebuilt for it. The pre-merge builds are still to be done.
+`make new` was run in trigsys and then in abcdsp, one after the other. Both builds finished with exit code 0.
 
-| Check | trigsys (pwspace pp. 74–78) | abcdsp (pwspace pp. 3–7) |
+| Check | trigsys (pwspace pp. 74–78, transop pp. 59–73) | abcdsp (pwspace pp. 3–7, transop pp. 65–79) |
 |---|---|---|
 | `!` errors in `mainx.log` | none | none |
-| Overfull boxes in pwspace's file block | none | none |
-| Undefined references on pwspace's pages | none | `def:conv`, p. 5 (the kept delta proof; C1) |
-| `.ilg` rejected entries | 0 | 0 |
-| Multiple encaps, whole book | 67 (same as baseline) | 47 (same as baseline) |
+| Overfull boxes in pwspace's and transop's file blocks | none | none |
+| Undefined references or citations on pwspace's and transop's pages | none | none |
+| `.ilg` rejected entries | 0 (all three indices) | 0 (all three indices) |
+| Multiple encaps, whole book | 67 (same as the transop merge) | 47 (same as the transop merge) |
 | Multiple encaps on pwspace's pages | 1 (p. 74) | 1 (p. 3) |
+| Multiple encaps on transop's pages | 2 terms (pp. 60, 70) | 2 terms (pp. 66, 76) |
 
-The one conflict on pwspace's pages is "Paley-Wiener", plain at 12 and bold at 38 (C4). It is part of the baseline count.
-
-After B3, A8 and A9, both books were built again (exit code 0). The table is unchanged except that `def:conv` on abcdsp p. 5 is now resolved (guarded), so no undefined references remain on pwspace's pages in either book. A last wording and line-break touch-up in pwspace was then rebuilt in trigsys only.
+- The conflict on pwspace's pages is "Paley-Wiener": plain in the intro and bold in `def:PW` (C4, declined). Both macros were already in master.
+- The two on transop's pages are "translation operator" and "sampling operator", which the transop audit left on purpose.
+- C5 changed nothing in the text of trigsys.pdf except the date stamp.
 
 ## Where the chapter is used
 
@@ -249,22 +254,35 @@ Options: (a) delete them all except the figure lines (217–308), which are layo
 - `wavelets_partuni.tex:168–171`: continuity of the periodization.
 - `pwrspec.tex:336`: apply `prop:Fsum_af` to finitely supported sequences, then extend by density.
 - fourierf.tex is not included by any book (C3).
+- `fs.tex` `thm:opFSc` (orthonormal basis of exponentials on [0, τ]) is stated without a proof. The new proof of `thm:cardinalSeries` cites it.
+- The footnote of `thm:cardinalSeries` cites Higgins (1996) p. 52, "Definition 6.15", the same locator as `def:PW`. It needs checking against the book.
+- The sentence on Nyquist (1928) in the `thm:t_sampling` footnote needs checking against the paper, which has no entry in `common/bib`.
+- abctran, abcssp, msdwsd and abcdc were not built on this branch. The first three had `\dochas{pwspace}` added to main.tex, and abcdc includes the edited distorted_frequency.tex.
 
 ## Token usage (estimate)
 
-| Phase | Input | Output |
-|---|---|---|
-| Orientation (seed, pwspace, main.tex flags, label grep, transop/harFour targets) | ~45k | ~2k |
-| Numerical script and run | ~8k | ~3k |
-| Analysis and this document | ~20k | ~9k |
-| **Total so far** | **~73k** | **~14k** |
+These are rough estimates, not metered counts.
+
+| Item | Tokens (approx.) |
+|---|---|
+| Reading the seed, pwspace, the transop audit and the cross-reference targets | 45k |
+| Numerical check scripts and output | 12k |
+| Findings and the first version of this document | 30k |
+| Applying A–D (edit scripts, diffs, rendered pages, macro and label checks) | 90k |
+| Builds, log checks and finalizing this document | 25k |
+| **Total** | **≈200k** |
 
 ## Speed comparison
 
-Finding the books, building the per-book flag table, writing and running the numerical checks, and drafting this sorted list took about 20 minutes of wall time. An experienced analyst who knows the repository's macros would need about 4–6 hours for the same result: half a day for the numerics and the convention analysis, and an hour for the guard table across five books. That is roughly 12–18× faster. Applying the fixes is still gated by your decisions on B1–B3 and C2.
+An experienced analyst who knows the repository's macros would need an estimated 2–3 working days for this branch:
+- about 1 day for the findings: the numerical checks, the angular/Hz analysis, and the guard table for five books;
+- 1–2 days for the fixes: two new proofs, the restated `thm:f_sampling`, the corrected delta proof, the figure, and the repeated builds.
+
+By the commit times, Claude Code went from the committed findings to the end of B3, A8 and A9 in about 2 hours (2026-12-16, 06:11 to 08:04), including eight book builds and your review between steps. The remaining items took a second, shorter session the same day. The time spent on the findings themselves was not recorded.
 
 ## Future direction
 
-- Decide B1 first: A5, A6, B2, B4, D5 and the transop:1141–1142 edit all follow from it.
-- With B2 (a), the chapter no longer needs distributions. `thm:f_sampling` becomes a corollary of `cor:ipsf`, and pwspace then depends only on harFour (Fourier series) and transop.
-- A repo-wide label-existence guard (C2 (c)) would replace the per-flag guards that keep drifting out of sync with how chapters are actually included (`\input` vs `\ifDocHasCommonInclude`).
+- **`sampling.tex` next.** It includes pwspace directly, and its own text should be checked against the angular convention chosen here (B1).
+- **`fs.tex` after that.** It now supports `thm:cardinalSeries` through `thm:opFSc`, which has no proof, and it has the two problems listed above.
+- **Delta proof of `thm:t_sampling`.** It can be dropped whenever you like: nothing depends on it, and the Fourier-series proof is complete without it.
+- **Reusable check script.** Keeping the numerical script in `Docs/AI/` would make it possible to re-run the checks after later edits. Every audit so far has found wrong constants this way.
