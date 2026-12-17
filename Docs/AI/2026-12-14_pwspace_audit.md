@@ -24,9 +24,9 @@ Categories (as in the transop audit):
 | C1 (rest) | `03ff93b` | Intro: `\ifxref{relation}{def:dirac}` → `\ifsxref{delta}{def:dirac}`. This closes C1. |
 | A7 | `03ff93b` | Intro: the coefficients are now "proportional to" the samples, with the value √τ f(nτ) in the orthonormal basis of `thm:cardinalSeries`. The δ pairing now represents "the samples" instead of "the coefficients". |
 | D1, D2, D4, D7 | `7ab26dd` | D1: `\dt` → `\dx` in the intro δ pairing. D2: comma after `\citePp{shannon1949}{11}`. D4: "consists of the functions with". D7: "every function f ∈ H". D3, D5, D8 and D9 were resolved by B1–B3, A8 and A9. |
-| D6 | last commit before the merge | `thm:t_sampling` footnote: history now lists E. T. Whittaker (1915), Kotelnikov (1933), J. M. Whittaker (1935) and Shannon (1948, 1949), with Nyquist (1928) credited for the related signaling rate. "(DSP?)" is gone. The Nyquist sentence has not been checked against the 1928 paper. This closes section D. |
-| C3 | last commit before the merge | distorted_frequency:427: the citation of `thm:f_sampling` is now inside `\ifdochas{pwspace}{…}`, so it drops out in abcdc, which does not include pwspace. abcdc was not rebuilt. fourierf:209–210 left as is (no book includes it). |
-| C5 | last commit before the merge | 34 dead commented lines deleted from pwspace, plus the trailing `%:\\` on the "interpolation techniques" line. Kept: the figure's `\graphpaper` and tick-label comments. |
+| D6 | `b9d5d74` | `thm:t_sampling` footnote: history now lists E. T. Whittaker (1915), Kotelnikov (1933), J. M. Whittaker (1935) and Shannon (1948, 1949), with Nyquist (1928) credited for the related signaling rate. "(DSP?)" is gone. The Nyquist sentence has not been checked against the 1928 paper. This closes section D. |
+| C3 | `b9d5d74` | distorted_frequency:427: the citation of `thm:f_sampling` is now inside `\ifdochas{pwspace}{…}`, so it drops out in abcdc, which does not include pwspace. abcdc was rebuilt afterwards (see the builds section). fourierf:209–210 left as is (no book includes it). |
+| C5 | `b9d5d74` | 34 dead commented lines deleted from pwspace, plus the trailing `%:\\` on the "interpolation techniques" line. Kept: the figure's `\graphpaper` and tick-label comments. |
 | B4, C4 | declined | Figure caption, theorem names and index entries are left as they are. The "Paley-Wiener" multiple-encaps conflict (C4) therefore stays, and so does the unverified Higgins (1996) locator. |
 
 ## Pre-merge builds (2026-12-16, all items applied)
@@ -46,6 +46,15 @@ Categories (as in the transop audit):
 - The conflict on pwspace's pages is "Paley-Wiener": plain in the intro and bold in `def:PW` (C4, declined). Both macros were already in master.
 - The two on transop's pages are "translation operator" and "sampling operator", which the transop audit left on purpose.
 - C5 changed nothing in the text of trigsys.pdf except the date stamp.
+
+The other books were built the same evening, after the last edit to a source file. The root `make all` then found every book up to date. The logs of the books affected by this branch show:
+
+| Book | `!` errors | pwspace, transop and distorted_frequency blocks |
+|---|---|---|
+| abctran, msdwsd | none | no overfull boxes, no undefined references |
+| A290826, bsplines, msdframes (transop only) | none | no overfull boxes, no undefined references |
+| abcssp (pwspace only) | none | no undefined references; three 7.28pt overfull boxes from page output, which occur 156 times across the book |
+| abcdc (transop, distorted_frequency) | none | no overfull boxes; three undefined references (`sec:whiten`, `sec:d-whiten`, `sec:est_mms`) to chapters it does not include. `thm:f_sampling` is no longer among them. |
 
 ## Where the chapter is used
 
@@ -257,7 +266,6 @@ Options: (a) delete them all except the figure lines (217–308), which are layo
 - `fs.tex` `thm:opFSc` (orthonormal basis of exponentials on [0, τ]) is stated without a proof. The new proof of `thm:cardinalSeries` cites it.
 - The footnote of `thm:cardinalSeries` cites Higgins (1996) p. 52, "Definition 6.15", the same locator as `def:PW`. It needs checking against the book.
 - The sentence on Nyquist (1928) in the `thm:t_sampling` footnote needs checking against the paper, which has no entry in `common/bib`.
-- abctran, abcssp, msdwsd and abcdc were not built on this branch. The first three had `\dochas{pwspace}` added to main.tex, and abcdc includes the edited distorted_frequency.tex.
 
 ## Token usage (estimate)
 
@@ -282,7 +290,7 @@ By the commit times, Claude Code went from the committed findings to the end of 
 
 ## Future direction
 
-- **`sampling.tex` next.** It includes pwspace directly, and its own text should be checked against the angular convention chosen here (B1).
-- **`fs.tex` after that.** It now supports `thm:cardinalSeries` through `thm:opFSc`, which has no proof, and it has the two problems listed above.
+- **`fs.tex` next.** It now supports `thm:cardinalSeries` through `thm:opFSc`, which has no proof, and it has the two problems listed above. The seed is `2026-12-16_fs_audit_seed.md`.
+- **`sampling.tex` after that.** It includes pwspace directly, and its own text should be checked against the angular convention chosen here (B1).
 - **Delta proof of `thm:t_sampling`.** It can be dropped whenever you like: nothing depends on it, and the Fourier-series proof is complete without it.
 - **Reusable check script.** Keeping the numerical script in `Docs/AI/` would make it possible to re-run the checks after later edits. Every audit so far has found wrong constants this way.
